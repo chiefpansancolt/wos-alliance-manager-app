@@ -8,9 +8,7 @@ import { PARTICIPATION_LABELS, PARTICIPATION_LEVELS, SCOPE_LABELS } from "@/lib/
 import { getEventWithChiefs } from "@/lib/events/queries";
 import { rankSlots, topSlot } from "@/lib/events/slots";
 import { formatTimeOfDay } from "@/lib/events/time";
-import { setEventStatus } from "../actions";
-import { EventStatusChip, ParticipationChip, ScopeChip } from "../chips";
-import { Button } from "@/app/_shared/ui/Button";
+import { ParticipationChip, ScopeChip } from "../chips";
 import { CopyUnassignedButton } from "./CopyUnassignedButton";
 import { DeleteEventButton } from "./DeleteEventButton";
 import { EditEventButton } from "./EditEventButton";
@@ -55,7 +53,6 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-[26px] leading-tight font-semibold">{event.name}</h1>
             <ScopeChip scope={event.scope} />
-            <EventStatusChip status={event.status} />
           </div>
           <p className="mt-1 max-w-3xl text-muted">
             {SCOPE_LABELS[event.scope]}. Times logged from the in-game vote; chiefs are linked by
@@ -220,27 +217,10 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
 
       <Panel as="section" className="flex flex-wrap items-center justify-between gap-3 p-4">
         <div>
-          <h2 className="text-base font-semibold">Event settings</h2>
-          <p className="text-sm text-muted">
-            {event.status === "upcoming"
-              ? "Mark the event as past once it has happened."
-              : "This event is marked as past."}
-          </p>
+          <h2 className="text-base font-semibold">Remove this event</h2>
+          <p className="text-sm text-muted">Deletes the event, its times, and every chief link.</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <form action={setEventStatus}>
-            <input type="hidden" name="id" value={event.id} />
-            <input
-              type="hidden"
-              name="status"
-              value={event.status === "upcoming" ? "past" : "upcoming"}
-            />
-            <Button type="submit">
-              {event.status === "upcoming" ? "Mark as past" : "Reopen event"}
-            </Button>
-          </form>
-          <DeleteEventButton eventId={event.id} name={event.name} />
-        </div>
+        <DeleteEventButton eventId={event.id} name={event.name} />
       </Panel>
     </div>
   );

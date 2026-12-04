@@ -27,7 +27,8 @@ power, region, status (`active`, `casual`, `inactive`, `away`), alliance, accoun
 farm account survives its main being removed. `ChiefNote` holds free-text notes per chief with the
 author and timestamps.
 
-`Event` has a name, a scope (`both`, `main`, or `farm`), and a status (`upcoming` or `past`).
+`Event` is a general event the alliance runs, such as Bear Trap: a name and a scope (`both`, `main`, or
+`farm`). It has no dates and no status, and individual occurrences are not tracked.
 
 `EventSlot` is a time that won the in-game vote, stored as minutes after midnight UTC, with optional
 votes and the order it was entered in. A time is unique within its event.

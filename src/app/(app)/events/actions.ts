@@ -5,7 +5,6 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { requireUser } from "@/lib/auth/guards";
-import { EVENT_STATUSES } from "@/lib/events/labels";
 import { chiefsInScope } from "@/lib/events/queries";
 import {
   eventNameSchema,
@@ -118,16 +117,6 @@ export async function updateEvent(_prev: FormState, formData: FormData): Promise
 
   revalidatePath(`/events/${existing.id}`);
   return {};
-}
-
-export async function setEventStatus(formData: FormData): Promise<void> {
-  await requireUser();
-  const id = uuid.safeParse(formData.get("id"));
-  const status = z.enum(EVENT_STATUSES).safeParse(formData.get("status"));
-  if (id.success && status.success) {
-    await prisma.event.updateMany({ where: { id: id.data }, data: { status: status.data } });
-    revalidatePath(`/events/${id.data}`);
-  }
 }
 
 export async function deleteEvent(formData: FormData): Promise<void> {

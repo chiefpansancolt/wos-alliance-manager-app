@@ -1,10 +1,7 @@
-import clsx from "clsx";
 import { Chip } from "@/app/_shared/ui/Chip";
 import {
   PARTICIPATION_LABELS,
-  STATUS_LABELS,
   type EventScopeValue,
-  type EventStatusValue,
   type ParticipationValue,
 } from "@/lib/events/labels";
 
@@ -16,20 +13,6 @@ const SCOPE_STYLES: Record<EventScopeValue, string> = {
 
 export function ScopeChip({ scope }: { scope: EventScopeValue }) {
   return <Chip className={SCOPE_STYLES[scope]}>{scope.toUpperCase()}</Chip>;
-}
-
-export function EventStatusChip({ status }: { status: EventStatusValue }) {
-  return (
-    <Chip
-      className={clsx(
-        status === "upcoming"
-          ? "border-primary bg-primary text-on-primary"
-          : "border-dashed border-muted bg-surface text-muted",
-      )}
-    >
-      {STATUS_LABELS[status]}
-    </Chip>
-  );
 }
 
 const PARTICIPATION_STYLES: Record<ParticipationValue, string> = {

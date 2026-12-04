@@ -1,14 +1,13 @@
 import { Panel } from "@/app/_shared/ui/Panel";
 import { TextLink } from "@/app/_shared/ui/Button";
-import type { EventScopeValue, EventStatusValue } from "@/lib/events/labels";
+import type { EventScopeValue } from "@/lib/events/labels";
 import { formatTimeOfDay } from "@/lib/events/time";
-import { EventStatusChip, ScopeChip } from "./chips";
+import { ScopeChip } from "./chips";
 
 export interface EventRow {
   id: string;
   name: string;
   scope: EventScopeValue;
-  status: EventStatusValue;
   slots: { minutes: number }[];
   assigned: number;
   eligible: number;
@@ -33,7 +32,6 @@ export function EventsTable({ rows }: { rows: EventRow[] }) {
                 "Logged times (UTC)",
                 "Chiefs assigned",
                 "Regular participants",
-                "Status",
               ].map((header) => (
                 <th
                   key={header}
@@ -62,9 +60,6 @@ export function EventsTable({ rows }: { rows: EventRow[] }) {
                   {row.assigned} / {row.eligible}
                 </td>
                 <td className="border-b border-line px-3 py-3">{row.regular}</td>
-                <td className="border-b border-line px-3 py-3">
-                  <EventStatusChip status={row.status} />
-                </td>
               </tr>
             ))}
           </tbody>
@@ -79,7 +74,6 @@ export function EventsTable({ rows }: { rows: EventRow[] }) {
             <div className="text-xs text-muted">{slotCount(row)}</div>
             <div className="my-3 flex flex-wrap gap-1.5">
               <ScopeChip scope={row.scope} />
-              <EventStatusChip status={row.status} />
             </div>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Viewing } from "@/lib/viewing";
-import { REGULAR_PARTICIPATION, type EventScopeValue, type EventStatusValue } from "./labels";
+import { REGULAR_PARTICIPATION, type EventScopeValue } from "./labels";
 import { rankSlots } from "./slots";
 
 /** Chiefs an event applies to: everyone for a both-alliance event, otherwise one alliance. */
@@ -15,11 +15,11 @@ function scopesVisibleTo(viewing: Viewing): EventScopeValue[] | null {
   return viewing === "both" ? null : [viewing, "both"];
 }
 
-export async function listEvents(status: EventStatusValue | null, viewing: Viewing) {
+export async function listEvents(viewing: Viewing) {
   const scopes = scopesVisibleTo(viewing);
   const events = await prisma.event.findMany({
-    where: { ...(status && { status }), ...(scopes && { scope: { in: scopes } }) },
-    orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+    where: scopes ? { scope: { in: scopes } } : {},
+    orderBy: [{ name: "asc" }, { id: "asc" }],
     include: { slots: { orderBy: { position: "asc" } } },
   });
   const eventIds = events.map((event) => event.id);
@@ -49,7 +49,6 @@ export async function listEvents(status: EventStatusValue | null, viewing: Viewi
     id: event.id,
     name: event.name,
     scope: event.scope,
-    status: event.status,
     slots: rankSlots(event.slots),
     assigned: countFor(assigned, event.id),
     eligible: eligibleFor(event.scope),
