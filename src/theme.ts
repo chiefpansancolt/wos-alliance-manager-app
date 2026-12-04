@@ -19,5 +19,7 @@ export const theme = createTheme({
   },
   typography: {
     fontFamily: "var(--font-plex-sans), system-ui, sans-serif",
+    h1: { fontWeight: 600 },
+    h2: { fontWeight: 600 },
   },
 });

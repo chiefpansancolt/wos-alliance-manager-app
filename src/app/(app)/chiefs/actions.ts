@@ -1,0 +1,157 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import type { FormState } from "@/app/_shared/forms/formState";
+import { requireUser } from "@/lib/auth/guards";
+import { chiefSchema, noteTextSchema } from "@/lib/chiefs/schemas";
+import { prisma } from "@/lib/prisma";
+import { firstFieldErrors } from "@/lib/setup/schemas";
+
+const uuid = z.uuid();
+
+function echoValues(formData: FormData): Record<string, string> {
+  const values: Record<string, string> = {};
+  for (const [key, value] of formData.entries()) {
+    if (typeof value === "string" && !key.startsWith("$")) values[key] = value;
+  }
+  return values;
+}
+
+function fieldError(formData: FormData, field: string, message: string): FormState {
+  return { fieldErrors: { [field]: message }, values: echoValues(formData) };
+}
+
+async function validateChief(formData: FormData, selfId?: string) {
+  const parsed = chiefSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return {
+      failure: { fieldErrors: firstFieldErrors(parsed.error), values: echoValues(formData) },
+    };
+  }
+  const chief = parsed.data;
+
+  const alliance = await prisma.alliance.findUnique({ where: { kind: chief.alliance } });
+  if (!alliance)
+    return { failure: fieldError(formData, "alliance", "This alliance is not set up") };
+
+  const sameId = await prisma.chief.findUnique({ where: { gameId: chief.gameId } });
+  if (sameId && sameId.id !== selfId) {
+    return { failure: fieldError(formData, "gameId", "A chief with this ID already exists") };
+  }
+
+  if (chief.accountType === "farm") {
+    const main = chief.mainChiefId
+      ? await prisma.chief.findUnique({ where: { id: chief.mainChiefId } })
+      : null;
+    if (!main || main.accountType !== "main" || main.id === selfId) {
+      return { failure: fieldError(formData, "mainChiefId", "Choose a main account") };
+    }
+    if (selfId) {
+      const farms = await prisma.chief.count({ where: { mainChiefId: selfId } });
+      if (farms > 0) {
+        return {
+          failure: fieldError(
+            formData,
+            "accountType",
+            "This chief has linked farm accounts. Move or unlink them first.",
+          ),
+        };
+      }
+    }
+  }
+
+  return {
+    data: {
+      name: chief.name,
+      gameId: chief.gameId,
+      rLevel: chief.rLevel,
+      furnaceLevel: chief.furnaceLevel,
+      power: BigInt(chief.power),
+      region: chief.region,
+      alliance: chief.alliance,
+      accountType: chief.accountType,
+      mainChiefId: chief.accountType === "farm" ? (chief.mainChiefId ?? null) : null,
+      status: chief.status,
+    },
+  };
+}
+
+export async function createChief(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireUser();
+  const result = await validateChief(formData);
+  if (result.failure) return result.failure;
+
+  const chief = await prisma.chief.create({ data: result.data });
+  redirect(`/chiefs/${chief.id}`);
+}
+
+export async function updateChief(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireUser();
+  const id = uuid.safeParse(formData.get("id"));
+  if (!id.success || !(await prisma.chief.findUnique({ where: { id: id.data } }))) {
+    return { error: "This chief no longer exists." };
+  }
+  const result = await validateChief(formData, id.data);
+  if (result.failure) return result.failure;
+
+  await prisma.chief.update({ where: { id: id.data }, data: result.data });
+  redirect(`/chiefs/${id.data}`);
+}
+
+export async function removeChief(formData: FormData): Promise<void> {
+  await requireUser();
+  const id = uuid.safeParse(formData.get("id"));
+  if (id.success) {
+    await prisma.chief.deleteMany({ where: { id: id.data } });
+  }
+  redirect("/chiefs");
+}
+
+export async function addNote(_prev: FormState, formData: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const chiefId = uuid.safeParse(formData.get("chiefId"));
+  const text = noteTextSchema.safeParse(formData.get("text") ?? "");
+  if (!text.success) return { fieldErrors: { text: text.error.issues[0].message } };
+  if (!chiefId.success || !(await prisma.chief.findUnique({ where: { id: chiefId.data } }))) {
+    return { error: "This chief no longer exists." };
+  }
+
+  await prisma.chiefNote.create({
+    data: { chiefId: chiefId.data, authorId: user.id, text: text.data },
+  });
+  revalidatePath(`/chiefs/${chiefId.data}`);
+  return {};
+}
+
+async function findEditableNote(noteId: unknown) {
+  const user = await requireUser();
+  const id = uuid.safeParse(noteId);
+  const note = id.success ? await prisma.chiefNote.findUnique({ where: { id: id.data } }) : null;
+  const allowed = note !== null && (user.isSiteAdmin || note.authorId === user.id);
+  return { note, allowed };
+}
+
+export async function updateNote(_prev: FormState, formData: FormData): Promise<FormState> {
+  const text = noteTextSchema.safeParse(formData.get("text") ?? "");
+  if (!text.success) return { fieldErrors: { text: text.error.issues[0].message } };
+
+  const { note, allowed } = await findEditableNote(formData.get("noteId"));
+  if (!note) return { error: "This note no longer exists." };
+  if (!allowed) return { error: "You can only edit notes you added." };
+
+  await prisma.chiefNote.update({ where: { id: note.id }, data: { text: text.data } });
+  revalidatePath(`/chiefs/${note.chiefId}`);
+  return {};
+}
+
+export async function deleteNote(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { note, allowed } = await findEditableNote(formData.get("noteId"));
+  if (!note) return {};
+  if (!allowed) return { error: "You can only delete notes you added." };
+
+  await prisma.chiefNote.delete({ where: { id: note.id } });
+  revalidatePath(`/chiefs/${note.chiefId}`);
+  return {};
+}

@@ -26,6 +26,35 @@ enum AllianceKind {
   farm
 }
 
+enum RLevel {
+  R5
+  R4
+  R3
+  R2
+  R1
+}
+
+enum AccountType {
+  main
+  farm
+}
+
+enum ChiefStatus {
+  active
+  casual
+  inactive
+  away
+}
+
+enum Region {
+  na_east
+  na_west
+  eu
+  asia
+  sa
+  oceania
+}
+
 /// Singleton row, one per instance.
 model Site {
   id        String    @id @default("site")
@@ -46,6 +75,7 @@ model User {
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
   sessions     UserSession[]
+  chiefNotes   ChiefNote[]
 }
 
 model UserSession {
@@ -82,4 +112,43 @@ model SmtpSettings {
   fromName          String
   fromAddress       String
   updatedAt         DateTime @updatedAt
+}
+
+/// A game character tracked by leadership. Chiefs are records and never sign in.
+model Chief {
+  id           String       @id @default(uuid()) @db.Uuid
+  name         String
+  /// The numeric player ID shown in the game profile.
+  gameId       String       @unique
+  rLevel       RLevel
+  /// 1 to 30, then 31 to 40 for FC1 to FC10.
+  furnaceLevel Int
+  power        BigInt
+  region       Region
+  alliance     AllianceKind
+  accountType  AccountType
+  /// Set for farm accounts. Cleared when the linked main chief is removed.
+  mainChiefId  String?      @db.Uuid
+  mainChief    Chief?       @relation("LinkedFarms", fields: [mainChiefId], references: [id], onDelete: SetNull)
+  farmAccounts Chief[]      @relation("LinkedFarms")
+  status       ChiefStatus
+  notes        ChiefNote[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([name])
+  @@index([mainChiefId])
+}
+
+model ChiefNote {
+  id        String   @id @default(uuid()) @db.Uuid
+  chiefId   String   @db.Uuid
+  chief     Chief    @relation(fields: [chiefId], references: [id], onDelete: Cascade)
+  authorId  String?  @db.Uuid
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  text      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([chiefId, createdAt])
 }

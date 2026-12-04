@@ -46,6 +46,13 @@ account, Alliances, Email (skippable), Finish. The database connection comes fro
 environment variables, not from the wizard. The wizard shows its status and collects the public
 address used in invite links.
 
+## Chiefs
+
+Removing a main chief deletes the chief, their event assignments, and their notes. Linked farm
+accounts are kept and unlinked, and show as Unlinked on the roster until someone links a new main.
+Any R5 or R4 can add, edit, or remove chiefs. Notes can be edited or deleted by their author, and by
+the site admin. Note times show as 24-hour UTC.
+
 ## Self-hosting
 
 The target is the same shape as CoreBudget: one Docker image with an embedded PostgreSQL server
@@ -68,7 +75,5 @@ These came up while reading the wireframes and need an answer before the schema 
 - Can one event cover both alliances with separate slot lists, or is it one slot list shared by
   both? The event list shows a BOTH tag, and the breakdown shows chiefs from both alliances under
   shared slots.
-- What happens to a farm account when its linked main chief is removed? The remove confirmation
-  board (2e) should settle this.
 - Is two-factor authentication optional, as the account page suggests, or required like in
   CoreBudget?

@@ -20,10 +20,12 @@ at most one R5.
 `Invite` has a token hash, invited email, rank, alliance access, expiry, and status (pending,
 active, expired, revoked).
 
-`Chief` is a record, not a login: name, game chief ID, R level (`R1` to `R5`), furnace level (1 to 30,
-then `FC1` to `FC10`), power, region, status (`active`, `casual`, `inactive`, `away`), alliance,
-account type (`main` or `farm`), and a nullable link to a main chief. The link is required when the
-account type is `farm`.
+`Chief` is a record, not a login: name, game chief ID (unique), R level (`R1` to `R5`), furnace level,
+power, region, status (`active`, `casual`, `inactive`, `away`), alliance, account type (`main` or
+`farm`), and a nullable link to a main chief. Furnace level is stored as 1 to 40, where 31 to 40 mean
+`FC1` to `FC10`. The link is required when saving a farm account, but the column stays nullable so a
+farm account survives its main being removed. `ChiefNote` holds free-text notes per chief with the
+author and timestamps.
 
 `Event` has a name, alliance scope (`main`, `farm`, or `both`), and a status derived from its slots
 or dates.
@@ -43,7 +45,7 @@ address. Admin only.
 
 - Time is stored and shown as 24-hour UTC. Preferences never change this.
 - A chief with an account type of farm must have a linked main chief.
-- Deleting a chief that appears in event history should archive it instead of removing it. Confirm
-  this against board 2e before building.
+- Removing a chief deletes it for good, with its notes and event assignments. Board 2e says so
+  explicitly. Linked farm accounts are kept and unlinked.
 - Authorization is enforced on the server. Hiding a page in the UI is a convenience, not the gate.
   The two admin pages must reject non-admin requests at the route level.

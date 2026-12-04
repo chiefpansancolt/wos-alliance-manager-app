@@ -8,13 +8,21 @@ import { useFormStatus } from "react-dom";
 export function SubmitButton({
   children,
   disabled,
+  color,
 }: {
   children: React.ReactNode;
   disabled?: boolean;
+  color?: "primary" | "error";
 }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" variant="contained" size="large" disabled={pending || disabled}>
+    <Button
+      type="submit"
+      variant="contained"
+      color={color}
+      size="large"
+      disabled={pending || disabled}
+    >
       {children}
     </Button>
   );

@@ -73,6 +73,15 @@ failures (in memory, single process). Signed-in pages live in `src/app/(app)`; i
 Both, Main, and Farm Viewing switch is a `viewing` cookie read by `src/lib/viewing.ts`. Pages that list
 chiefs or events must filter by it.
 
+## Chiefs
+
+Code lives in `src/app/(app)/chiefs` and `src/lib/chiefs`. The roster reads filters from the URL
+(`parseRosterQuery`, `rosterQueryString`), so filtered views are linkable, and it respects the
+Viewing cookie. Furnace level is stored 1 to 40 (31 to 40 are FC1 to FC10); power is a `BigInt` in
+the database and a number in the app. Every chief action checks the signed-in user on the server.
+Notes can be changed by their author or the site admin, and that check lives in the action, not in
+the buttons. A farm account needs a main on save, but removing a main only unlinks its farms.
+
 ## Decisions to keep
 
 - Only R5 and R4 sign in. Chiefs are records and never need an account.

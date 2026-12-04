@@ -30,7 +30,7 @@ board if you want a different look.
 | 2b    | Chief profile, admin view     | `/chiefs/[id]`                |
 | 2c    | Chief profile, non-admin view | `/chiefs/[id]`                |
 | 2d    | Edit chief                    | `/chiefs/[id]/edit`           |
-| 2e    | Remove chief confirmation     | dialog on `/chiefs/[id]`      |
+| 2e    | Remove chief confirmation     | dialog on `/chiefs/[id]/edit` |
 | 3     | Events list                   | `/events`                     |
 | 3b    | New event modal               | dialog on `/events`           |
 | 4     | Event breakdown               | `/events/[id]`                |
