@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth/guards";
+import { getLogoVersion } from "@/lib/siteLogo";
 import { getViewing } from "@/lib/viewing";
 import { AppShell } from "./AppShell";
 import { navigationFor } from "./navigation";
@@ -15,6 +16,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       groups={navigationFor(user.isSiteAdmin)}
       viewing={await getViewing(hasFarmAlliance)}
       showViewing={hasFarmAlliance}
+      logoVersion={await getLogoVersion()}
     >
       {children}
     </AppShell>

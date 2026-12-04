@@ -111,6 +111,23 @@ accept step check it. Mail settings share `src/lib/email/settings.ts` between se
 Dialog forms reset after a failed submit, so echo every control (checkboxes too) through
 `state.values` or it snaps back to its default.
 
+## Settings and account
+
+Settings (`src/app/(app)/settings`) are visible to every leader and editable by the site admin only; the
+actions call `requireSiteAdmin`. The logo is stored in the database and served by the public `/logo`
+route, which sets its own sandbox policy (the app-wide headers in `next.config.ts` skip `/logo`) and is
+requested as `/logo?v=<version>` so it can be cached for a year. `checkLogo` reads the file's own bytes
+and refuses SVGs with scripts. `serverActions.bodySizeLimit` is 2 MB so a 1 MB upload fits.
+
+Account (`src/app/(app)/account`) holds profile, password, preferences, and two-factor. Preferences are
+mirrored into the `wos_prefs` cookie at sign-in and on save, so any page can format dates and numbers
+without a database read. Colors use CSS `light-dark()`, and `data-theme` on the root element forces a
+choice. Sign-in with two-factor sets a short-lived `wos_pending_2fa` cookie and sends the person to
+`/login/verify`; no session exists until the code passes. TOTP codes use `otplib` with replay
+protection through `twoFactorLastStep`. Anything sensitive (changing the password, making new recovery
+codes, turning two-factor off) re-checks the password through `confirmPassword`, which shares the
+sign-in lockout.
+
 ## Decisions to keep
 
 - Only R5 and R4 sign in. Chiefs are records and never need an account.

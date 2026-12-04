@@ -27,6 +27,12 @@ describe("formatPower", () => {
     expect(formatPower(900)).toBe("900");
   });
 
+  it("uses the decimal separator of the chosen number format", () => {
+    expect(formatPower(31_500_000, "comma")).toBe("31.5M");
+    expect(formatPower(31_500_000, "dot")).toBe("31,5M");
+    expect(formatPower(1_250_000_000, "space")).toBe("1,25B");
+  });
+
   it("rolls over instead of showing 1000M", () => {
     expect(formatPower(999_960_000)).toBe("1B");
   });

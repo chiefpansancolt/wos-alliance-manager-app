@@ -31,7 +31,10 @@ export async function proxy(request: NextRequest) {
   }
   if (inSetup) return redirectTo(request, "/");
 
-  const isPublic = pathname === "/login" || PUBLIC_PREFIXES.some((p) => pathname.startsWith(p));
+  const isPublic =
+    pathname === "/login" ||
+    pathname.startsWith("/login/") ||
+    PUBLIC_PREFIXES.some((p) => pathname.startsWith(p));
   const user = await getCurrentUser();
 
   if (!user && !isPublic) {
@@ -43,5 +46,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|api|robots.txt).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api|robots.txt|logo).*)"],
 };

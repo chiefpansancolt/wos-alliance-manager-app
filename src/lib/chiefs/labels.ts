@@ -1,3 +1,5 @@
+import { decimalSeparator, type NumberFormat } from "@/lib/preferences";
+
 export const R_LEVELS = ["R5", "R4", "R3", "R2", "R1"] as const;
 export const ACCOUNT_TYPES = ["main", "farm"] as const;
 export const CHIEF_STATUSES = ["active", "casual", "inactive", "away"] as const;
@@ -54,13 +56,13 @@ const POWER_UNITS = [
   { size: 1e3, suffix: "K", decimals: 1 },
 ] as const;
 
-export function formatPower(power: number): string {
+export function formatPower(power: number, format: NumberFormat = "comma"): string {
   for (const [index, unit] of POWER_UNITS.entries()) {
     if (power < unit.size) continue;
     const rounded = Number((power / unit.size).toFixed(unit.decimals));
     const higher = POWER_UNITS[index - 1];
-    if (higher && rounded >= 1000) return formatPower(higher.size);
-    return `${rounded}${unit.suffix}`;
+    if (higher && rounded >= 1000) return formatPower(higher.size, format);
+    return `${String(rounded).replace(".", decimalSeparator(format))}${unit.suffix}`;
   }
   return String(power);
 }

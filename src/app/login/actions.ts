@@ -7,6 +7,7 @@ import { clearFailedSignIns, isLockedOut, recordFailedSignIn } from "@/lib/auth/
 import { verifyAgainstMissingUser, verifyPassword } from "@/lib/auth/password";
 import { safeNextPath } from "@/lib/auth/redirect";
 import { loginSchema } from "@/lib/auth/schemas";
+import { setPendingTwoFactor } from "@/lib/auth/pendingTwoFactor";
 import { createSession, destroySession } from "@/lib/auth/session";
 
 const INVALID_CREDENTIALS = "Invalid username or password.";
@@ -38,6 +39,10 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   }
 
   await clearFailedSignIns(identifier);
+  if (user.twoFactorEnabled) {
+    await setPendingTwoFactor(user.id, next);
+    redirect("/login/verify");
+  }
   await createSession(user.id);
   redirect(next);
 }

@@ -59,6 +59,24 @@ enum Participation {
   rarely
 }
 
+enum ThemePref {
+  system
+  light
+  dark
+}
+
+enum DateFormatPref {
+  iso
+  us
+  eu
+}
+
+enum NumberFormatPref {
+  comma
+  dot
+  space
+}
+
 enum Region {
   na_east
   na_west
@@ -75,25 +93,41 @@ model Site {
   publicUrl        String
   /// Default lifetime of a new leadership invite link, in days.
   inviteExpiryDays Int       @default(7)
+  /// The site logo image. Null means the default mark.
+  logo             Bytes?
+  logoType         String?
+  /// Changes whenever the logo does, so browsers can cache it for a long time.
+  logoUpdatedAt    DateTime?
+  discordInviteUrl String?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 }
 
 model User {
-  id           String         @id @default(uuid()) @db.Uuid
-  username     String         @unique
-  displayName  String
-  email        String         @unique
-  passwordHash String
-  rank         Rank
-  isSiteAdmin  Boolean        @default(false)
+  id                       String           @id @default(uuid()) @db.Uuid
+  username                 String           @unique
+  displayName              String
+  email                    String           @unique
+  passwordHash             String
+  rank                     Rank
+  isSiteAdmin              Boolean          @default(false)
   /// Alliances this leader can manage. Site admins manage every alliance.
-  manages      AllianceKind[]
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
-  sessions     UserSession[]
-  chiefNotes   ChiefNote[]
-  invitesSent  Invite[]
+  manages                  AllianceKind[]
+  language                 String           @default("en")
+  theme                    ThemePref        @default(system)
+  dateFormat               DateFormatPref   @default(iso)
+  numberFormat             NumberFormatPref @default(comma)
+  /// The TOTP secret, encrypted with APP_ENCRYPTION_KEY. Set during setup and kept once enabled.
+  twoFactorSecretEncrypted String?
+  twoFactorEnabled         Boolean          @default(false)
+  /// The last accepted TOTP time step, so a code cannot be used twice.
+  twoFactorLastStep        Int?
+  recoveryCodes            RecoveryCode[]
+  createdAt                DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
+  sessions                 UserSession[]
+  chiefNotes               ChiefNote[]
+  invitesSent              Invite[]
 }
 
 model UserSession {
@@ -249,4 +283,17 @@ model Invite {
   createdById    String?        @db.Uuid
   createdBy      User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
   createdAt      DateTime       @default(now())
+}
+
+/// A one-time code that signs in when the authenticator app is not available.
+model RecoveryCode {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// SHA-256 of the code.
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, codeHash])
 }

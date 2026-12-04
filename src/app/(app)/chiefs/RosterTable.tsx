@@ -1,6 +1,7 @@
 import { Panel } from "@/app/_shared/ui/Panel";
 import { TextLink } from "@/app/_shared/ui/Button";
 import { REGION_LABELS, formatFurnace, formatPower } from "@/lib/chiefs/labels";
+import type { NumberFormat } from "@/lib/preferences";
 import type { ChiefStatusValue, RegionValue, RLevelValue } from "@/lib/chiefs/labels";
 import { AllianceChip, RLevelChip, StatusChip } from "./chips";
 
@@ -36,11 +37,11 @@ function AccountCell({ row }: { row: RosterRow }) {
   );
 }
 
-function RosterCard({ row }: { row: RosterRow }) {
+function RosterCard({ row, numberFormat }: { row: RosterRow; numberFormat: NumberFormat }) {
   const details = [
     ["Chief ID", row.gameId],
     ["Furnace", formatFurnace(row.furnaceLevel)],
-    ["Power", formatPower(row.power)],
+    ["Power", formatPower(row.power, numberFormat)],
     ["Region", REGION_LABELS[row.region]],
   ];
   return (
@@ -92,7 +93,13 @@ const HEADERS = [
   "Status",
 ];
 
-export function RosterTable({ rows }: { rows: RosterRow[] }) {
+export function RosterTable({
+  rows,
+  numberFormat,
+}: {
+  rows: RosterRow[];
+  numberFormat: NumberFormat;
+}) {
   return (
     <>
       <Panel className="hidden overflow-x-auto md:block">
@@ -134,7 +141,9 @@ export function RosterTable({ rows }: { rows: RosterRow[] }) {
                 <td className="border-b border-line px-3 py-3">
                   {formatFurnace(row.furnaceLevel)}
                 </td>
-                <td className="border-b border-line px-3 py-3">{formatPower(row.power)}</td>
+                <td className="border-b border-line px-3 py-3">
+                  {formatPower(row.power, numberFormat)}
+                </td>
                 <td className="border-b border-line px-3 py-3">{REGION_LABELS[row.region]}</td>
                 <td className="border-b border-line px-3 py-3">
                   <StatusChip status={row.status} />
@@ -151,7 +160,7 @@ export function RosterTable({ rows }: { rows: RosterRow[] }) {
       </Panel>
       <div className="flex flex-col gap-3 md:hidden">
         {rows.map((row) => (
-          <RosterCard key={row.id} row={row} />
+          <RosterCard key={row.id} row={row} numberFormat={numberFormat} />
         ))}
       </div>
     </>

@@ -6,10 +6,11 @@ import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
 import { saveSmtpFromForm, testSmtpFromForm, type TestEmailResult } from "@/lib/email/settings";
-import { adminSchema, allianceSchema, databaseSchema, firstFieldErrors } from "@/lib/setup/schemas";
+import { adminSchema, databaseSchema, firstFieldErrors } from "@/lib/setup/schemas";
 import { advanceSetup, getDatabaseStatus } from "@/lib/setup/state";
 import { stepPath } from "@/lib/setup/steps";
 import type { FormState } from "@/app/_shared/forms/formState";
+import { parseAlliancesForm, saveAlliances as saveAlliancesToDb } from "@/lib/alliances";
 import { requireAdminSetupStep, requireSetupStep } from "./guard";
 
 function echoValues(formData: FormData): Record<string, string> {
@@ -86,52 +87,14 @@ export async function saveAdmin(_prev: FormState, formData: FormData): Promise<F
   redirect(stepPath("alliances"));
 }
 
-function parseAlliance(formData: FormData, prefix: "main" | "farm") {
-  const result = allianceSchema.safeParse({
-    name: formData.get(`${prefix}Name`),
-    tag: formData.get(`${prefix}Tag`),
-    serverNumber: formData.get(`${prefix}ServerNumber`),
-  });
-  if (result.success) return { data: result.data, errors: {} };
-
-  const errors: Record<string, string> = {};
-  for (const [field, message] of Object.entries(firstFieldErrors(result.error))) {
-    errors[`${prefix}${field[0].toUpperCase()}${field.slice(1)}`] = message;
-  }
-  return { data: null, errors };
-}
-
 export async function saveAlliances(_prev: FormState, formData: FormData): Promise<FormState> {
   const { progress } = await requireAdminSetupStep("alliances");
 
-  const main = parseAlliance(formData, "main");
-  const trackFarm = formData.get("trackFarm") === "on";
-  const farm = trackFarm ? parseAlliance(formData, "farm") : null;
+  const parsed = parseAlliancesForm(formData);
+  if (!parsed.ok) return { fieldErrors: parsed.fieldErrors, values: echoValues(formData) };
 
-  const fieldErrors = { ...main.errors, ...farm?.errors };
-  if (Object.keys(fieldErrors).length > 0 || !main.data) {
-    return { fieldErrors, values: echoValues(formData) };
-  }
-
-  await prisma.$transaction(async (tx) => {
-    await tx.alliance.upsert({
-      where: { kind: "main" },
-      create: { kind: "main", ...main.data },
-      update: main.data,
-    });
-    if (farm?.data) {
-      await tx.alliance.upsert({
-        where: { kind: "farm" },
-        create: { kind: "farm", ...farm.data },
-        update: farm.data,
-      });
-    } else {
-      await tx.alliance.deleteMany({ where: { kind: "farm" } });
-    }
-  });
-
-  const kinds = farm?.data ? (["main", "farm"] as const) : (["main"] as const);
-  await prisma.user.updateMany({ where: { isSiteAdmin: true }, data: { manages: [...kinds] } });
+  const saved = await saveAlliancesToDb(parsed.main, parsed.farm);
+  if (!saved.ok) return { error: saved.error, values: echoValues(formData) };
 
   await advanceSetup("alliances", progress);
   redirect(stepPath("email"));

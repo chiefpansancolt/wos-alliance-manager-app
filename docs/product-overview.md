@@ -96,6 +96,26 @@ and keeps the notes they wrote. The admin cannot remove themselves or the last s
 The Email page holds the SMTP settings that invites use, with a test button. The same fields appear in
 first-time setup.
 
+## Alliances and settings
+
+Everyone in leadership can open Alliances and settings, but only the site admin can change it. The
+page holds the site logo, a stored Discord invite link, and the main and optional farm alliance (name,
+tag, and state or server). The logo is a PNG, JPG, or SVG up to 1 MB. It replaces the default mark in the
+sidebar and on the sign-in, setup, and invite pages. Any leader can copy the Discord link. The farm
+alliance cannot be removed while chiefs or farm-only events still use it.
+
+## Account settings
+
+Each leader can change their username, display name, email, and password. Changing the password signs
+out their other devices. Preferences are the theme (match the device, light, or dark), the date format,
+and the number format. Event times always stay 24-hour UTC. Language is listed but only English is
+available until the app is translated.
+
+Two-factor authentication is optional and uses an authenticator app. After scanning the QR code and
+entering a code, the leader gets ten one-time recovery codes, shown once. From then on, sign-in asks for
+a code after the password. A code works once, and a recovery code works once. Turning it off or making
+new recovery codes needs the password.
+
 ## Self-hosting
 
 The target is the same shape as CoreBudget: one Docker image with an embedded PostgreSQL server
@@ -119,5 +139,4 @@ These came up while reading the wireframes and need an answer before the schema 
   per-browser cookie for now. The switch only shows when a farm alliance exists.
 - The profile's Event details table in the wireframe has a Last event column. Events are not tracked
   per occurrence, so the column is left out.
-- Is two-factor authentication optional, as the account page suggests, or required like in
-  CoreBudget?
+- Two-factor authentication is optional, as the account page suggests. Say if it should be required.

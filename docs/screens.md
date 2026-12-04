@@ -9,6 +9,7 @@ App Router.
 | Board | Screen                           | Route              |
 | ----- | -------------------------------- | ------------------ |
 | none  | Sign in (no board yet)           | `/login`           |
+| none  | Second factor at sign-in         | `/login/verify`    |
 | 7     | Leadership sign up (invite link) | `/invite/[token]`  |
 | 7     | Invalid or expired link state    | `/invite/[token]`  |
 | 11.1  | Setup: Database                  | `/setup`           |
@@ -40,7 +41,7 @@ board if you want a different look.
 | 9b    | Edit responsibility modal     | dialog on `/responsibilities` |
 | 9c    | Delete responsibility confirm | dialog on `/responsibilities` |
 | 10    | Account settings              | `/account`                    |
-| 10b   | Set up two-factor             | `/account/two-factor`         |
+| 10b   | Set up two-factor             | dialog on `/account`          |
 
 ## Admin only
 

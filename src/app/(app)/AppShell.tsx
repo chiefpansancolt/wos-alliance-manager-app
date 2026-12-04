@@ -23,6 +23,7 @@ interface AppShellProps {
   groups: NavGroup[];
   viewing: Viewing;
   showViewing: boolean;
+  logoVersion: number | null;
   children: React.ReactNode;
 }
 
@@ -43,6 +44,7 @@ function SidebarContent({
   groups,
   viewing,
   showViewing,
+  logoVersion,
   onNavigate,
 }: Omit<AppShellProps, "children"> & { onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -50,7 +52,7 @@ function SidebarContent({
 
   return (
     <div className="flex min-h-full flex-col gap-6 bg-navy p-5 text-navy-fg">
-      <Brand />
+      <Brand logoVersion={logoVersion} />
       {showViewing && <ViewingSwitch viewing={viewing} />}
       <nav aria-label="Main" className="flex flex-col gap-5">
         {groups.map((group) => (
@@ -122,7 +124,7 @@ export function AppShell({ children, ...sidebarProps }: AppShellProps) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between bg-navy px-4 py-2 md:hidden">
-          <Brand />
+          <Brand logoVersion={sidebarProps.logoVersion} />
           <button
             type="button"
             aria-label="Open menu"

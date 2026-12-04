@@ -16,6 +16,7 @@ import { listResponsibilitiesForChief } from "@/lib/responsibilities/queries";
 import { formatTimeOfDay } from "@/lib/events/time";
 import { ParticipationChip, ScopeChip } from "../../events/chips";
 import { formatUtcTimestamp } from "@/lib/formatDate";
+import { readPreferences } from "@/lib/preferencesServer";
 import { AllianceChip, RLevelChip, StatusChip } from "../chips";
 import { ChiefResponsibilities } from "../ChiefResponsibilities";
 import { NotesSection, type NoteView } from "../NotesSection";
@@ -39,6 +40,7 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
   const [user, chief] = await Promise.all([requireUser(), getChief(id)]);
   if (!chief) notFound();
 
+  const { dateFormat, numberFormat } = await readPreferences();
   const eventAssignments = await listChiefEvents(chief.id);
   const isLeader = isLeaderLevel(chief.rLevel);
   const responsibilities = isLeader ? await listResponsibilitiesForChief(chief.id) : [];
@@ -46,7 +48,7 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
   const notes: NoteView[] = (await listChiefNotes(chief.id)).map((note) => ({
     id: note.id,
     text: note.text,
-    when: formatUtcTimestamp(note.createdAt),
+    when: formatUtcTimestamp(note.createdAt, dateFormat),
     authorName: note.author?.displayName ?? "Former leader",
     authorRank: note.author?.rank ?? null,
     canEdit: user.isSiteAdmin || note.authorId === user.id,
@@ -73,7 +75,7 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
           <ProfileField label="Chief ID" value={chief.gameId} />
           <ProfileField label="R level" value={chief.rLevel} />
           <ProfileField label="Furnace" value={formatFurnace(chief.furnaceLevel)} />
-          <ProfileField label="Power" value={formatPower(chief.power)} />
+          <ProfileField label="Power" value={formatPower(chief.power, numberFormat)} />
           <ProfileField label="Region" value={REGION_LABELS[chief.region]} />
           <ProfileField
             label="Alliance"

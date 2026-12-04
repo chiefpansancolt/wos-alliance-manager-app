@@ -2,6 +2,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { getIronSession, type SessionOptions } from "iron-session";
 import { prisma } from "@/lib/prisma";
+import { writePreferencesCookie } from "@/lib/preferencesServer";
 import type { User } from "@/generated/prisma/client";
 
 const SESSION_IDLE_MS = 24 * 60 * 60 * 1000;
@@ -35,6 +36,16 @@ export async function createSession(userId: string): Promise<void> {
   const cookieSession = await getCookieSession();
   cookieSession.sessionId = dbSession.id;
   await cookieSession.save();
+
+  const user = await prisma.user.findUniqueOrThrow({
+    where: { id: userId },
+    select: { theme: true, dateFormat: true, numberFormat: true },
+  });
+  await writePreferencesCookie(user);
+}
+
+export async function getCurrentSessionId(): Promise<string | null> {
+  return (await getCookieSession()).sessionId ?? null;
 }
 
 export async function getCurrentUser(): Promise<User | null> {

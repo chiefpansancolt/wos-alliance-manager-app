@@ -1,47 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --page: #f1f6fb;
-  --surface: #ffffff;
-  --subtle: #e0ecfa;
-  --fg: #0f1b2d;
-  --muted: #4b5e75;
-  --line: #cfddeb;
-  --field: #6f86a3;
-  --primary: #1d5fb0;
-  --on-primary: #ffffff;
-  --link: #1d5fb0;
-  --danger: #b3261e;
-  --on-danger: #ffffff;
-  --info-bg: #e5f6fd;
-  --info-fg: #014361;
-  --error-bg: #fdeded;
-  --error-fg: #5f2120;
-  --success-bg: #edf7ed;
-  --success-fg: #1e4620;
+  color-scheme: light dark;
+  --page: light-dark(#f1f6fb, #0b1b33);
+  --surface: light-dark(#ffffff, #0e2240);
+  --subtle: light-dark(#e0ecfa, #14305a);
+  --fg: light-dark(#0f1b2d, #eaf3ff);
+  --muted: light-dark(#4b5e75, #a6bad2);
+  --line: light-dark(#cfddeb, #244268);
+  --field: light-dark(#6f86a3, #5f7da3);
+  --primary: light-dark(#1d5fb0, #7cc4ff);
+  --on-primary: light-dark(#ffffff, #0b1b33);
+  --link: light-dark(#1d5fb0, #7cc4ff);
+  --danger: light-dark(#b3261e, #f28b82);
+  --on-danger: light-dark(#ffffff, #1a0b0a);
+  --info-bg: light-dark(#e5f6fd, #0b2a3a);
+  --info-fg: light-dark(#014361, #b5e3f7);
+  --error-bg: light-dark(#fdeded, #3a1514);
+  --error-fg: light-dark(#5f2120, #f7c9c6);
+  --success-bg: light-dark(#edf7ed, #12301a);
+  --success-fg: light-dark(#1e4620, #c3e6c8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #0b1b33;
-    --surface: #0e2240;
-    --subtle: #14305a;
-    --fg: #eaf3ff;
-    --muted: #a6bad2;
-    --line: #244268;
-    --field: #5f7da3;
-    --primary: #7cc4ff;
-    --on-primary: #0b1b33;
-    --link: #7cc4ff;
-    --danger: #f28b82;
-    --on-danger: #1a0b0a;
-    --info-bg: #0b2a3a;
-    --info-fg: #b5e3f7;
-    --error-bg: #3a1514;
-    --error-fg: #f7c9c6;
-    --success-bg: #12301a;
-    --success-fg: #c3e6c8;
-  }
+/* A saved theme choice overrides the device setting. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {

@@ -7,10 +7,15 @@ const nextConfig: NextConfig = {
     root: path.join(__dirname),
   },
   devIndicators: false,
+  experimental: {
+    // The logo upload can be 1 MB, which is the default limit before form overhead.
+    serverActions: { bodySizeLimit: "2mb" },
+  },
   async headers() {
     return [
       {
-        source: "/:path*",
+        // /logo sets its own stricter policy, because it can serve an SVG.
+        source: "/((?!logo$).*)",
         headers: [
           {
             key: "Strict-Transport-Security",
@@ -28,7 +33,7 @@ const nextConfig: NextConfig = {
               `default-src 'self'; script-src 'self' 'unsafe-inline'${
                 process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : ""
               }; ` +
-              "style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; " +
+              "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; " +
               "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
           },
         ],

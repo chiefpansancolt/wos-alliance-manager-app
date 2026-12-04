@@ -5,8 +5,8 @@ schema work starts from a shared list instead of a blank file.
 
 ## Entities
 
-`Site` holds the single-instance settings: logo, Discord invite link, public address, default invite
-expiry, and whether setup is complete.
+`Site` holds the single-instance settings: the logo image and its type, a version stamp for caching it,
+the Discord invite link, the public address, the default invite expiry, and whether setup is complete.
 
 `Alliance` has a name, tag, state or server number, and a kind of `main` or `farm`. A site has one
 main alliance and at most one farm alliance.
@@ -22,6 +22,10 @@ alliance. Nothing enforces it yet.
 token hash for lookup, and the token encrypted with `APP_ENCRYPTION_KEY` so an admin can copy the link
 again. It is deleted when accepted or revoked. An expired invite stays in the list until revoked or
 replaced by a new invite for the same email. `Site.inviteExpiryDays` sets the default link length.
+
+`User` also stores preferences (`language`, `theme`, `dateFormat`, `numberFormat`) and two-factor state: the
+TOTP secret encrypted with `APP_ENCRYPTION_KEY`, an enabled flag, and the last accepted time step so a
+code works only once. `RecoveryCode` keeps a SHA-256 hash of each one-time code and when it was used.
 
 `Chief` is a record, not a login: name, game chief ID (unique), R level (`R1` to `R5`), furnace level,
 power, region, status (`active`, `casual`, `inactive`, `away`), alliance, account type (`main` or

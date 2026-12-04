@@ -9,6 +9,7 @@ import {
   ROSTER_PAGE_SIZE,
   type SearchParamsInput,
 } from "@/lib/chiefs/rosterQuery";
+import { readPreferences } from "@/lib/preferencesServer";
 import { getViewing } from "@/lib/viewing";
 import { RosterStats } from "./RosterStats";
 import { RosterTable } from "./RosterTable";
@@ -24,6 +25,7 @@ export default async function ChiefsPage({
   const filters = parseRosterQuery(await searchParams);
   const hasFarmAlliance = (await listAllianceKinds()).includes("farm");
   const viewing = await getViewing(hasFarmAlliance);
+  const { numberFormat } = await readPreferences();
   const { rows, total, page, pageCount, stats } = await listRoster(filters, viewing);
 
   const isFiltered = filters.q !== "" || activeFilterCount(filters) > 0;
@@ -66,7 +68,7 @@ export default async function ChiefsPage({
         </Panel>
       ) : (
         <>
-          <RosterTable rows={rows} />
+          <RosterTable rows={rows} numberFormat={numberFormat} />
           <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
             <span>
               Showing {firstShown}-{firstShown + rows.length - 1} of {total}

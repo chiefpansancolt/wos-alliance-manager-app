@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import type { Alliance } from "@/generated/prisma/client";
-import { AlliancesForm, type AllianceDefaults } from "../AlliancesForm";
+import type { AllianceDefaults } from "@/app/_shared/forms/AllianceFields";
+import { AlliancesForm } from "../AlliancesForm";
 import { SetupFrame } from "../SetupFrame";
 import { requireAdminSetupStep } from "../guard";
 
