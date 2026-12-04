@@ -21,6 +21,6 @@
 
 ## Checklist
 
-- [ ] `npm run lint`, `npm run typecheck`, and `npm run build` pass locally
+- [ ] `pnpm lint`, `pnpm typecheck`, and `pnpm build` pass locally
 - [ ] Verified in the browser for any UI change
 - [ ] Checked at a phone-width viewport if this touches a non-admin page

@@ -8,7 +8,7 @@ body:
       label: How are you running the app?
       options:
         - Docker image (docker run or docker compose)
-        - Local development (npm run dev)
+        - Local development (pnpm dev)
     validations:
       required: true
 

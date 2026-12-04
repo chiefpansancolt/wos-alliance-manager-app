@@ -33,12 +33,12 @@ Requires Node 24 and, once the data layer lands, a local PostgreSQL instance.
 
 ```bash
 cp .env.example .env
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Open http://localhost:3000. Other commands: `npm run lint`, `npm run typecheck`, `npm run test`,
-`npm run build`.
+Open http://localhost:3000. Other commands: `pnpm lint`, `pnpm typecheck`, `pnpm test`,
+`pnpm build`.
 
 ## Contributing
 

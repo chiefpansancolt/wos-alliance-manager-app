@@ -12,7 +12,7 @@ Docker image for self-hosting.
 - Repository: https://github.com/chiefpansancolt/wos-alliance-manager-app
 - License: MIT
 - Language: TypeScript (React)
-- Build system: npm, single package (not a monorepo)
+- Build system: pnpm, single package (not a monorepo)
 - Product plan: `docs/product-overview.md`, `docs/screens.md`, `docs/data-model.md`
 
 The repo is in the prep phase. Only the app shell, tooling, and CI exist. Features are built from
@@ -23,14 +23,14 @@ the screen map in `docs/screens.md`.
 Run every command from the repository root.
 
 ```bash
-npm run dev            # development server
-npm run typecheck      # next typegen && tsc --noEmit (run before committing)
-npm run lint
-npm run format         # write
-npm run format:check
-npm run test           # vitest
-npm run build
-npm run knip           # unused code and dependency check
+pnpm dev            # development server
+pnpm typecheck      # next typegen && tsc --noEmit (run before committing)
+pnpm lint
+pnpm format         # write
+pnpm format:check
+pnpm test           # vitest
+pnpm build
+pnpm knip           # unused code and dependency check
 ```
 
 ## Stack
@@ -60,7 +60,7 @@ npm run knip           # unused code and dependency check
 
 ## Code style
 
-- Prettier enforces formatting (`.prettierrc.json`). Run `npm run format` instead of hand-formatting.
+- Prettier enforces formatting (`.prettierrc.json`). Run `pnpm format` instead of hand-formatting.
 - Icons come from `@mui/icons-material`. Never use a Unicode glyph as an icon.
 - No hover-only interactions. Every hover action needs a tap equivalent.
 - No em dashes in comments, docs, or user-facing strings. Use a comma, colon, period, or semicolon.
@@ -73,13 +73,13 @@ commitlint. Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `
 `chore`, `revert`.
 
 `feat` bumps the minor version. `fix` and `perf` bump the patch version. A breaking change bumps the
-major version. `npm run release` runs `commit-and-tag-version`, which updates `package.json`,
+major version. `pnpm release` runs `commit-and-tag-version`, which updates `package.json`,
 `CHANGELOG.md`, and the git tag. Do not edit the version by hand. Use
-`npm run release -- --first-release` for the first tag.
+`pnpm release --first-release` for the first tag.
 
 ## Before committing
 
-- [ ] `npm run lint`, `npm run typecheck`, and `npm run build` pass
+- [ ] `pnpm lint`, `pnpm typecheck`, and `pnpm build` pass
 - [ ] UI changes were checked in a browser, including a phone-width viewport for non-admin pages
 - [ ] No em dashes were added
 

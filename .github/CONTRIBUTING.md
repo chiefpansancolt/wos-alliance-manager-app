@@ -29,5 +29,5 @@ the type with care.
 
 ## Code style
 
-Prettier and ESLint run on commit through `lint-staged`. Run `npm run lint` and
-`npm run typecheck` before you open a pull request.
+Prettier and ESLint run on commit through `lint-staged`. Run `pnpm lint` and
+`pnpm typecheck` before you open a pull request.
