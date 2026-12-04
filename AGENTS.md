@@ -117,7 +117,8 @@ Settings (`src/app/(app)/settings`) are visible to every leader and editable by 
 actions call `requireSiteAdmin`. The logo is stored in the database and served by the public `/logo`
 route, which sets its own sandbox policy (the app-wide headers in `next.config.ts` skip `/logo`) and is
 requested as `/logo?v=<version>` so it can be cached for a year. `checkLogo` reads the file's own bytes
-and refuses SVGs with scripts. `serverActions.bodySizeLimit` is 2 MB so a 1 MB upload fits.
+and refuses SVGs with scripts. Until a logo is uploaded, `Brand` draws the default shield mark. The tab
+icon is `src/app/icon.svg`, which holds the same artwork on a navy square; change both together. `serverActions.bodySizeLimit` is 2 MB so a 1 MB upload fits.
 
 Account (`src/app/(app)/account`) holds profile, password, preferences, and two-factor. Preferences are
 mirrored into the `wos_prefs` cookie at sign-in and on save, so any page can format dates and numbers
