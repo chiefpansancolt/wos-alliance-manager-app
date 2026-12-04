@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SetupStep {
+  database
+  admin
+  alliances
+  email
+  finish
+  complete
+}
+
+enum Rank {
+  R5
+  R4
+}
+
+enum AllianceKind {
+  main
+  farm
+}
+
+/// Singleton row, one per instance.
+model Site {
+  id        String    @id @default("site")
+  setupStep SetupStep @default(database)
+  publicUrl String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model User {
+  id           String        @id @default(uuid()) @db.Uuid
+  username     String        @unique
+  displayName  String
+  email        String        @unique
+  passwordHash String
+  rank         Rank
+  isSiteAdmin  Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sessions     UserSession[]
+}
+
+model UserSession {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revoked      Boolean  @default(false)
+  device       String?
+  ipAddress    String?
+  createdAt    DateTime @default(now())
+  lastActiveAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// At most one row per kind: one main alliance and an optional farm alliance.
+model Alliance {
+  id           String       @id @default(uuid()) @db.Uuid
+  kind         AllianceKind @unique
+  name         String
+  tag          String
+  serverNumber Int
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+/// Singleton row. The password is encrypted with APP_ENCRYPTION_KEY.
+model SmtpSettings {
+  id                String   @id @default("smtp")
+  host              String
+  port              Int
+  username          String?
+  passwordEncrypted String?
+  fromName          String
+  fromAddress       String
+  updatedAt         DateTime @updatedAt
+}

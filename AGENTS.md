@@ -15,8 +15,8 @@ Docker image for self-hosting.
 - Build system: pnpm, single package (not a monorepo)
 - Product plan: `docs/product-overview.md`, `docs/screens.md`, `docs/data-model.md`
 
-The repo is in the prep phase. Only the app shell, tooling, and CI exist. Features are built from
-the screen map in `docs/screens.md`.
+The first-time setup wizard is built (`src/app/setup`). Sign-in and the leadership features come
+next, built from the screen map in `docs/screens.md`.
 
 ## Commands
 
@@ -31,6 +31,8 @@ pnpm format:check
 pnpm test           # vitest
 pnpm build
 pnpm knip           # unused code and dependency check
+pnpm db:migrate     # apply and create migrations (also regenerates the client)
+pnpm db:generate    # regenerate the Prisma client after a schema change
 ```
 
 ## Stack
@@ -40,12 +42,26 @@ pnpm knip           # unused code and dependency check
   Request APIs such as `params`, `searchParams`, `cookies()`, and `headers()` are async.
 - UI: MUI v9 with `AppRouterCacheProvider`. Use `sx` for layout, not system props. The theme lives
   in `src/theme.ts` and follows the wireframe palette.
-- Planned, not installed yet: PostgreSQL with Prisma 7 and the `pg` driver adapter, `iron-session`
-  for sessions, `argon2` for passwords, `otplib` for TOTP, `nodemailer` for invites, `zod` for
-  validation, `next-intl` for UI strings, `node-cron` for in-process jobs. Add each dependency in
-  the change that first uses it.
+- Data: PostgreSQL through Prisma 7 with the `pg` driver adapter. The datasource URL lives in
+  `prisma.config.ts`. The client is generated into `src/generated/prisma` (gitignored). Always import
+  `prisma` from `src/lib/prisma.ts`. Never edit a migration that has shipped.
+- Auth: `iron-session` cookie that points at a `UserSession` row, `argon2` password hashes. The SMTP
+  password is encrypted with `APP_ENCRYPTION_KEY` (`src/lib/crypto.ts`). Keep `argon2` imports out of
+  client components; shared constants live in `src/lib/auth/passwordPolicy.ts`.
+- Validation: `zod` schemas in `src/lib/setup/schemas.ts`. Server actions return field errors and never
+  echo password fields back.
+- Planned, not installed yet: `otplib` for TOTP, `next-intl` for UI strings, `node-cron` for
+  in-process jobs. Add each dependency in the change that first uses it.
 - Self-hosting: one Docker image with embedded Postgres supervised by s6-overlay, modeled on
   CoreBudget's `Dockerfile` and `docker/` directory. Not added yet.
+
+## First-time setup
+
+`Site.setupStep` stores wizard progress. `src/proxy.ts` sends every request to `/setup` until the step
+is `complete`, then locks `/setup` and sends it to `/`. Each step page and action calls
+`requireSetupStep` or `requireAdminSetupStep` (`src/app/setup/guard.ts`), which block skipping ahead
+and require the admin session from step 3 on. Going back is allowed and every step saves with an
+upsert.
 
 ## Decisions to keep
 

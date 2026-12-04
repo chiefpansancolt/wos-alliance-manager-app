@@ -1,0 +1,54 @@
+import "server-only";
+import { cookies, headers } from "next/headers";
+import { getIronSession, type SessionOptions } from "iron-session";
+import { prisma } from "@/lib/prisma";
+import type { User } from "@/generated/prisma/client";
+
+const SESSION_IDLE_MS = 24 * 60 * 60 * 1000;
+
+interface SessionCookieData {
+  sessionId?: string;
+}
+
+const sessionOptions: SessionOptions = {
+  cookieName: "wos_alliance_session",
+  password: process.env.SESSION_SECRET!,
+  cookieOptions: {
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+  },
+};
+
+async function getCookieSession() {
+  return getIronSession<SessionCookieData>(await cookies(), sessionOptions);
+}
+
+export async function createSession(userId: string): Promise<void> {
+  const h = await headers();
+  const device = h.get("user-agent") ?? undefined;
+  const ipAddress =
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? h.get("x-real-ip") ?? undefined;
+
+  const dbSession = await prisma.userSession.create({ data: { userId, device, ipAddress } });
+
+  const cookieSession = await getCookieSession();
+  cookieSession.sessionId = dbSession.id;
+  await cookieSession.save();
+}
+
+export async function getCurrentUser(): Promise<User | null> {
+  const { sessionId } = await getCookieSession();
+  if (!sessionId) return null;
+
+  const dbSession = await prisma.userSession.findUnique({
+    where: { id: sessionId },
+    include: { user: true },
+  });
+  if (!dbSession || dbSession.revoked) return null;
+
+  const idleMs = Date.now() - dbSession.lastActiveAt.getTime();
+  if (idleMs > SESSION_IDLE_MS) return null;
+
+  await prisma.userSession.update({ where: { id: sessionId }, data: { lastActiveAt: new Date() } });
+  return dbSession.user;
+}

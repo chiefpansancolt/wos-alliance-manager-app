@@ -35,7 +35,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "knip": "knip",
     "release": "commit-and-tag-version",
-    "prepare": "husky"
+    "prepare": "husky",
+    "db:migrate": "prisma migrate dev",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -43,23 +46,35 @@
     "@emotion/styled": "^11.14.1",
     "@mui/material": "^9.4.0",
     "@mui/material-nextjs": "^9.4.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "argon2": "^0.45.2",
+    "iron-session": "^9.1.1",
     "next": "16.3.8",
+    "nodemailer": "^10.6.3",
+    "pg": "^8.23.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
     "@types/node": "^26.6.4",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "commit-and-tag-version": "^13.2.1",
+    "dotenv": "^18.0.10",
     "eslint": "^9",
     "eslint-config-next": "16.3.8",
     "husky": "^9.1.7",
     "knip": "^6.39.0",
     "lint-staged": "^17.6.0",
     "prettier": "^3.9.9",
+    "prisma": "^7.10.1",
     "typescript": "^6.0.3",
     "vitest": "^5.0.3"
   },

@@ -9,7 +9,7 @@ who owns which leadership responsibility.
 
 ## Status
 
-Early development. The repository has the app shell, tooling, and CI. Features are not built yet.
+Early development. The first-time setup wizard works. Sign-in and the main features are not built yet.
 The product plan lives in [`docs/`](docs):
 
 - [Product overview](docs/product-overview.md)
@@ -29,15 +29,17 @@ Chiefs are records, not users. Only R5 and R4 members sign in.
 
 ## Local development
 
-Requires Node 24 and, once the data layer lands, a local PostgreSQL instance.
+Requires Node 24, pnpm, and a local PostgreSQL instance with an empty database.
 
 ```bash
-cp .env.example .env
+cp .env.example .env     # then set DATABASE_URL and generate the two secrets
 pnpm install
+pnpm db:migrate          # creates the tables and generates the Prisma client
 pnpm dev
 ```
 
-Open http://localhost:3000. Other commands: `pnpm lint`, `pnpm typecheck`, `pnpm test`,
+Open http://localhost:3000. A fresh database routes straight into the first-time setup wizard.
+Generate the secrets with `openssl rand -base64 32`. Other commands: `pnpm lint`, `pnpm typecheck`, `pnpm test`,
 `pnpm build`.
 
 ## Contributing
