@@ -1,28 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import { useFormStatus } from "react-dom";
+import { Button, LinkButton, type ButtonVariant } from "@/app/_shared/ui/Button";
 
 export function SubmitButton({
   children,
   disabled,
-  color,
+  variant = "primary",
 }: {
   children: React.ReactNode;
   disabled?: boolean;
-  color?: "primary" | "error";
+  variant?: ButtonVariant;
 }) {
   const { pending } = useFormStatus();
   return (
-    <Button
-      type="submit"
-      variant="contained"
-      color={color}
-      size="large"
-      disabled={pending || disabled}
-    >
+    <Button type="submit" variant={variant} disabled={pending || disabled}>
       {children}
     </Button>
   );
@@ -37,15 +29,7 @@ export function SkipButton({
 }) {
   const { pending } = useFormStatus();
   return (
-    <Button
-      type="submit"
-      formAction={action}
-      formNoValidate
-      variant="outlined"
-      color="inherit"
-      size="large"
-      disabled={pending}
-    >
+    <Button type="submit" formAction={action} formNoValidate disabled={pending}>
       {children}
     </Button>
   );
@@ -59,26 +43,9 @@ export function FormFooter({
   children: React.ReactNode;
 }) {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: 1,
-        borderTop: 1,
-        borderColor: "divider",
-        pt: 2,
-      }}
-    >
-      {backHref ? (
-        <Button component={Link} href={backHref} variant="outlined" color="inherit" size="large">
-          Back
-        </Button>
-      ) : (
-        <span />
-      )}
-      <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>{children}</Box>
-    </Box>
+    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
+      {backHref ? <LinkButton href={backHref}>Back</LinkButton> : <span />}
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </div>
   );
 }

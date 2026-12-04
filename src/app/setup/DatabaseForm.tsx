@@ -1,48 +1,37 @@
 "use client";
 
 import { useActionState } from "react";
-import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
-import Chip from "@mui/material/Chip";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import type { DatabaseStatus } from "@/lib/setup/state";
+import clsx from "clsx";
 import { Field } from "@/app/_shared/forms/Field";
 import { FormFooter, SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
+import { Alert } from "@/app/_shared/ui/Alert";
+import { Chip } from "@/app/_shared/ui/Chip";
+import type { DatabaseStatus } from "@/lib/setup/state";
 import { saveDatabase } from "./actions";
-
-function StatusRow({ label, ok, okLabel, failLabel }: StatusRowProps) {
-  return (
-    <Box
-      sx={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: 1,
-        border: 1,
-        borderColor: "divider",
-        borderRadius: 1,
-        px: 2,
-        py: 1.25,
-      }}
-    >
-      <span>{label}</span>
-      <Chip
-        size="small"
-        label={ok ? okLabel : failLabel}
-        color={ok ? "primary" : "error"}
-        sx={{ fontWeight: 600 }}
-      />
-    </Box>
-  );
-}
 
 interface StatusRowProps {
   label: string;
   ok: boolean;
   okLabel: string;
   failLabel: string;
+}
+
+function StatusRow({ label, ok, okLabel, failLabel }: StatusRowProps) {
+  return (
+    <div className="flex items-center justify-between gap-2 rounded-md border border-line px-4 py-2.5">
+      <span>{label}</span>
+      <Chip
+        className={clsx(
+          ok
+            ? "border-primary bg-primary text-on-primary"
+            : "border-danger bg-danger text-on-danger",
+        )}
+      >
+        {ok ? okLabel : failLabel}
+      </Chip>
+    </div>
+  );
 }
 
 const PROBLEM_MESSAGES: Record<Exclude<DatabaseStatus, "ready">, string> = {
@@ -57,36 +46,34 @@ export function DatabaseForm({ status, publicUrl }: { status: DatabaseStatus; pu
   const ready = status === "ready";
 
   return (
-    <form action={formAction} noValidate>
-      <Stack spacing={2.5}>
-        <Stack spacing={1}>
-          <StatusRow
-            label="Postgres database connection"
-            ok={status !== "unreachable"}
-            okLabel="Connected"
-            failLabel="Not connected"
-          />
-          <StatusRow label="Tables created" ok={ready} okLabel="Done" failLabel="Not ready" />
-        </Stack>
-        {!ready && <Alert severity="error">{PROBLEM_MESSAGES[status]}</Alert>}
-        <Typography variant="body2" color="text.secondary">
-          The database connection comes from the server settings, not from this page.
-        </Typography>
-        <Field
-          name="publicUrl"
-          type="url"
-          label="Public address of this site"
-          placeholder="https://your-domain"
-          initialValue={publicUrl}
-          state={state}
-          helperText="Used for the sign-up links you send out."
-          required
+    <form action={formAction} noValidate className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <StatusRow
+          label="Postgres database connection"
+          ok={status !== "unreachable"}
+          okLabel="Connected"
+          failLabel="Not connected"
         />
-        {state.error && <Alert severity="error">{state.error}</Alert>}
-        <FormFooter>
-          <SubmitButton disabled={!ready}>Continue</SubmitButton>
-        </FormFooter>
-      </Stack>
+        <StatusRow label="Tables created" ok={ready} okLabel="Done" failLabel="Not ready" />
+      </div>
+      {!ready && <Alert severity="error">{PROBLEM_MESSAGES[status]}</Alert>}
+      <p className="text-sm text-muted">
+        The database connection comes from the server settings, not from this page.
+      </p>
+      <Field
+        name="publicUrl"
+        type="url"
+        label="Public address of this site"
+        placeholder="https://your-domain"
+        initialValue={publicUrl}
+        state={state}
+        helperText="Used for the sign-up links you send out."
+        required
+      />
+      {state.error && <Alert severity="error">{state.error}</Alert>}
+      <FormFooter>
+        <SubmitButton disabled={!ready}>Continue</SubmitButton>
+      </FormFooter>
     </form>
   );
 }

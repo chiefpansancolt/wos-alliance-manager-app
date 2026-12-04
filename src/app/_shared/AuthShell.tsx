@@ -1,5 +1,3 @@
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
 import { Brand } from "./Brand";
 
 interface AuthShellProps {
@@ -10,24 +8,14 @@ interface AuthShellProps {
 
 export function AuthShell({ headerLabel, maxWidth = 680, children }: AuthShellProps) {
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
-      <Box
-        component="header"
-        sx={{
-          bgcolor: "#0e2240",
-          px: { xs: 2, sm: 4 },
-          py: 2,
-          display: "flex",
-          alignItems: "center",
-          gap: 1.25,
-        }}
-      >
+    <div className="min-h-screen">
+      <header className="flex items-center gap-2.5 bg-navy px-4 py-4 sm:px-8">
         <Brand />
-        {headerLabel && (
-          <Typography sx={{ ml: "auto", fontSize: 13, color: "#9fb6d3" }}>{headerLabel}</Typography>
-        )}
-      </Box>
-      <Box sx={{ maxWidth, mx: "auto", px: 2.5, py: 4 }}>{children}</Box>
-    </Box>
+        {headerLabel && <p className="ml-auto text-[13px] text-navy-muted">{headerLabel}</p>}
+      </header>
+      <div className="mx-auto px-5 py-8" style={{ maxWidth }}>
+        {children}
+      </div>
+    </div>
   );
 }

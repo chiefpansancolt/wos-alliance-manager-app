@@ -9,10 +9,12 @@ updates:
       prefix: "chore"
       include: "scope"
     groups:
-      mui:
+      tailwind:
         patterns:
-          - "@mui/*"
-          - "@emotion/*"
+          - "tailwindcss"
+          - "@tailwindcss/*"
+          - "postcss"
+          - "prettier-plugin-tailwindcss"
       prisma:
         patterns:
           - "@prisma/*"

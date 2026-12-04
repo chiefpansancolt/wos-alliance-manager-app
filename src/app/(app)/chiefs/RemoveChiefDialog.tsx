@@ -1,13 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogTitle from "@mui/material/DialogTitle";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
+import { Button } from "@/app/_shared/ui/Button";
+import { Dialog } from "@/app/_shared/ui/Dialog";
 import { removeChief } from "./actions";
 
 export function RemoveChiefDialog({
@@ -27,25 +23,23 @@ export function RemoveChiefDialog({
 
   return (
     <>
-      <Button color="error" variant="contained" size="large" onClick={() => setOpen(true)}>
+      <Button variant="danger" onClick={() => setOpen(true)}>
         Remove chief
       </Button>
-      <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby="remove-chief-title">
-        <form action={removeChief}>
+      <Dialog open={open} onClose={() => setOpen(false)} labelledBy="remove-chief-title">
+        <form action={removeChief} className="flex flex-col gap-4 p-6">
           <input type="hidden" name="id" value={chiefId} />
-          <DialogTitle id="remove-chief-title">Remove {name}?</DialogTitle>
-          <DialogContent>
-            <DialogContentText>
-              This permanently deletes the chief, their event assignments and their notes.{farmNote}{" "}
-              This cannot be undone.
-            </DialogContentText>
-          </DialogContent>
-          <DialogActions sx={{ px: 3, pb: 2 }}>
-            <Button color="inherit" size="large" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <SubmitButton color="error">Remove chief</SubmitButton>
-          </DialogActions>
+          <h2 id="remove-chief-title" className="text-xl font-semibold">
+            Remove {name}?
+          </h2>
+          <p className="text-sm text-muted">
+            This permanently deletes the chief, their event assignments and their notes.{farmNote}{" "}
+            This cannot be undone.
+          </p>
+          <div className="flex justify-end gap-2">
+            <Button onClick={() => setOpen(false)}>Cancel</Button>
+            <SubmitButton variant="danger">Remove chief</SubmitButton>
+          </div>
         </form>
       </Dialog>
     </>

@@ -29,7 +29,7 @@ is not done until it has been checked there.
 
 ## Icons
 
-MUI icons only. Never use a Unicode glyph as an icon.
+Icons are inline SVG components from `src/app/_shared/ui/icons.tsx`. Never use a Unicode glyph as an icon.
 
 ## Settings sprawl
 

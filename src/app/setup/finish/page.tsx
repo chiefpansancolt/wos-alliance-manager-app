@@ -1,4 +1,3 @@
-import Box from "@mui/material/Box";
 import { prisma } from "@/lib/prisma";
 import { FinishForm } from "../FinishForm";
 import { SetupFrame } from "../SetupFrame";
@@ -8,23 +7,10 @@ export const dynamic = "force-dynamic";
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        justifyContent: "space-between",
-        gap: 2,
-        border: 1,
-        borderColor: "divider",
-        borderRadius: 1,
-        px: 2,
-        py: 1.25,
-      }}
-    >
+    <div className="flex justify-between gap-4 rounded-md border border-line px-4 py-2.5">
       <span>{label}</span>
-      <Box component="strong" sx={{ textAlign: "right" }}>
-        {value}
-      </Box>
-    </Box>
+      <strong className="text-right">{value}</strong>
+    </div>
   );
 }
 
@@ -43,15 +29,13 @@ export default async function SetupFinishPage() {
       description="You can change everything here later from settings."
     >
       <FinishForm>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <div className="flex flex-col gap-2">
           <SummaryRow label="Database" value="Connected" />
           <SummaryRow label={`Site admin (${user.rank})`} value={user.username} />
           <SummaryRow label="Alliances" value={allianceSummary} />
           <SummaryRow label="Email" value={smtp ? "Configured" : "Skipped for now"} />
-        </Box>
-        <Box component="p" sx={{ m: 0, color: "text.secondary", fontSize: 14 }}>
-          Next: add your chiefs, then invite other leadership.
-        </Box>
+        </div>
+        <p className="text-sm text-muted">Next: add your chiefs, then invite other leadership.</p>
       </FinishForm>
     </SetupFrame>
   );

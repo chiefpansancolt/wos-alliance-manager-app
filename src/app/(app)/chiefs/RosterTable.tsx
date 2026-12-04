@@ -1,14 +1,7 @@
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import { TextLink } from "@/app/_shared/Links";
+import { Panel } from "@/app/_shared/ui/Panel";
+import { TextLink } from "@/app/_shared/ui/Button";
 import { REGION_LABELS, formatFurnace, formatPower } from "@/lib/chiefs/labels";
-import type { RegionValue, RLevelValue, ChiefStatusValue } from "@/lib/chiefs/labels";
+import type { ChiefStatusValue, RegionValue, RLevelValue } from "@/lib/chiefs/labels";
 import { AllianceChip, RLevelChip, StatusChip } from "./chips";
 
 export interface RosterRow {
@@ -30,7 +23,7 @@ function AccountCell({ row }: { row: RosterRow }) {
   return (
     <>
       Farm
-      <Box sx={{ fontSize: 12, color: "text.secondary" }}>
+      <div className="text-xs text-muted">
         {row.mainChief ? (
           <>
             Main: <TextLink href={`/chiefs/${row.mainChief.id}`}>{row.mainChief.name}</TextLink>
@@ -38,7 +31,7 @@ function AccountCell({ row }: { row: RosterRow }) {
         ) : (
           "Unlinked"
         )}
-      </Box>
+      </div>
     </>
   );
 }
@@ -51,35 +44,39 @@ function RosterCard({ row }: { row: RosterRow }) {
     ["Region", REGION_LABELS[row.region]],
   ];
   return (
-    <Paper variant="outlined" sx={{ p: 2 }}>
-      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 1 }}>
-        <TextLink href={`/chiefs/${row.id}`} sx={{ fontWeight: 600, fontSize: 16 }}>
+    <Panel className="p-4">
+      <div className="flex items-center justify-between gap-2">
+        <TextLink href={`/chiefs/${row.id}`} className="text-base font-semibold">
           {row.name}
         </TextLink>
-        <TextLink href={`/chiefs/${row.id}/edit`} sx={{ fontSize: 13, p: 1 }}>
+        <TextLink
+          href={`/chiefs/${row.id}/edit`}
+          aria-label={`Edit ${row.name}`}
+          className="p-2 text-[13px]"
+        >
           Edit
         </TextLink>
-      </Box>
-      <Box sx={{ display: "flex", gap: 0.75, flexWrap: "wrap", my: 1.25 }}>
+      </div>
+      <div className="my-3 flex flex-wrap gap-1.5">
         <AllianceChip kind={row.alliance} />
         <RLevelChip level={row.rLevel} />
         <StatusChip status={row.status} />
-      </Box>
-      <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.25 }}>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
         {details.map(([label, value]) => (
-          <Box key={label}>
-            <Box sx={{ fontSize: 12, fontWeight: 600, color: "text.secondary" }}>{label}</Box>
-            <Box sx={{ fontSize: 14 }}>{value}</Box>
-          </Box>
+          <div key={label}>
+            <div className="text-xs font-semibold text-muted">{label}</div>
+            <div className="text-sm">{value}</div>
+          </div>
         ))}
-        <Box>
-          <Box sx={{ fontSize: 12, fontWeight: 600, color: "text.secondary" }}>Account</Box>
-          <Box sx={{ fontSize: 14 }}>
+        <div>
+          <div className="text-xs font-semibold text-muted">Account</div>
+          <div className="text-sm">
             <AccountCell row={row} />
-          </Box>
-        </Box>
-      </Box>
-    </Paper>
+          </div>
+        </div>
+      </div>
+    </Panel>
   );
 }
 
@@ -98,68 +95,65 @@ const HEADERS = [
 export function RosterTable({ rows }: { rows: RosterRow[] }) {
   return (
     <>
-      <TableContainer
-        component={Paper}
-        variant="outlined"
-        sx={{ display: { xs: "none", md: "block" } }}
-      >
-        <Table sx={{ minWidth: 1040 }}>
-          <TableHead>
-            <TableRow sx={{ bgcolor: "action.hover" }}>
+      <Panel className="hidden overflow-x-auto md:block">
+        <table className="w-full min-w-[1040px] border-collapse text-sm">
+          <thead>
+            <tr className="bg-subtle">
               {HEADERS.map((header) => (
-                <TableCell
+                <th
                   key={header}
-                  sx={{ fontSize: 12, fontWeight: 600, color: "text.secondary" }}
+                  scope="col"
+                  className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
                 >
                   {header}
-                </TableCell>
+                </th>
               ))}
-              <TableCell>
-                <Box component="span" sx={{ position: "absolute", left: -9999 }}>
-                  Actions
-                </Box>
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
+              <th scope="col" className="border-b-2 border-line px-3 py-2.5">
+                <span className="sr-only">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
             {rows.map((row) => (
-              <TableRow key={row.id} sx={{ verticalAlign: "top" }}>
-                <TableCell>
-                  <TextLink href={`/chiefs/${row.id}`} sx={{ fontWeight: 600 }}>
+              <tr key={row.id} className="align-top [&:last-child>td]:border-b-0">
+                <td className="border-b border-line px-3 py-3">
+                  <TextLink href={`/chiefs/${row.id}`} className="font-semibold">
                     {row.name}
                   </TextLink>
-                </TableCell>
-                <TableCell>{row.gameId}</TableCell>
-                <TableCell>
+                </td>
+                <td className="border-b border-line px-3 py-3">{row.gameId}</td>
+                <td className="border-b border-line px-3 py-3">
                   <RLevelChip level={row.rLevel} />
-                </TableCell>
-                <TableCell>
+                </td>
+                <td className="border-b border-line px-3 py-3">
                   <AllianceChip kind={row.alliance} />
-                </TableCell>
-                <TableCell>
+                </td>
+                <td className="border-b border-line px-3 py-3">
                   <AccountCell row={row} />
-                </TableCell>
-                <TableCell>{formatFurnace(row.furnaceLevel)}</TableCell>
-                <TableCell>{formatPower(row.power)}</TableCell>
-                <TableCell>{REGION_LABELS[row.region]}</TableCell>
-                <TableCell>
+                </td>
+                <td className="border-b border-line px-3 py-3">
+                  {formatFurnace(row.furnaceLevel)}
+                </td>
+                <td className="border-b border-line px-3 py-3">{formatPower(row.power)}</td>
+                <td className="border-b border-line px-3 py-3">{REGION_LABELS[row.region]}</td>
+                <td className="border-b border-line px-3 py-3">
                   <StatusChip status={row.status} />
-                </TableCell>
-                <TableCell>
+                </td>
+                <td className="border-b border-line px-3 py-3">
                   <TextLink href={`/chiefs/${row.id}/edit`} aria-label={`Edit ${row.name}`}>
                     Edit
                   </TextLink>
-                </TableCell>
-              </TableRow>
+                </td>
+              </tr>
             ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-      <Box sx={{ display: { xs: "flex", md: "none" }, flexDirection: "column", gap: 1.5 }}>
+          </tbody>
+        </table>
+      </Panel>
+      <div className="flex flex-col gap-3 md:hidden">
         {rows.map((row) => (
           <RosterCard key={row.id} row={row} />
         ))}
-      </Box>
+      </div>
     </>
   );
 }

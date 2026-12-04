@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --page: #f1f6fb;
+  --surface: #ffffff;
+  --subtle: #e0ecfa;
+  --fg: #0f1b2d;
+  --muted: #4b5e75;
+  --line: #cfddeb;
+  --field: #6f86a3;
+  --primary: #1d5fb0;
+  --on-primary: #ffffff;
+  --link: #1d5fb0;
+  --danger: #b3261e;
+  --on-danger: #ffffff;
+  --info-bg: #e5f6fd;
+  --info-fg: #014361;
+  --error-bg: #fdeded;
+  --error-fg: #5f2120;
+  --success-bg: #edf7ed;
+  --success-fg: #1e4620;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b1b33;
+    --surface: #0e2240;
+    --subtle: #14305a;
+    --fg: #eaf3ff;
+    --muted: #a6bad2;
+    --line: #244268;
+    --field: #5f7da3;
+    --primary: #7cc4ff;
+    --on-primary: #0b1b33;
+    --link: #7cc4ff;
+    --danger: #f28b82;
+    --on-danger: #1a0b0a;
+    --info-bg: #0b2a3a;
+    --info-fg: #b5e3f7;
+    --error-bg: #3a1514;
+    --error-fg: #f7c9c6;
+    --success-bg: #12301a;
+    --success-fg: #c3e6c8;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-info-bg: var(--info-bg);
+  --color-info-fg: var(--info-fg);
+  --color-error-bg: var(--error-bg);
+  --color-error-fg: var(--error-fg);
+  --color-success-bg: var(--success-bg);
+  --color-success-fg: var(--success-fg);
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-brand: var(--font-lilita), var(--font-plex-sans), sans-serif;
+}
+
+/* The sidebar and sign-in header stay navy in both color schemes. */
+@theme {
+  --color-navy: #0e2240;
+  --color-navy-line: #244268;
+  --color-navy-fg: #eaf3ff;
+  --color-navy-muted: #9fb6d3;
+  --color-accent: #7cc4ff;
+  --color-accent-ink: #0b1b33;
+}
+
+body {
+  background-color: var(--page);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

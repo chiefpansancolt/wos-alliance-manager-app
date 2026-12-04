@@ -1,7 +1,4 @@
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
+import { Panel } from "@/app/_shared/ui/Panel";
 import type { SetupStepKey } from "@/lib/setup/steps";
 import { StepIndicator } from "./StepIndicator";
 
@@ -14,21 +11,17 @@ interface SetupFrameProps {
 
 export function SetupFrame({ active, title, description, children }: SetupFrameProps) {
   return (
-    <Stack spacing={2.5}>
+    <div className="flex flex-col gap-5">
       <StepIndicator active={active} />
-      <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3 } }}>
-        <Stack spacing={2.5}>
-          <Box>
-            <Typography variant="h1" sx={{ fontSize: 26, fontWeight: 600 }}>
-              {title}
-            </Typography>
-            <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-              {description}
-            </Typography>
-          </Box>
+      <Panel className="p-5 sm:p-6">
+        <div className="flex flex-col gap-5">
+          <div>
+            <h1 className="text-[26px] leading-tight font-semibold">{title}</h1>
+            <p className="mt-1 text-muted">{description}</p>
+          </div>
           {children}
-        </Stack>
-      </Paper>
-    </Stack>
+        </div>
+      </Panel>
+    </div>
   );
 }

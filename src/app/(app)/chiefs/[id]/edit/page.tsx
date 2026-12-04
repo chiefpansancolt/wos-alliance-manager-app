@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/app/_shared/PageHeader";
-import { TextLink } from "@/app/_shared/Links";
+import { TextLink } from "@/app/_shared/ui/Button";
 import { getChief, listAllianceKinds, listMainChiefs } from "@/lib/chiefs/queries";
 import { ChiefForm, type ChiefFormValues } from "../../ChiefForm";
 import { RemoveChiefDialog } from "../../RemoveChiefDialog";
@@ -32,7 +32,7 @@ export default async function EditChiefPage({ params }: { params: Promise<{ id: 
         title="Edit chief"
         description="Alliance and account type are separate: a farm account can sit in either alliance."
       />
-      <TextLink href={`/chiefs/${chief.id}`} sx={{ display: "inline-block", mb: 2, fontSize: 14 }}>
+      <TextLink href={`/chiefs/${chief.id}`} className="mb-4 inline-block text-sm">
         &larr; {chief.name}
       </TextLink>
       <ChiefForm

@@ -3,19 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Box from "@mui/material/Box";
-import ButtonBase from "@mui/material/ButtonBase";
-import Drawer from "@mui/material/Drawer";
-import IconButton from "@mui/material/IconButton";
-import MenuIcon from "@mui/icons-material/Menu";
+import clsx from "clsx";
 import { Brand } from "@/app/_shared/Brand";
+import { SideSheet } from "@/app/_shared/ui/Dialog";
+import { MenuIcon } from "@/app/_shared/ui/icons";
 import { signOut } from "@/app/login/actions";
 import type { Viewing } from "@/lib/viewing";
 import type { NavGroup } from "./navigation";
 import { ViewingSwitch } from "./ViewingSwitch";
-
-const SIDEBAR_WIDTH = 248;
-const NAVY = "#0e2240";
 
 interface ShellUser {
   displayName: string;
@@ -40,26 +35,8 @@ function initialsOf(name: string): string {
     .join("");
 }
 
-const navLinkSx = {
-  minHeight: 44,
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "flex-start",
-  px: 1.5,
-  borderRadius: "6px",
-  fontFamily: "inherit",
-  fontSize: 14,
-  color: "#eaf3ff",
-  "&:hover": { bgcolor: "rgba(124,196,255,0.12)" },
-} as const;
-
-const activeNavLinkSx = {
-  ...navLinkSx,
-  bgcolor: "#7cc4ff",
-  color: "#0b1b33",
-  fontWeight: 600,
-  "&:hover": { bgcolor: "#7cc4ff" },
-} as const;
+const NAV_LINK =
+  "flex min-h-11 w-full items-center rounded-md px-3 text-left text-sm text-navy-fg hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 function SidebarContent({
   user,
@@ -72,177 +49,104 @@ function SidebarContent({
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <Box
-      sx={{
-        bgcolor: NAVY,
-        color: "#eaf3ff",
-        p: 2.5,
-        height: "100%",
-        boxSizing: "border-box",
-        display: "flex",
-        flexDirection: "column",
-        gap: 3,
-      }}
-    >
+    <div className="flex min-h-full flex-col gap-6 bg-navy p-5 text-navy-fg">
       <Brand />
       {showViewing && <ViewingSwitch viewing={viewing} />}
-      <Box
-        component="nav"
-        aria-label="Main"
-        sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}
-      >
+      <nav aria-label="Main" className="flex flex-col gap-5">
         {groups.map((group) => (
-          <Box
-            key={group.heading ?? "main"}
-            sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}
-          >
+          <div key={group.heading ?? "main"} className="flex flex-col gap-1">
             {group.heading && (
-              <Box
-                component="span"
-                sx={{ fontSize: 12, fontWeight: 600, color: "#9fb6d3", px: 1.5, pb: 0.5 }}
-              >
+              <span className="px-3 pb-1 text-xs font-semibold text-navy-muted">
                 {group.heading}
-              </Box>
+              </span>
             )}
             {group.items.map((item) => (
-              <ButtonBase
+              <Link
                 key={item.href}
-                component={Link}
                 href={item.href}
                 onClick={onNavigate}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                sx={isActive(item.href) ? activeNavLinkSx : navLinkSx}
+                className={clsx(
+                  NAV_LINK,
+                  isActive(item.href) && "bg-accent font-semibold text-accent-ink hover:bg-accent",
+                )}
               >
                 {item.label}
-              </ButtonBase>
+              </Link>
             ))}
-          </Box>
+          </div>
         ))}
-      </Box>
-      <Box
-        sx={{
-          mt: "auto",
-          borderTop: "1px solid #244268",
-          pt: 2,
-          display: "flex",
-          flexDirection: "column",
-          gap: 1,
-        }}
-      >
-        <ButtonBase
-          component={Link}
+      </nav>
+      <div className="mt-auto flex flex-col gap-2 border-t border-navy-line pt-4">
+        <Link
           href="/account"
           onClick={onNavigate}
           aria-label="Account settings"
-          sx={{ ...navLinkSx, gap: 1.25, minHeight: 52, py: 0.75, px: 1 }}
+          className={clsx(NAV_LINK, "min-h-13 gap-3 px-2 py-1.5")}
         >
-          <Box
-            aria-hidden
-            sx={{
-              width: 36,
-              height: 36,
-              borderRadius: "50%",
-              bgcolor: "#7cc4ff",
-              color: "#0b1b33",
-              fontWeight: 600,
-              fontSize: 14,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flex: "none",
-            }}
+          <span
+            aria-hidden="true"
+            className="flex size-9 flex-none items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-ink"
           >
             {initialsOf(user.displayName)}
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              lineHeight: 1.3,
-              textAlign: "left",
-              minWidth: 0,
-            }}
-          >
-            <Box
-              component="strong"
-              sx={{ fontSize: 14, overflow: "hidden", textOverflow: "ellipsis" }}
-            >
-              {user.displayName}
-            </Box>
-            <Box component="span" sx={{ fontSize: 12, color: "#9fb6d3" }}>
+          </span>
+          <span className="flex min-w-0 flex-col leading-snug">
+            <strong className="truncate text-sm">{user.displayName}</strong>
+            <span className="text-xs text-navy-muted">
               {user.rank}
               {user.isSiteAdmin ? " · Site admin" : ""}
-            </Box>
-          </Box>
-        </ButtonBase>
+            </span>
+          </span>
+        </Link>
         <form action={signOut}>
-          <ButtonBase
+          <button
             type="submit"
-            sx={{ ...navLinkSx, minHeight: 44, color: "#7cc4ff", fontSize: 13, width: "100%" }}
+            className={clsx(NAV_LINK, "cursor-pointer text-[13px] text-accent")}
           >
             Sign out
-          </ButtonBase>
+          </button>
         </form>
-      </Box>
-    </Box>
+      </div>
+    </div>
   );
 }
 
 export function AppShell({ children, ...sidebarProps }: AppShellProps) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "background.default" }}>
-      <Box
-        component="aside"
-        sx={{
-          display: { xs: "none", md: "block" },
-          width: SIDEBAR_WIDTH,
-          flex: "none",
-          position: "sticky",
-          top: 0,
-          height: "100vh",
-          overflowY: "auto",
-        }}
-      >
+    <div className="flex min-h-screen">
+      <aside className="sticky top-0 hidden h-dvh w-62 flex-none overflow-y-auto md:block">
         <SidebarContent {...sidebarProps} />
-      </Box>
+      </aside>
 
-      <Box sx={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
-        <Box
-          component="header"
-          sx={{
-            display: { xs: "flex", md: "none" },
-            alignItems: "center",
-            justifyContent: "space-between",
-            bgcolor: NAVY,
-            px: 2,
-            py: 1,
-          }}
-        >
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between bg-navy px-4 py-2 md:hidden">
           <Brand />
-          <IconButton
+          <button
+            type="button"
             aria-label="Open menu"
-            onClick={() => setDrawerOpen(true)}
-            sx={{ color: "#eaf3ff", width: 44, height: 44 }}
+            onClick={() => setMenuOpen(true)}
+            className="flex size-11 cursor-pointer items-center justify-center rounded-md text-navy-fg hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent"
           >
             <MenuIcon />
-          </IconButton>
-        </Box>
-        <Drawer
-          anchor="left"
-          open={drawerOpen}
-          onClose={() => setDrawerOpen(false)}
-          sx={{ display: { md: "none" } }}
-          slotProps={{ paper: { sx: { width: SIDEBAR_WIDTH, bgcolor: NAVY } } }}
+          </button>
+        </header>
+        <SideSheet
+          side="left"
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          labelledBy="menu-title"
+          className="w-62 bg-navy md:hidden"
         >
-          <SidebarContent {...sidebarProps} onNavigate={() => setDrawerOpen(false)} />
-        </Drawer>
+          <h2 id="menu-title" className="sr-only">
+            Menu
+          </h2>
+          <SidebarContent {...sidebarProps} onNavigate={() => setMenuOpen(false)} />
+        </SideSheet>
 
-        <Box component="main" sx={{ p: { xs: 2, sm: 3.5 }, flex: 1, minWidth: 0 }}>
-          {children}
-        </Box>
-      </Box>
-    </Box>
+        <main className="min-w-0 flex-1 p-4 sm:p-7">{children}</main>
+      </div>
+    </div>
   );
 }

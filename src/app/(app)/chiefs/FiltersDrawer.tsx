@@ -2,17 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Checkbox from "@mui/material/Checkbox";
-import Drawer from "@mui/material/Drawer";
-import FormControl from "@mui/material/FormControl";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import FormGroup from "@mui/material/FormGroup";
-import FormLabel from "@mui/material/FormLabel";
-import IconButton from "@mui/material/IconButton";
-import TextField from "@mui/material/TextField";
-import CloseIcon from "@mui/icons-material/Close";
+import { Button } from "@/app/_shared/ui/Button";
+import { Choice, ChoiceGroup } from "@/app/_shared/ui/Choice";
+import { SideSheet } from "@/app/_shared/ui/Dialog";
+import { CloseIcon } from "@/app/_shared/ui/icons";
+import { INPUT_CLASS, LABEL_CLASS } from "@/app/_shared/ui/inputStyles";
 import {
   ACCOUNT_TYPE_LABELS,
   ACCOUNT_TYPES,
@@ -43,31 +37,23 @@ function CheckboxGroup({
   onChange: (next: string[]) => void;
 }) {
   return (
-    <FormControl component="fieldset" variant="standard">
-      <FormLabel component="legend" sx={{ fontSize: 13, fontWeight: 600, mb: 0.5 }}>
-        {legend}
-      </FormLabel>
-      <FormGroup>
-        {options.map((option) => (
-          <FormControlLabel
-            key={option.value}
-            label={option.label}
-            control={
-              <Checkbox
-                checked={selected.includes(option.value)}
-                onChange={(event) =>
-                  onChange(
-                    event.target.checked
-                      ? [...selected, option.value]
-                      : selected.filter((value) => value !== option.value),
-                  )
-                }
-              />
-            }
-          />
-        ))}
-      </FormGroup>
-    </FormControl>
+    <ChoiceGroup legend={legend}>
+      {options.map((option) => (
+        <Choice
+          key={option.value}
+          type="checkbox"
+          label={option.label}
+          checked={selected.includes(option.value)}
+          onChange={(event) =>
+            onChange(
+              event.target.checked
+                ? [...selected, option.value]
+                : selected.filter((value) => value !== option.value),
+            )
+          }
+        />
+      ))}
+    </ChoiceGroup>
   );
 }
 
@@ -83,21 +69,45 @@ function FurnaceSelect({
   onChange: (value: string) => void;
 }) {
   return (
-    <TextField
-      select
-      label={label}
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
-      slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
-      sx={{ flex: 1 }}
-    >
-      <option value="">Any</option>
-      {FURNACE_CHOICES.map((choice) => (
-        <option key={choice.value} value={choice.value}>
-          {choice.label}
-        </option>
-      ))}
-    </TextField>
+    <label className="flex flex-1 flex-col gap-1.5">
+      <span className="text-xs text-muted">{label}</span>
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className={INPUT_CLASS}
+      >
+        <option value="">Any</option>
+        {FURNACE_CHOICES.map((choice) => (
+          <option key={choice.value} value={choice.value}>
+            {choice.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function PowerInput({
+  label,
+  placeholder,
+  value,
+  onChange,
+}: {
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="flex flex-1 flex-col gap-1.5">
+      <span className="text-xs text-muted">{label}</span>
+      <input
+        value={value}
+        placeholder={placeholder}
+        onChange={(event) => onChange(event.target.value)}
+        className={INPUT_CLASS}
+      />
+    </label>
   );
 }
 
@@ -142,26 +152,21 @@ function FiltersForm({
   }
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", height: "100%" }}>
-      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", p: 2 }}>
-        <Box component="h2" sx={{ m: 0, fontSize: 18 }}>
+    <div className="flex h-full flex-col">
+      <div className="flex items-center justify-between p-4">
+        <h2 id="filters-title" className="text-lg font-semibold">
           Filters
-        </Box>
-        <IconButton aria-label="Close filters" onClick={onClose} sx={{ width: 44, height: 44 }}>
+        </h2>
+        <button
+          type="button"
+          aria-label="Close filters"
+          onClick={onClose}
+          className="flex size-11 cursor-pointer items-center justify-center rounded-md hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"
+        >
           <CloseIcon />
-        </IconButton>
-      </Box>
-      <Box
-        sx={{
-          flex: 1,
-          overflowY: "auto",
-          px: 2,
-          pb: 2,
-          display: "flex",
-          flexDirection: "column",
-          gap: 2.5,
-        }}
-      >
+        </button>
+      </div>
+      <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-4 pb-4">
         {showAllianceFilter && (
           <CheckboxGroup
             legend="Alliance"
@@ -197,46 +202,38 @@ function FiltersForm({
           selected={region}
           onChange={setRegion}
         />
-        <Box component="fieldset" sx={{ border: 0, p: 0, m: 0 }}>
-          <FormLabel component="legend" sx={{ fontSize: 13, fontWeight: 600, mb: 1 }}>
-            Furnace level
-          </FormLabel>
-          <Box sx={{ display: "flex", gap: 1.5 }}>
+        <fieldset className="m-0 border-0 p-0">
+          <legend className={`${LABEL_CLASS} mb-2 p-0`}>Furnace level</legend>
+          <div className="flex gap-3">
             <FurnaceSelect label="From" value={furnaceFrom} onChange={setFurnaceFrom} />
             <FurnaceSelect label="To" value={furnaceTo} onChange={setFurnaceTo} />
-          </Box>
-        </Box>
-        <Box component="fieldset" sx={{ border: 0, p: 0, m: 0 }}>
-          <FormLabel component="legend" sx={{ fontSize: 13, fontWeight: 600, mb: 1 }}>
-            Power
-          </FormLabel>
-          <Box sx={{ display: "flex", gap: 1.5 }}>
-            <TextField
+          </div>
+        </fieldset>
+        <fieldset className="m-0 border-0 p-0">
+          <legend className={`${LABEL_CLASS} mb-2 p-0`}>Power</legend>
+          <div className="flex gap-3">
+            <PowerInput
               label="Min"
               placeholder="e.g. 100M"
               value={powerMin}
-              onChange={(event) => setPowerMin(event.target.value)}
-              sx={{ flex: 1 }}
+              onChange={setPowerMin}
             />
-            <TextField
+            <PowerInput
               label="Max"
               placeholder="e.g. 500M"
               value={powerMax}
-              onChange={(event) => setPowerMax(event.target.value)}
-              sx={{ flex: 1 }}
+              onChange={setPowerMax}
             />
-          </Box>
-        </Box>
-      </Box>
-      <Box sx={{ display: "flex", gap: 1, p: 2, borderTop: 1, borderColor: "divider" }}>
-        <Button variant="contained" size="large" onClick={apply} sx={{ flex: 1 }}>
+          </div>
+        </fieldset>
+      </div>
+      <div className="flex gap-2 border-t border-line p-4">
+        <Button variant="primary" onClick={apply} className="flex-1">
           Apply filters
         </Button>
-        <Button variant="outlined" color="inherit" size="large" onClick={() => go({})}>
-          Clear all
-        </Button>
-      </Box>
-    </Box>
+        <Button onClick={() => go({})}>Clear all</Button>
+      </div>
+    </div>
   );
 }
 
@@ -252,13 +249,14 @@ export function FiltersDrawer({
   showAllianceFilter: boolean;
 }) {
   return (
-    <Drawer
-      anchor="right"
+    <SideSheet
+      side="right"
       open={open}
       onClose={onClose}
-      slotProps={{ paper: { sx: { width: "min(100vw, 380px)" } } }}
+      labelledBy="filters-title"
+      className="w-[min(100vw,380px)] bg-surface"
     >
       <FiltersForm filters={filters} showAllianceFilter={showAllianceFilter} onClose={onClose} />
-    </Drawer>
+    </SideSheet>
   );
 }

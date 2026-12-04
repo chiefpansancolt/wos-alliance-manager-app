@@ -1,15 +1,12 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import Alert from "@mui/material/Alert";
-import Checkbox from "@mui/material/Checkbox";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 import { Field } from "@/app/_shared/forms/Field";
 import { FormFooter, SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState, type FormState } from "@/app/_shared/forms/formState";
+import { Alert } from "@/app/_shared/ui/Alert";
+import { Choice } from "@/app/_shared/ui/Choice";
+import { Panel } from "@/app/_shared/ui/Panel";
 import { saveAlliances } from "./actions";
 
 export interface AllianceDefaults {
@@ -36,44 +33,40 @@ function AllianceFields({
   children,
 }: AllianceFieldsProps) {
   return (
-    <Paper variant="outlined" sx={{ p: 2 }}>
-      <Stack spacing={1.5}>
-        <Typography component="h2" sx={{ fontWeight: 600 }}>
-          {title}
-        </Typography>
-        {children}
-        {showFields && (
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-            <Field
-              name={`${prefix}Name`}
-              label="Alliance name"
-              initialValue={defaults?.name}
-              state={state}
-              required
-            />
-            <Field
-              name={`${prefix}Tag`}
-              label="Tag"
-              placeholder="e.g. ABC"
-              initialValue={defaults?.tag}
-              state={state}
-              required
-              sx={{ minWidth: { sm: 140 } }}
-            />
-            <Field
-              name={`${prefix}ServerNumber`}
-              numeric
-              label="State / server"
-              placeholder="Number"
-              initialValue={defaults?.serverNumber}
-              state={state}
-              required
-              sx={{ minWidth: { sm: 160 } }}
-            />
-          </Stack>
-        )}
-      </Stack>
-    </Paper>
+    <Panel className="flex flex-col gap-3 p-4">
+      <h2 className="font-semibold">{title}</h2>
+      {children}
+      {showFields && (
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <Field
+            name={`${prefix}Name`}
+            label="Alliance name"
+            initialValue={defaults?.name}
+            state={state}
+            required
+          />
+          <Field
+            name={`${prefix}Tag`}
+            label="Tag"
+            placeholder="e.g. ABC"
+            initialValue={defaults?.tag}
+            state={state}
+            required
+            className="sm:max-w-36"
+          />
+          <Field
+            name={`${prefix}ServerNumber`}
+            numeric
+            label="State / server"
+            placeholder="Number"
+            initialValue={defaults?.serverNumber}
+            state={state}
+            required
+            className="sm:max-w-40"
+          />
+        </div>
+      )}
+    </Panel>
   );
 }
 
@@ -90,32 +83,27 @@ export function AlliancesForm({
   );
 
   return (
-    <form action={formAction} noValidate>
-      <Stack spacing={2.5}>
-        <AllianceFields prefix="main" title="Main alliance" state={state} defaults={main} />
-        <AllianceFields
-          prefix="farm"
-          title="Farm alliance (optional)"
-          state={state}
-          defaults={farm}
-          showFields={trackFarm}
-        >
-          <FormControlLabel
-            control={
-              <Checkbox
-                name="trackFarm"
-                checked={trackFarm}
-                onChange={(event) => setTrackFarm(event.target.checked)}
-              />
-            }
-            label="Also track a farm alliance"
-          />
-        </AllianceFields>
-        {state.error && <Alert severity="error">{state.error}</Alert>}
-        <FormFooter backHref="/setup/admin">
-          <SubmitButton>Continue</SubmitButton>
-        </FormFooter>
-      </Stack>
+    <form action={formAction} noValidate className="flex flex-col gap-5">
+      <AllianceFields prefix="main" title="Main alliance" state={state} defaults={main} />
+      <AllianceFields
+        prefix="farm"
+        title="Farm alliance (optional)"
+        state={state}
+        defaults={farm}
+        showFields={trackFarm}
+      >
+        <Choice
+          type="checkbox"
+          name="trackFarm"
+          label="Also track a farm alliance"
+          checked={trackFarm}
+          onChange={(event) => setTrackFarm(event.target.checked)}
+        />
+      </AllianceFields>
+      {state.error && <Alert severity="error">{state.error}</Alert>}
+      <FormFooter backHref="/setup/admin">
+        <SubmitButton>Continue</SubmitButton>
+      </FormFooter>
     </form>
   );
 }

@@ -1,6 +1,3 @@
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-
 interface PageHeaderProps {
   title: string;
   description?: string;
@@ -9,27 +6,12 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "space-between",
-        alignItems: "flex-end",
-        gap: 1.5,
-        mb: 2.5,
-      }}
-    >
-      <Box>
-        <Typography variant="h1" sx={{ fontSize: 26, fontWeight: 600 }}>
-          {title}
-        </Typography>
-        {description && (
-          <Typography color="text.secondary" sx={{ mt: 0.5, maxWidth: 720 }}>
-            {description}
-          </Typography>
-        )}
-      </Box>
-      {actions && <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>{actions}</Box>}
-    </Box>
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 className="text-[26px] leading-tight font-semibold">{title}</h1>
+        {description && <p className="mt-1 max-w-3xl text-muted">{description}</p>}
+      </div>
+      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+    </div>
   );
 }

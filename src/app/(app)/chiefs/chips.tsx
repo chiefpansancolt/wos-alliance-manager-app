@@ -1,65 +1,28 @@
-import Chip from "@mui/material/Chip";
+import clsx from "clsx";
+import { Chip } from "@/app/_shared/ui/Chip";
 import { STATUS_LABELS, type ChiefStatusValue } from "@/lib/chiefs/labels";
 
-const pill = { fontWeight: 600, borderRadius: 999 } as const;
-
 export function AllianceChip({ kind }: { kind: "main" | "farm" }) {
-  const isMain = kind === "main";
   return (
     <Chip
-      size="small"
-      label={kind.toUpperCase()}
-      sx={{
-        ...pill,
-        bgcolor: isMain ? "text.primary" : "background.paper",
-        color: isMain ? "background.paper" : "text.primary",
-        border: 1,
-        borderColor: "text.primary",
-      }}
-    />
+      className={clsx("border-fg", kind === "main" ? "bg-fg text-surface" : "bg-surface text-fg")}
+    >
+      {kind.toUpperCase()}
+    </Chip>
   );
 }
 
 export function RLevelChip({ level }: { level: string }) {
-  return (
-    <Chip
-      size="small"
-      label={level}
-      sx={{
-        ...pill,
-        bgcolor: "action.hover",
-        color: "text.secondary",
-        border: 1,
-        borderColor: "divider",
-      }}
-    />
-  );
+  return <Chip className="border-line bg-subtle text-muted">{level}</Chip>;
 }
 
-const STATUS_STYLES: Record<ChiefStatusValue, object> = {
-  active: {
-    bgcolor: "primary.main",
-    color: "primary.contrastText",
-    border: 1,
-    borderColor: "primary.main",
-  },
-  casual: {
-    bgcolor: "background.paper",
-    color: "primary.main",
-    border: 1,
-    borderColor: "primary.main",
-  },
-  inactive: {
-    bgcolor: "background.paper",
-    color: "text.secondary",
-    border: "1px dashed",
-    borderColor: "text.secondary",
-  },
-  away: { bgcolor: "action.hover", color: "text.secondary", border: 1, borderColor: "divider" },
+const STATUS_STYLES: Record<ChiefStatusValue, string> = {
+  active: "border-primary bg-primary text-on-primary",
+  casual: "border-primary bg-surface text-link",
+  inactive: "border-dashed border-muted bg-surface text-muted",
+  away: "border-line bg-subtle text-muted",
 };
 
 export function StatusChip({ status }: { status: ChiefStatusValue }) {
-  return (
-    <Chip size="small" label={STATUS_LABELS[status]} sx={{ ...pill, ...STATUS_STYLES[status] }} />
-  );
+  return <Chip className={STATUS_STYLES[status]}>{STATUS_LABELS[status]}</Chip>;
 }

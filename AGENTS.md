@@ -40,8 +40,12 @@ pnpm db:generate    # regenerate the Prisma client after a schema change
 - Next.js 16 with Turbopack and the App Router. Read the relevant guide in
   `node_modules/next/dist/docs/` before writing Next.js code; APIs differ from older versions.
   Request APIs such as `params`, `searchParams`, `cookies()`, and `headers()` are async.
-- UI: MUI v9 with `AppRouterCacheProvider`. Use `sx` for layout, not system props. The theme lives
-  in `src/theme.ts` and follows the wireframe palette.
+- UI: Tailwind CSS v4 with no component library. Colors are CSS variables in `src/app/globals.css`
+  with light and dark values that follow the system setting; use the semantic classes (`bg-surface`,
+  `text-muted`, `border-line`, `bg-primary`). The sidebar and sign-in header use the fixed `navy`
+  colors. Shared pieces live in `src/app/_shared/ui` (button, alert, panel, chip, dialog, choice) and
+  `src/app/_shared/forms`. Modals and flyouts use the native `<dialog>` element through `Dialog` and
+  `SideSheet`. `prettier-plugin-tailwindcss` sorts class names.
 - Data: PostgreSQL through Prisma 7 with the `pg` driver adapter. The datasource URL lives in
   `prisma.config.ts`. The client is generated into `src/generated/prisma` (gitignored). Always import
   `prisma` from `src/lib/prisma.ts`. Never edit a migration that has shipped.
@@ -96,7 +100,7 @@ the buttons. A farm account needs a main on save, but removing a main only unlin
 ## Code style
 
 - Prettier enforces formatting (`.prettierrc.json`). Run `pnpm format` instead of hand-formatting.
-- Icons come from `@mui/icons-material`. Never use a Unicode glyph as an icon.
+- Icons are inline SVG components in `src/app/_shared/ui/icons.tsx`. Never use a Unicode glyph as an icon.
 - No hover-only interactions. Every hover action needs a tap equivalent.
 - No em dashes in comments, docs, or user-facing strings. Use a comma, colon, period, or semicolon.
 - Default to no comment. Comment only a non-obvious constraint, and explain why, not what.

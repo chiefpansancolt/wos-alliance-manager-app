@@ -1,8 +1,6 @@
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Typography from "@mui/material/Typography";
-import { LinkButton } from "@/app/_shared/Links";
 import { PageHeader } from "@/app/_shared/PageHeader";
+import { LinkButton } from "@/app/_shared/ui/Button";
+import { Panel } from "@/app/_shared/ui/Panel";
 import { listAllianceKinds, listRoster } from "@/lib/chiefs/queries";
 import {
   activeFilterCount,
@@ -36,12 +34,12 @@ export default async function ChiefsPage({
   };
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+    <div className="flex flex-col gap-5">
       <PageHeader
         title="Chiefs"
         description="One list across both alliances, tagged by alliance. Leadership only: chiefs are records here, not users."
         actions={
-          <LinkButton href="/chiefs/new" variant="contained" size="large">
+          <LinkButton href="/chiefs/new" variant="primary">
             + Add chief
           </LinkButton>
         }
@@ -49,65 +47,41 @@ export default async function ChiefsPage({
       <RosterStats stats={stats} />
       <RosterToolbar filters={filters} showAllianceFilter={viewing === "both" && hasFarmAlliance} />
       {rows.length === 0 ? (
-        <Paper variant="outlined" sx={{ p: 4, textAlign: "center" }}>
-          <Typography sx={{ fontWeight: 600 }}>
+        <Panel className="p-8 text-center">
+          <p className="font-semibold">
             {isFiltered ? "No chiefs match these filters." : "No chiefs yet."}
-          </Typography>
-          <Typography color="text.secondary" sx={{ mt: 0.5, mb: 2 }}>
+          </p>
+          <p className="mt-1 mb-4 text-muted">
             {isFiltered
               ? "Try removing a filter or searching for something else."
               : "Add your first chief to start building the roster."}
-          </Typography>
+          </p>
           {isFiltered ? (
-            <LinkButton href="/chiefs" variant="outlined" color="inherit" size="large">
-              Clear filters
-            </LinkButton>
+            <LinkButton href="/chiefs">Clear filters</LinkButton>
           ) : (
-            <LinkButton href="/chiefs/new" variant="contained" size="large">
+            <LinkButton href="/chiefs/new" variant="primary">
               + Add chief
             </LinkButton>
           )}
-        </Paper>
+        </Panel>
       ) : (
         <>
           <RosterTable rows={rows} />
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: 1,
-              color: "text.secondary",
-              fontSize: 13,
-            }}
-          >
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
             <span>
               Showing {firstShown}-{firstShown + rows.length - 1} of {total}
             </span>
-            <Box sx={{ display: "flex", gap: 1 }}>
-              <LinkButton
-                href={pageHref(page - 1)}
-                disabled={page <= 1}
-                variant="outlined"
-                color="inherit"
-                size="large"
-              >
+            <div className="flex gap-2">
+              <LinkButton href={pageHref(page - 1)} disabled={page <= 1}>
                 Prev
               </LinkButton>
-              <LinkButton
-                href={pageHref(page + 1)}
-                disabled={page >= pageCount}
-                variant="outlined"
-                color="inherit"
-                size="large"
-              >
+              <LinkButton href={pageHref(page + 1)} disabled={page >= pageCount}>
                 Next
               </LinkButton>
-            </Box>
-          </Box>
+            </div>
+          </div>
         </>
       )}
-    </Box>
+    </div>
   );
 }

@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Typography from "@mui/material/Typography";
-import { LinkButton, TextLink } from "@/app/_shared/Links";
+import { LinkButton, TextLink } from "@/app/_shared/ui/Button";
+import { Panel } from "@/app/_shared/ui/Panel";
 import { requireUser } from "@/lib/auth/guards";
 import {
   ACCOUNT_TYPE_LABELS,
@@ -23,10 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 function ProfileField({ label, value }: { label: string; value: string }) {
   return (
-    <Box>
-      <Box sx={{ fontSize: 12, fontWeight: 600, color: "text.secondary" }}>{label}</Box>
-      <Box sx={{ fontSize: 16, fontWeight: 600, mt: 0.25 }}>{value}</Box>
-    </Box>
+    <div>
+      <div className="text-xs font-semibold text-muted">{label}</div>
+      <div className="mt-0.5 text-base font-semibold">{value}</div>
+    </div>
   );
 }
 
@@ -45,51 +43,23 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
   }));
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
-      <TextLink href="/chiefs" sx={{ fontSize: 14, alignSelf: "flex-start" }}>
+    <div className="flex flex-col gap-5">
+      <TextLink href="/chiefs" className="self-start text-sm">
         &larr; Chiefs
       </TextLink>
-      <Box
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: "flex-end",
-          gap: 1.5,
-        }}
-      >
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
-          <Typography variant="h1" sx={{ fontSize: 26, fontWeight: 600 }}>
-            {chief.name}
-          </Typography>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-[26px] leading-tight font-semibold">{chief.name}</h1>
           <AllianceChip kind={chief.alliance} />
           <RLevelChip level={chief.rLevel} />
           <StatusChip status={chief.status} />
-        </Box>
-        <LinkButton
-          href={`/chiefs/${chief.id}/edit`}
-          variant="outlined"
-          color="inherit"
-          size="large"
-        >
-          Edit chief
-        </LinkButton>
-      </Box>
+        </div>
+        <LinkButton href={`/chiefs/${chief.id}/edit`}>Edit chief</LinkButton>
+      </div>
 
-      <Paper variant="outlined" component="section" sx={{ p: 2.5 }}>
-        <Typography variant="h2" sx={{ fontSize: 18, mb: 1.75 }}>
-          Profile
-        </Typography>
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "repeat(2, minmax(0, 1fr))",
-              md: "repeat(4, minmax(0, 1fr))",
-            },
-            gap: 2,
-          }}
-        >
+      <Panel as="section" className="p-5">
+        <h2 className="mb-3.5 text-lg font-semibold">Profile</h2>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           <ProfileField label="Chief ID" value={chief.gameId} />
           <ProfileField label="R level" value={chief.rLevel} />
           <ProfileField label="Furnace" value={formatFurnace(chief.furnaceLevel)} />
@@ -101,51 +71,38 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
           />
           <ProfileField label="Account type" value={ACCOUNT_TYPE_LABELS[chief.accountType]} />
           <ProfileField label="Status" value={STATUS_LABELS[chief.status]} />
-        </Box>
+        </div>
         {chief.accountType === "main" && chief.farmAccounts.length > 0 && (
-          <Box sx={{ mt: 2, pt: 1.75, borderTop: 1, borderColor: "divider" }}>
-            <Box sx={{ fontSize: 12, fontWeight: 600, color: "text.secondary" }}>
-              LINKED FARM ACCOUNTS
-            </Box>
-            <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 1 }}>
+          <div className="mt-4 border-t border-line pt-3.5">
+            <div className="text-xs font-semibold text-muted">LINKED FARM ACCOUNTS</div>
+            <div className="mt-2 flex flex-wrap gap-2">
               {chief.farmAccounts.map((farm) => (
-                <LinkButton
-                  key={farm.id}
-                  href={`/chiefs/${farm.id}`}
-                  variant="outlined"
-                  color="inherit"
-                  size="large"
-                >
+                <LinkButton key={farm.id} href={`/chiefs/${farm.id}`}>
                   {farm.name}
                 </LinkButton>
               ))}
-            </Box>
-          </Box>
+            </div>
+          </div>
         )}
         {chief.accountType === "farm" && (
-          <Box sx={{ mt: 2, pt: 1.75, borderTop: 1, borderColor: "divider" }}>
-            <Box sx={{ fontSize: 12, fontWeight: 600, color: "text.secondary" }}>MAIN ACCOUNT</Box>
-            <Box sx={{ mt: 1 }}>
+          <div className="mt-4 border-t border-line pt-3.5">
+            <div className="text-xs font-semibold text-muted">MAIN ACCOUNT</div>
+            <div className="mt-2">
               {chief.mainChief ? (
-                <LinkButton
-                  href={`/chiefs/${chief.mainChief.id}`}
-                  variant="outlined"
-                  color="inherit"
-                  size="large"
-                >
+                <LinkButton href={`/chiefs/${chief.mainChief.id}`}>
                   {chief.mainChief.name}
                 </LinkButton>
               ) : (
-                <Typography color="text.secondary">
+                <p className="text-muted">
                   Not linked to a main account. Edit this chief to link one.
-                </Typography>
+                </p>
               )}
-            </Box>
-          </Box>
+            </div>
+          </div>
         )}
-      </Paper>
+      </Panel>
 
       <NotesSection chiefId={chief.id} notes={notes} isSiteAdmin={user.isSiteAdmin} />
-    </Box>
+    </div>
   );
 }

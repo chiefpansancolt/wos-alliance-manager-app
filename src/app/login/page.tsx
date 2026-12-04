@@ -1,8 +1,5 @@
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 import { AuthShell } from "@/app/_shared/AuthShell";
+import { Panel } from "@/app/_shared/ui/Panel";
 import { safeNextPath } from "@/lib/auth/redirect";
 import { LoginForm } from "./LoginForm";
 
@@ -17,19 +14,15 @@ export default async function LoginPage({
 
   return (
     <AuthShell maxWidth={440}>
-      <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3 } }}>
-        <Stack spacing={2.5}>
-          <Box>
-            <Typography variant="h1" sx={{ fontSize: 26, fontWeight: 600 }}>
-              Sign in
-            </Typography>
-            <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-              Leadership only. Ask your alliance leader for an invite if you do not have an account.
-            </Typography>
-          </Box>
-          <LoginForm next={safeNextPath(next)} />
-        </Stack>
-      </Paper>
+      <Panel className="flex flex-col gap-5 p-5 sm:p-6">
+        <div>
+          <h1 className="text-[26px] leading-tight font-semibold">Sign in</h1>
+          <p className="mt-1 text-muted">
+            Leadership only. Ask your alliance leader for an invite if you do not have an account.
+          </p>
+        </div>
+        <LoginForm next={safeNextPath(next)} />
+      </Panel>
     </AuthShell>
   );
 }

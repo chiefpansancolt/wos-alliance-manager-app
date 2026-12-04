@@ -1,4 +1,4 @@
-import Alert from "@mui/material/Alert";
+import { Alert } from "./ui/Alert";
 import { PageHeader } from "./PageHeader";
 
 export function NotBuiltYet({ title, description }: { title: string; description: string }) {
