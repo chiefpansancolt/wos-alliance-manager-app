@@ -1,0 +1,74 @@
+{
+  "name": "wos-alliance-manager-app",
+  "version": "0.0.0",
+  "description": "Self-hosted alliance manager for Whiteout Survival leadership: chiefs roster, events, time slot assignments, and responsibilities.",
+  "keywords": [
+    "whiteout-survival",
+    "alliance-manager",
+    "self-hosted",
+    "nextjs",
+    "docker"
+  ],
+  "homepage": "https://github.com/chiefpansancolt/wos-alliance-manager-app#readme",
+  "bugs": {
+    "url": "https://github.com/chiefpansancolt/wos-alliance-manager-app/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chiefpansancolt/wos-alliance-manager-app.git"
+  },
+  "author": "Christopher Pezza",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "typecheck": "next typegen && tsc --noEmit",
+    "knip": "knip",
+    "release": "commit-and-tag-version",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.4.0",
+    "@mui/material-nextjs": "^9.4.0",
+    "next": "16.3.8",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.3",
+    "@commitlint/config-conventional": "^21.2.3",
+    "@types/node": "^26.6.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "commit-and-tag-version": "^13.2.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.8",
+    "husky": "^9.1.7",
+    "knip": "^6.39.0",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.9.9",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css}": [
+      "prettier --write"
+    ]
+  }
+}

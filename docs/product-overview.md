@@ -1,0 +1,73 @@
+# Product overview
+
+Alliance Tracker is a self-hosted web app for the leadership of a Whiteout Survival alliance. It
+keeps one roster of chiefs across up to two alliances (usually a main and a farm alliance), logs
+the event times the alliance votes on in game, and records which chief takes which time slot. It
+also tracks who owns which leadership responsibility.
+
+The design source is a wireframe canvas with 26 boards. `docs/screens.md` maps every board to a
+route, and `docs/data-model.md` lists the entities the boards imply.
+
+## Who uses it
+
+Only R5 and R4 members of the alliance sign in. There is one R5. The site admin can be any rank.
+Chiefs are records, not users: a chief never needs an account. This keeps the user table small and
+the access model simple.
+
+## What it does
+
+The Chiefs roster is the center of the app. Each chief has a name, an in-game chief ID, an R level
+(R1 to R5), a furnace level (1 to 30, then FC1 to FC10), power, a region, an activity status
+(Active, Casual, Inactive, Away), and an alliance. Alliance and account type are separate: a farm
+account can sit in either alliance, and a farm account links back to its main chief.
+
+Events are added ad hoc. For each event, leadership logs the top time slots from the in-game vote
+(24-hour UTC), then links each chief to the slot they picked. Each chief also gets a participation
+rating for the event: Always, Usually, Sometimes, or Rarely. The event breakdown page shows chiefs
+grouped by slot, the vote counts, and who is still unassigned, with a button to copy the
+unassigned list.
+
+Responsibilities are named leadership duties (event coordination, recruitment, rally calls). Any
+R5 or R4 can create and edit them and assign R5 and R4 chiefs. The page has a by-responsibility
+view and a by-leader view.
+
+Settings hold the site logo, a stored Discord invite link, and the alliance definitions (name, tag,
+state or server). Each user has an account page for profile, password, optional two-factor
+authentication, and display preferences (language, date format, number format, theme). Event times
+always render as 24-hour UTC regardless of preferences.
+
+Two pages are admin only: Leadership access (invites, ranks, which alliances each person manages,
+default invite expiry) and Email (SMTP used to send invites).
+
+## First-time setup
+
+A five-step wizard runs once on a fresh install, before anyone has signed in: Database, Admin
+account, Alliances, Email (skippable), Finish. The database connection comes from server
+environment variables, not from the wizard. The wizard shows its status and collects the public
+address used in invite links.
+
+## Self-hosting
+
+The target is the same shape as CoreBudget: one Docker image with an embedded PostgreSQL server
+supervised by s6-overlay, or an external Postgres through `DATABASE_URL`. Releases are tagged and
+published to GitHub Container Registry.
+
+## Out of scope
+
+No self-service sign-up: leadership joins by invite link only. No game API integration: all data is
+entered by hand. Chiefs never sign in.
+
+## Open questions
+
+These came up while reading the wireframes and need an answer before the schema is final.
+
+- Does a leadership user link to a chief record? The invite list shows entries like Chief_A (R5),
+  which suggests yes, but the sign-up form only asks for an email and display name.
+- Is "Viewing: Both / Main / Farm" in the sidebar a per-user preference or a per-session filter?
+- Can one event cover both alliances with separate slot lists, or is it one slot list shared by
+  both? The event list shows a BOTH tag, and the breakdown shows chiefs from both alliances under
+  shared slots.
+- What happens to a farm account when its linked main chief is removed? The remove confirmation
+  board (2e) should settle this.
+- Is two-factor authentication optional, as the account page suggests, or required like in
+  CoreBudget?
