@@ -9,7 +9,7 @@ export function Choice({
   ...inputProps
 }: Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> & {
   type: "radio" | "checkbox";
-  label: string;
+  label: React.ReactNode;
 }) {
   return (
     <label className={clsx("flex min-h-11 cursor-pointer items-center gap-2 text-sm", className)}>

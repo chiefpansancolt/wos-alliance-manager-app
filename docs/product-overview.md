@@ -69,6 +69,15 @@ The wireframes do not show how to fix or remove an event, so the breakdown page 
 dialog (name, scope, and times) and a Delete event button. Removing a time unassigns the chiefs linked
 to it. Narrowing the scope removes assignments for chiefs outside it.
 
+## Responsibilities
+
+A responsibility is a named leadership duty with a description and one or more assigned leaders, such
+as Recruitment or Rally calls. Only R5 and R4 chiefs can hold one. Any R5 or R4 can add, edit, assign,
+and delete them. The page shows them two ways: by responsibility, and by leader (every R5 and R4 chief,
+including those with none). A leader's chief profile lists their responsibilities and has an Edit
+assignments button. Deleting a responsibility removes it from every leader. A chief who is changed to
+R3 or lower gives up their responsibilities.
+
 ## Self-hosting
 
 The target is the same shape as CoreBudget: one Docker image with an embedded PostgreSQL server

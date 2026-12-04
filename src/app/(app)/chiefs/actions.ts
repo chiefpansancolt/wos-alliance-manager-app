@@ -6,6 +6,7 @@ import { z } from "zod";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { requireUser } from "@/lib/auth/guards";
 import { chiefSchema, noteTextSchema } from "@/lib/chiefs/schemas";
+import { isLeaderLevel } from "@/lib/responsibilities/leaders";
 import { prisma } from "@/lib/prisma";
 import { firstFieldErrors } from "@/lib/setup/schemas";
 
@@ -96,7 +97,13 @@ export async function updateChief(_prev: FormState, formData: FormData): Promise
   const result = await validateChief(formData, id.data);
   if (result.failure) return result.failure;
 
-  await prisma.chief.update({ where: { id: id.data }, data: result.data });
+  await prisma.$transaction([
+    prisma.chief.update({ where: { id: id.data }, data: result.data }),
+    // Responsibilities belong to R5 and R4 chiefs only, so a demoted chief gives theirs up.
+    ...(isLeaderLevel(result.data.rLevel)
+      ? []
+      : [prisma.responsibilityAssignment.deleteMany({ where: { chiefId: id.data } })]),
+  ]);
   redirect(`/chiefs/${id.data}`);
 }
 

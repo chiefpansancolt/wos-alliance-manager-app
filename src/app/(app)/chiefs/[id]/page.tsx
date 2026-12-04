@@ -11,10 +11,13 @@ import {
 } from "@/lib/chiefs/labels";
 import { getChief, listChiefNotes } from "@/lib/chiefs/queries";
 import { listChiefEvents } from "@/lib/events/queries";
+import { isLeaderLevel } from "@/lib/responsibilities/leaders";
+import { listResponsibilitiesForChief } from "@/lib/responsibilities/queries";
 import { formatTimeOfDay } from "@/lib/events/time";
 import { ParticipationChip, ScopeChip } from "../../events/chips";
 import { formatUtcTimestamp } from "@/lib/formatDate";
 import { AllianceChip, RLevelChip, StatusChip } from "../chips";
+import { ChiefResponsibilities } from "../ChiefResponsibilities";
 import { NotesSection, type NoteView } from "../NotesSection";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -37,6 +40,8 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
   if (!chief) notFound();
 
   const eventAssignments = await listChiefEvents(chief.id);
+  const isLeader = isLeaderLevel(chief.rLevel);
+  const responsibilities = isLeader ? await listResponsibilitiesForChief(chief.id) : [];
 
   const notes: NoteView[] = (await listChiefNotes(chief.id)).map((note) => ({
     id: note.id,
@@ -106,6 +111,10 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
           </div>
         )}
       </Panel>
+
+      {isLeader && (
+        <ChiefResponsibilities chiefId={chief.id} chiefName={chief.name} items={responsibilities} />
+      )}
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold">Event details</h2>

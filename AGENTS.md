@@ -94,6 +94,13 @@ event in one transaction. Editing an event keeps a time slot's id, so chiefs sta
 changed; slots are parked on negative minutes first so two slots can swap times. Never filter with an
 empty `NOT: {}`; Prisma treats it as matching everything.
 
+## Responsibilities
+
+Code lives in `src/app/(app)/responsibilities` and `src/lib/responsibilities`. Add, edit, and delete are
+dialogs on one page, and the chief profile can also set a chief's assignments. Only R5 and R4 chiefs can
+hold a responsibility: `validLeaderIds` drops any other id the form sends, and `updateChief` clears a
+demoted chief's assignments. Reuse `LEADER_LEVELS` instead of repeating the R levels.
+
 ## Decisions to keep
 
 - Only R5 and R4 sign in. Chiefs are records and never need an account.

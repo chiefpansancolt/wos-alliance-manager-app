@@ -129,26 +129,27 @@ model SmtpSettings {
 
 /// A game character tracked by leadership. Chiefs are records and never sign in.
 model Chief {
-  id               String            @id @default(uuid()) @db.Uuid
-  name             String
+  id                        String                     @id @default(uuid()) @db.Uuid
+  name                      String
   /// The numeric player ID shown in the game profile.
-  gameId           String            @unique
-  rLevel           RLevel
+  gameId                    String                     @unique
+  rLevel                    RLevel
   /// 1 to 30, then 31 to 40 for FC1 to FC10.
-  furnaceLevel     Int
-  power            BigInt
-  region           Region
-  alliance         AllianceKind
-  accountType      AccountType
+  furnaceLevel              Int
+  power                     BigInt
+  region                    Region
+  alliance                  AllianceKind
+  accountType               AccountType
   /// Set for farm accounts. Cleared when the linked main chief is removed.
-  mainChiefId      String?           @db.Uuid
-  mainChief        Chief?            @relation("LinkedFarms", fields: [mainChiefId], references: [id], onDelete: SetNull)
-  farmAccounts     Chief[]           @relation("LinkedFarms")
-  status           ChiefStatus
-  notes            ChiefNote[]
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
-  eventAssignments EventAssignment[]
+  mainChiefId               String?                    @db.Uuid
+  mainChief                 Chief?                     @relation("LinkedFarms", fields: [mainChiefId], references: [id], onDelete: SetNull)
+  farmAccounts              Chief[]                    @relation("LinkedFarms")
+  status                    ChiefStatus
+  notes                     ChiefNote[]
+  createdAt                 DateTime                   @default(now())
+  updatedAt                 DateTime                   @updatedAt
+  eventAssignments          EventAssignment[]
+  responsibilityAssignments ResponsibilityAssignment[]
 
   @@index([name])
   @@index([mainChiefId])
@@ -204,5 +205,25 @@ model EventAssignment {
   participation Participation?
 
   @@unique([eventId, chiefId])
+  @@index([chiefId])
+}
+
+/// A leadership duty such as Recruitment, owned by one or more R5 or R4 chiefs.
+model Responsibility {
+  id          String                     @id @default(uuid()) @db.Uuid
+  name        String                     @unique
+  description String                     @default("")
+  assignments ResponsibilityAssignment[]
+  createdAt   DateTime                   @default(now())
+  updatedAt   DateTime                   @updatedAt
+}
+
+model ResponsibilityAssignment {
+  responsibilityId String         @db.Uuid
+  responsibility   Responsibility @relation(fields: [responsibilityId], references: [id], onDelete: Cascade)
+  chiefId          String         @db.Uuid
+  chief            Chief          @relation(fields: [chiefId], references: [id], onDelete: Cascade)
+
+  @@id([responsibilityId, chiefId])
   @@index([chiefId])
 }

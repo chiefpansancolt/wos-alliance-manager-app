@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { TextAreaField } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
-import { initialFormState, type FormState } from "@/app/_shared/forms/formState";
+import { didSucceed, initialFormState } from "@/app/_shared/forms/formState";
 import { Alert } from "@/app/_shared/ui/Alert";
 import { Button } from "@/app/_shared/ui/Button";
 import { Dialog } from "@/app/_shared/ui/Dialog";
@@ -18,10 +18,6 @@ export interface NoteView {
   authorName: string;
   authorRank: string | null;
   canEdit: boolean;
-}
-
-function succeeded(state: FormState): boolean {
-  return state !== initialFormState && !state.error && !state.fieldErrors;
 }
 
 function AddNoteForm({ chiefId }: { chiefId: string }) {
@@ -50,7 +46,7 @@ function AddNoteForm({ chiefId }: { chiefId: string }) {
 function EditNoteDialog({ note, onClose }: { note: NoteView; onClose: () => void }) {
   const [state, formAction] = useActionState(updateNote, initialFormState);
   useEffect(() => {
-    if (succeeded(state)) onClose();
+    if (didSucceed(state)) onClose();
   }, [state, onClose]);
 
   return (
@@ -74,7 +70,7 @@ function EditNoteDialog({ note, onClose }: { note: NoteView; onClose: () => void
 function DeleteNoteDialog({ note, onClose }: { note: NoteView; onClose: () => void }) {
   const [state, formAction] = useActionState(deleteNote, initialFormState);
   useEffect(() => {
-    if (succeeded(state)) onClose();
+    if (didSucceed(state)) onClose();
   }, [state, onClose]);
 
   return (

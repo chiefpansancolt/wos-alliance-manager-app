@@ -38,6 +38,10 @@ rating (`always`, `usually`, `sometimes`, `rarely`). A row exists only while the
 rating, or both. No row means unassigned and not rated. It is deleted with the event, the chief, or
 (for the slot link only) the slot.
 
+`Responsibility` has a unique name and a description. `ResponsibilityAssignment` links it to a chief and
+is deleted with either side. Only chiefs rated R5 or R4 can be assigned; the server checks this on every
+save, and lowering a chief below R4 removes their assignments.
+
 `SmtpSettings` stores the mail host, port, username, encrypted password, from name, and from
 address. Admin only.
 

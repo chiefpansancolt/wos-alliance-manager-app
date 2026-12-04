@@ -50,14 +50,16 @@ export function Dialog({
   onClose,
   labelledBy,
   size = "md",
+  role,
   children,
-}: SheetProps & { size?: keyof typeof DIALOG_WIDTHS }) {
+}: SheetProps & { size?: keyof typeof DIALOG_WIDTHS; role?: "alertdialog" }) {
   const { ref, isClient } = useModalDialog(open);
   if (!isClient) return null;
 
   return createPortal(
     <dialog
       ref={ref}
+      role={role}
       aria-labelledby={labelledBy}
       onClose={onClose}
       onClick={closeOnBackdropClick(onClose)}

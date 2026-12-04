@@ -2,17 +2,13 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
-import { initialFormState, type FormState } from "@/app/_shared/forms/formState";
+import { didSucceed, initialFormState } from "@/app/_shared/forms/formState";
 import { Alert } from "@/app/_shared/ui/Alert";
 import { Button } from "@/app/_shared/ui/Button";
 import { Dialog } from "@/app/_shared/ui/Dialog";
 import { CloseIcon } from "@/app/_shared/ui/icons";
 import { updateEvent } from "../actions";
 import { EventFormBody, type EventFormValues } from "../EventFormBody";
-
-function succeeded(state: FormState): boolean {
-  return state !== initialFormState && !state.error && !state.fieldErrors;
-}
 
 function EditEventForm({
   eventId,
@@ -27,7 +23,7 @@ function EditEventForm({
 }) {
   const [state, formAction] = useActionState(updateEvent, initialFormState);
   useEffect(() => {
-    if (succeeded(state)) onClose();
+    if (didSucceed(state)) onClose();
   }, [state, onClose]);
 
   return (
