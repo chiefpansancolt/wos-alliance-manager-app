@@ -118,9 +118,8 @@ new recovery codes needs the password.
 
 ## Self-hosting
 
-The target is the same shape as CoreBudget: one Docker image with an embedded PostgreSQL server
-supervised by s6-overlay, or an external Postgres through `DATABASE_URL`. Releases are tagged and
-published to GitHub Container Registry.
+The operator runs the Next.js server on their own machine against their own PostgreSQL database,
+set through `DATABASE_URL`. There is no Docker image.
 
 ## Out of scope
 

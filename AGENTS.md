@@ -6,8 +6,8 @@ Guide for AI agents working in this repository.
 
 Alliance Tracker is a self-hosted web app for Whiteout Survival alliance leadership: a chiefs roster
 across up to two alliances, event time slot logging and chief assignment, and leadership
-responsibilities. It is built the same way as CoreBudget: a single Next.js app, Postgres, and one
-Docker image for self-hosting.
+responsibilities. It is built the same way as CoreBudget: a single Next.js app on Postgres that you
+host yourself.
 
 - Repository: https://github.com/chiefpansancolt/wos-alliance-manager-app
 - License: MIT
@@ -54,10 +54,11 @@ pnpm db:generate    # regenerate the Prisma client after a schema change
   client components; shared constants live in `src/lib/auth/passwordPolicy.ts`.
 - Validation: `zod` schemas in `src/lib/setup/schemas.ts`. Server actions return field errors and never
   echo password fields back.
-- Planned, not installed yet: `otplib` for TOTP, `next-intl` for UI strings, `node-cron` for
-  in-process jobs. Add each dependency in the change that first uses it.
-- Self-hosting: one Docker image with embedded Postgres supervised by s6-overlay, modeled on
-  CoreBudget's `Dockerfile` and `docker/` directory. Not added yet.
+- Planned, not installed yet: `next-intl` for UI strings and `node-cron` for in-process jobs. Add each
+  dependency in the change that first uses it.
+- Self-hosting: there is no Docker image, and none is planned. The operator runs the Next.js server
+  (`pnpm build`, then `pnpm start`) against their own PostgreSQL and applies migrations with
+  `pnpm exec prisma migrate deploy`.
 
 ## First-time setup
 

@@ -10,7 +10,7 @@ See the [README](../README.md#local-development) for local setup.
 
 Use the [bug report](ISSUE_TEMPLATE/bug_report.yml) or
 [feature request](ISSUE_TEMPLATE/feature_request.yml) template. For a bug, include how you run the
-app (Docker image or local development), the version or tag, and any relevant logs.
+app (your own server or local development), the version or tag, and any relevant logs.
 
 ## Opening a pull request
 

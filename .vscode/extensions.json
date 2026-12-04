@@ -4,7 +4,6 @@
     "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
     "Prisma.prisma",
-    "ms-azuretools.vscode-docker",
     "redhat.vscode-yaml"
   ]
 }

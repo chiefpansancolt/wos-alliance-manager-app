@@ -6,8 +6,7 @@
     "whiteout-survival",
     "alliance-manager",
     "self-hosted",
-    "nextjs",
-    "docker"
+    "nextjs"
   ],
   "homepage": "https://github.com/chiefpansancolt/wos-alliance-manager-app#readme",
   "bugs": {

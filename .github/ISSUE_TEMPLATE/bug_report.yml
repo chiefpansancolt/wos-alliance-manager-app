@@ -7,7 +7,7 @@ body:
     attributes:
       label: How are you running the app?
       options:
-        - Docker image (docker run or docker compose)
+        - Self-hosted server (pnpm start)
         - Local development (pnpm dev)
     validations:
       required: true
@@ -51,6 +51,6 @@ body:
     attributes:
       label: Relevant logs
       description: >-
-        `docker logs <container>` output, browser console errors, or anything else that looks
+        Server output, browser console errors, or anything else that looks
         relevant. This renders as a code block, so there is no need to add backticks.
       render: shell

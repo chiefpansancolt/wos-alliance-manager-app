@@ -9,7 +9,7 @@ who owns which leadership responsibility.
 
 ## Status
 
-Early development. The first-time setup wizard works. Sign-in and the main features are not built yet.
+Early development. Every screen in the wireframes is built: first-time setup, sign-in, chiefs, events, responsibilities, leadership invites, settings, and account with two-factor.
 The product plan lives in [`docs/`](docs):
 
 - [Product overview](docs/product-overview.md)
@@ -23,7 +23,7 @@ The product plan lives in [`docs/`](docs):
 - Leadership responsibilities, viewable by responsibility or by leader
 - Invite-only access for R5 and R4 leadership, with an admin-only access page
 - First-time setup wizard, optional SMTP for invite email, optional two-factor authentication
-- One Docker image with an embedded PostgreSQL server, or bring your own Postgres
+- Runs on your own server against your own PostgreSQL database
 
 Chiefs are records, not users. Only R5 and R4 members sign in.
 
