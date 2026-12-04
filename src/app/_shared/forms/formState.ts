@@ -1,7 +1,7 @@
-export interface SetupActionState {
+export interface FormState {
   error?: string;
   fieldErrors?: Record<string, string>;
   values?: Record<string, string>;
 }
 
-export const initialSetupState: SetupActionState = {};
+export const initialFormState: FormState = {};

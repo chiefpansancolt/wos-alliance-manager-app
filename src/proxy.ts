@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { getCurrentUser } from "@/lib/auth/session";
 import { getSetupProgress } from "@/lib/setup/state";
+
+const PUBLIC_PREFIXES = ["/invite/"];
 
 function noIndex(response: NextResponse): NextResponse {
   response.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -15,17 +18,27 @@ async function isSetupComplete(): Promise<boolean> {
   }
 }
 
-export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  const inSetup = pathname === "/setup" || pathname.startsWith("/setup/");
-  const setupComplete = await isSetupComplete();
+function redirectTo(request: NextRequest, path: string): NextResponse {
+  return noIndex(NextResponse.redirect(new URL(path, request.url)));
+}
 
-  if (!setupComplete && !inSetup) {
-    return noIndex(NextResponse.redirect(new URL("/setup", request.url)));
+export async function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  const inSetup = pathname === "/setup" || pathname.startsWith("/setup/");
+
+  if (!(await isSetupComplete())) {
+    return inSetup ? noIndex(NextResponse.next()) : redirectTo(request, "/setup");
   }
-  if (setupComplete && inSetup) {
-    return noIndex(NextResponse.redirect(new URL("/", request.url)));
+  if (inSetup) return redirectTo(request, "/");
+
+  const isPublic = pathname === "/login" || PUBLIC_PREFIXES.some((p) => pathname.startsWith(p));
+  const user = await getCurrentUser();
+
+  if (!user && !isPublic) {
+    return redirectTo(request, `/login?next=${encodeURIComponent(pathname + search)}`);
   }
+  if (user && pathname === "/login") return redirectTo(request, "/");
+
   return noIndex(NextResponse.next());
 }
 

@@ -10,9 +10,9 @@ import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import Stack from "@mui/material/Stack";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/passwordPolicy";
-import { Field } from "./Field";
-import { FormFooter, SubmitButton } from "./FormFooter";
-import { initialSetupState } from "./formState";
+import { Field } from "@/app/_shared/forms/Field";
+import { FormFooter, SubmitButton } from "@/app/_shared/forms/FormFooter";
+import { initialFormState } from "@/app/_shared/forms/formState";
 import { saveAdmin } from "./actions";
 
 interface AdminFormProps {
@@ -20,7 +20,7 @@ interface AdminFormProps {
 }
 
 export function AdminForm({ initial }: AdminFormProps) {
-  const [state, formAction] = useActionState(saveAdmin, initialSetupState);
+  const [state, formAction] = useActionState(saveAdmin, initialFormState);
   const rank = state.values?.rank ?? initial?.rank ?? "R5";
   const passwordHelp = initial
     ? "Leave blank to keep the current password."

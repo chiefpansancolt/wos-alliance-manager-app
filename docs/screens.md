@@ -8,6 +8,7 @@ App Router.
 
 | Board | Screen                           | Route              |
 | ----- | -------------------------------- | ------------------ |
+| none  | Sign in (no board yet)           | `/login`           |
 | 7     | Leadership sign up (invite link) | `/invite/[token]`  |
 | 7     | Invalid or expired link state    | `/invite/[token]`  |
 | 11.1  | Setup: Database                  | `/setup`           |
@@ -16,7 +17,8 @@ App Router.
 | 11.4  | Setup: Email (skippable)         | `/setup/email`     |
 | 11.5  | Setup: Finish                    | `/setup/finish`    |
 
-The sign-in page has no board yet. It needs one before the auth work starts.
+The sign-in page has no board. It was built to match the setup cards; send it back to the design
+board if you want a different look.
 
 ## Leadership
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Stack from "@mui/material/Stack";
-import { FormFooter, SubmitButton } from "./FormFooter";
+import { FormFooter, SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { finishSetup } from "./actions";
 
 export function FinishForm({ children }: { children: React.ReactNode }) {

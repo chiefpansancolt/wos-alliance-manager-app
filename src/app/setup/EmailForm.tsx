@@ -4,9 +4,9 @@ import { useActionState, useRef, useState, useTransition } from "react";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
-import { Field } from "./Field";
-import { FormFooter, SkipButton, SubmitButton } from "./FormFooter";
-import { initialSetupState } from "./formState";
+import { Field } from "@/app/_shared/forms/Field";
+import { FormFooter, SkipButton, SubmitButton } from "@/app/_shared/forms/FormFooter";
+import { initialFormState } from "@/app/_shared/forms/formState";
 import { saveEmail, skipEmail, testEmail, type TestEmailResult } from "./actions";
 
 export interface EmailDefaults {
@@ -19,7 +19,7 @@ export interface EmailDefaults {
 }
 
 export function EmailForm({ initial }: { initial: EmailDefaults | null }) {
-  const [state, formAction] = useActionState(saveEmail, initialSetupState);
+  const [state, formAction] = useActionState(saveEmail, initialFormState);
   const [testResult, setTestResult] = useState<TestEmailResult | null>(null);
   const [isTesting, startTest] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);

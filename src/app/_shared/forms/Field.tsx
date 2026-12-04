@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import TextField, { type TextFieldProps } from "@mui/material/TextField";
-import type { SetupActionState } from "./formState";
+import type { FormState } from "./formState";
 
 type FieldProps = Omit<TextFieldProps, "name" | "error" | "defaultValue"> & {
   name: string;
-  state: SetupActionState;
+  state: FormState;
   initialValue?: string;
   numeric?: boolean;
 };
@@ -20,7 +20,7 @@ export function Field({
   onChange,
   ...rest
 }: FieldProps) {
-  const [editedAfter, setEditedAfter] = useState<SetupActionState | null>(null);
+  const [editedAfter, setEditedAfter] = useState<FormState | null>(null);
   const error = editedAfter === state ? undefined : state.fieldErrors?.[name];
 
   return (

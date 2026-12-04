@@ -17,7 +17,7 @@ import {
 } from "@/lib/setup/schemas";
 import { advanceSetup, getDatabaseStatus } from "@/lib/setup/state";
 import { stepPath } from "@/lib/setup/steps";
-import type { SetupActionState } from "./formState";
+import type { FormState } from "@/app/_shared/forms/formState";
 import { requireAdminSetupStep, requireSetupStep } from "./guard";
 
 function echoValues(formData: FormData): Record<string, string> {
@@ -29,14 +29,11 @@ function echoValues(formData: FormData): Record<string, string> {
   return values;
 }
 
-function invalid(formData: FormData, error: ZodError): SetupActionState {
+function invalid(formData: FormData, error: ZodError): FormState {
   return { fieldErrors: firstFieldErrors(error), values: echoValues(formData) };
 }
 
-export async function saveDatabase(
-  _prev: SetupActionState,
-  formData: FormData,
-): Promise<SetupActionState> {
+export async function saveDatabase(_prev: FormState, formData: FormData): Promise<FormState> {
   if ((await getDatabaseStatus()) !== "ready") {
     return { error: "The database is not ready. Fix the status above, then reload this page." };
   }
@@ -54,10 +51,7 @@ export async function saveDatabase(
   redirect(stepPath("admin"));
 }
 
-export async function saveAdmin(
-  _prev: SetupActionState,
-  formData: FormData,
-): Promise<SetupActionState> {
+export async function saveAdmin(_prev: FormState, formData: FormData): Promise<FormState> {
   const { progress, user: currentUser } = await requireSetupStep("admin");
 
   const parsed = adminSchema.safeParse(Object.fromEntries(formData));
@@ -115,10 +109,7 @@ function parseAlliance(formData: FormData, prefix: "main" | "farm") {
   return { data: null, errors };
 }
 
-export async function saveAlliances(
-  _prev: SetupActionState,
-  formData: FormData,
-): Promise<SetupActionState> {
+export async function saveAlliances(_prev: FormState, formData: FormData): Promise<FormState> {
   const { progress } = await requireAdminSetupStep("alliances");
 
   const main = parseAlliance(formData, "main");
@@ -180,10 +171,7 @@ export async function testEmail(formData: FormData): Promise<TestEmailResult> {
     : { status: "error", message: result.error };
 }
 
-export async function saveEmail(
-  _prev: SetupActionState,
-  formData: FormData,
-): Promise<SetupActionState> {
+export async function saveEmail(_prev: FormState, formData: FormData): Promise<FormState> {
   const { progress } = await requireAdminSetupStep("email");
 
   const parsed = emailSchema.safeParse(Object.fromEntries(formData));

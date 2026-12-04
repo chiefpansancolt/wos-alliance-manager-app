@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import type { User } from "@/generated/prisma/client";
 
 const SESSION_IDLE_MS = 24 * 60 * 60 * 1000;
+const LAST_ACTIVE_WRITE_INTERVAL_MS = 60 * 1000;
 
 interface SessionCookieData {
   sessionId?: string;
@@ -49,6 +50,20 @@ export async function getCurrentUser(): Promise<User | null> {
   const idleMs = Date.now() - dbSession.lastActiveAt.getTime();
   if (idleMs > SESSION_IDLE_MS) return null;
 
-  await prisma.userSession.update({ where: { id: sessionId }, data: { lastActiveAt: new Date() } });
+  if (idleMs > LAST_ACTIVE_WRITE_INTERVAL_MS) {
+    await prisma.userSession.update({
+      where: { id: sessionId },
+      data: { lastActiveAt: new Date() },
+    });
+  }
   return dbSession.user;
+}
+
+export async function destroySession(): Promise<void> {
+  const cookieSession = await getCookieSession();
+  const { sessionId } = cookieSession;
+  cookieSession.destroy();
+  if (sessionId) {
+    await prisma.userSession.updateMany({ where: { id: sessionId }, data: { revoked: true } });
+  }
 }

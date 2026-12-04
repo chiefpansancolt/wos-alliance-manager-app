@@ -63,6 +63,16 @@ is `complete`, then locks `/setup` and sends it to `/`. Each step page and actio
 and require the admin session from step 3 on. Going back is allowed and every step saves with an
 upsert.
 
+## Sign-in and the app shell
+
+`src/proxy.ts` sends signed-out requests to `/login?next=...`. `safeNextPath` accepts only same-site
+paths, so a crafted `next` cannot redirect off site. Sign-in answers wrong password and unknown user
+with the same message and the same response time, and locks an identifier for 15 minutes after 10
+failures (in memory, single process). Signed-in pages live in `src/app/(app)`; its layout calls
+`requireUser`, and admin pages call `requireSiteAdmin`, which answers 404 to other leadership. The
+Both, Main, and Farm Viewing switch is a `viewing` cookie read by `src/lib/viewing.ts`. Pages that list
+chiefs or events must filter by it.
+
 ## Decisions to keep
 
 - Only R5 and R4 sign in. Chiefs are records and never need an account.

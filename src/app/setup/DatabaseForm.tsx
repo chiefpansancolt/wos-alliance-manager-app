@@ -7,9 +7,9 @@ import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { DatabaseStatus } from "@/lib/setup/state";
-import { Field } from "./Field";
-import { FormFooter, SubmitButton } from "./FormFooter";
-import { initialSetupState } from "./formState";
+import { Field } from "@/app/_shared/forms/Field";
+import { FormFooter, SubmitButton } from "@/app/_shared/forms/FormFooter";
+import { initialFormState } from "@/app/_shared/forms/formState";
 import { saveDatabase } from "./actions";
 
 function StatusRow({ label, ok, okLabel, failLabel }: StatusRowProps) {
@@ -53,7 +53,7 @@ const PROBLEM_MESSAGES: Record<Exclude<DatabaseStatus, "ready">, string> = {
 };
 
 export function DatabaseForm({ status, publicUrl }: { status: DatabaseStatus; publicUrl: string }) {
-  const [state, formAction] = useActionState(saveDatabase, initialSetupState);
+  const [state, formAction] = useActionState(saveDatabase, initialFormState);
   const ready = status === "ready";
 
   return (

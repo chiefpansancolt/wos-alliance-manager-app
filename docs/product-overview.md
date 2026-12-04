@@ -63,7 +63,8 @@ These came up while reading the wireframes and need an answer before the schema 
 
 - Does a leadership user link to a chief record? The invite list shows entries like Chief_A (R5),
   which suggests yes, but the sign-up form only asks for an email and display name.
-- Is "Viewing: Both / Main / Farm" in the sidebar a per-user preference or a per-session filter?
+- Is "Viewing: Both / Main / Farm" a per-user preference or a per-browser filter? It is built as a
+  per-browser cookie for now. The switch only shows when a farm alliance exists.
 - Can one event cover both alliances with separate slot lists, or is it one slot list shared by
   both? The event list shows a BOTH tag, and the breakdown shows chiefs from both alliances under
   shared slots.

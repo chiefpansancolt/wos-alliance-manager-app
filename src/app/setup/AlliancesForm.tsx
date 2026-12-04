@@ -7,9 +7,9 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { Field } from "./Field";
-import { FormFooter, SubmitButton } from "./FormFooter";
-import { initialSetupState, type SetupActionState } from "./formState";
+import { Field } from "@/app/_shared/forms/Field";
+import { FormFooter, SubmitButton } from "@/app/_shared/forms/FormFooter";
+import { initialFormState, type FormState } from "@/app/_shared/forms/formState";
 import { saveAlliances } from "./actions";
 
 export interface AllianceDefaults {
@@ -21,7 +21,7 @@ export interface AllianceDefaults {
 interface AllianceFieldsProps {
   prefix: "main" | "farm";
   title: string;
-  state: SetupActionState;
+  state: FormState;
   defaults?: AllianceDefaults;
   showFields?: boolean;
   children?: React.ReactNode;
@@ -84,7 +84,7 @@ export function AlliancesForm({
   main?: AllianceDefaults;
   farm?: AllianceDefaults;
 }) {
-  const [state, formAction] = useActionState(saveAlliances, initialSetupState);
+  const [state, formAction] = useActionState(saveAlliances, initialFormState);
   const [trackFarm, setTrackFarm] = useState(
     farm !== undefined || state.values?.trackFarm === "on",
   );
