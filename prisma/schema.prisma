@@ -46,6 +46,24 @@ enum ChiefStatus {
   away
 }
 
+enum EventScope {
+  main
+  farm
+  both
+}
+
+enum EventStatus {
+  upcoming
+  past
+}
+
+enum Participation {
+  always
+  usually
+  sometimes
+  rarely
+}
+
 enum Region {
   na_east
   na_west
@@ -116,25 +134,26 @@ model SmtpSettings {
 
 /// A game character tracked by leadership. Chiefs are records and never sign in.
 model Chief {
-  id           String       @id @default(uuid()) @db.Uuid
-  name         String
+  id               String            @id @default(uuid()) @db.Uuid
+  name             String
   /// The numeric player ID shown in the game profile.
-  gameId       String       @unique
-  rLevel       RLevel
+  gameId           String            @unique
+  rLevel           RLevel
   /// 1 to 30, then 31 to 40 for FC1 to FC10.
-  furnaceLevel Int
-  power        BigInt
-  region       Region
-  alliance     AllianceKind
-  accountType  AccountType
+  furnaceLevel     Int
+  power            BigInt
+  region           Region
+  alliance         AllianceKind
+  accountType      AccountType
   /// Set for farm accounts. Cleared when the linked main chief is removed.
-  mainChiefId  String?      @db.Uuid
-  mainChief    Chief?       @relation("LinkedFarms", fields: [mainChiefId], references: [id], onDelete: SetNull)
-  farmAccounts Chief[]      @relation("LinkedFarms")
-  status       ChiefStatus
-  notes        ChiefNote[]
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
+  mainChiefId      String?           @db.Uuid
+  mainChief        Chief?            @relation("LinkedFarms", fields: [mainChiefId], references: [id], onDelete: SetNull)
+  farmAccounts     Chief[]           @relation("LinkedFarms")
+  status           ChiefStatus
+  notes            ChiefNote[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  eventAssignments EventAssignment[]
 
   @@index([name])
   @@index([mainChiefId])
@@ -151,4 +170,47 @@ model ChiefNote {
   updatedAt DateTime @updatedAt
 
   @@index([chiefId, createdAt])
+}
+
+/// An alliance event such as Bear Trap. Added ad hoc by leadership.
+model Event {
+  id          String            @id @default(uuid()) @db.Uuid
+  name        String
+  scope       EventScope
+  status      EventStatus       @default(upcoming)
+  slots       EventSlot[]
+  assignments EventAssignment[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([status])
+}
+
+/// A time that won the in-game vote, in minutes after midnight UTC.
+model EventSlot {
+  id          String            @id @default(uuid()) @db.Uuid
+  eventId     String            @db.Uuid
+  event       Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  minutes     Int
+  votes       Int?
+  /// Order the times were entered in.
+  position    Int
+  assignments EventAssignment[]
+
+  @@unique([eventId, minutes])
+}
+
+/// Links a chief to an event. A row exists only while the chief has a slot, a rating, or both.
+model EventAssignment {
+  id            String         @id @default(uuid()) @db.Uuid
+  eventId       String         @db.Uuid
+  event         Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  chiefId       String         @db.Uuid
+  chief         Chief          @relation(fields: [chiefId], references: [id], onDelete: Cascade)
+  slotId        String?        @db.Uuid
+  slot          EventSlot?     @relation(fields: [slotId], references: [id], onDelete: SetNull)
+  participation Participation?
+
+  @@unique([eventId, chiefId])
+  @@index([chiefId])
 }

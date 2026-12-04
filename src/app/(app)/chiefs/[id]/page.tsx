@@ -10,6 +10,9 @@ import {
   formatPower,
 } from "@/lib/chiefs/labels";
 import { getChief, listChiefNotes } from "@/lib/chiefs/queries";
+import { listChiefEvents } from "@/lib/events/queries";
+import { formatTimeOfDay } from "@/lib/events/time";
+import { ParticipationChip, ScopeChip } from "../../events/chips";
 import { formatUtcTimestamp } from "@/lib/formatDate";
 import { AllianceChip, RLevelChip, StatusChip } from "../chips";
 import { NotesSection, type NoteView } from "../NotesSection";
@@ -32,6 +35,8 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
   const { id } = await params;
   const [user, chief] = await Promise.all([requireUser(), getChief(id)]);
   if (!chief) notFound();
+
+  const eventAssignments = await listChiefEvents(chief.id);
 
   const notes: NoteView[] = (await listChiefNotes(chief.id)).map((note) => ({
     id: note.id,
@@ -101,6 +106,37 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
           </div>
         )}
       </Panel>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-semibold">Event details</h2>
+        {eventAssignments.length === 0 ? (
+          <p className="text-muted">Not linked to any events yet.</p>
+        ) : (
+          <Panel as="ul" className="m-0 list-none p-0">
+            {eventAssignments.map((assignment) => (
+              <li
+                key={assignment.id}
+                className="flex flex-wrap items-center justify-between gap-2 border-line p-4 not-first:border-t"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <TextLink href={`/events/${assignment.event.id}`} className="font-semibold">
+                    {assignment.event.name}
+                  </TextLink>
+                  <ScopeChip scope={assignment.event.scope} />
+                </div>
+                <div className="flex flex-wrap items-center gap-3 text-sm">
+                  <span>
+                    {assignment.slot
+                      ? `${formatTimeOfDay(assignment.slot.minutes)} UTC`
+                      : "Unassigned"}
+                  </span>
+                  <ParticipationChip level={assignment.participation} />
+                </div>
+              </li>
+            ))}
+          </Panel>
+        )}
+      </section>
 
       <NotesSection chiefId={chief.id} notes={notes} isSiteAdmin={user.isSiteAdmin} />
     </div>

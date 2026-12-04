@@ -86,6 +86,14 @@ the database and a number in the app. Every chief action checks the signed-in us
 Notes can be changed by their author or the site admin, and that check lives in the action, not in
 the buttons. A farm account needs a main on save, but removing a main only unlinks its farms.
 
+## Events
+
+Code lives in `src/app/(app)/events` and `src/lib/events`. Times are stored as minutes after midnight
+UTC and shown through `formatTimeOfDay`. Saving the assignments page replaces every assignment for the
+event in one transaction. Editing an event keeps a time slot's id, so chiefs stay linked when a time is
+changed; slots are parked on negative minutes first so two slots can swap times. Never filter with an
+empty `NOT: {}`; Prisma treats it as matching everything.
+
 ## Decisions to keep
 
 - Only R5 and R4 sign in. Chiefs are records and never need an account.

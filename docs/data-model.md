@@ -27,16 +27,15 @@ power, region, status (`active`, `casual`, `inactive`, `away`), alliance, accoun
 farm account survives its main being removed. `ChiefNote` holds free-text notes per chief with the
 author and timestamps.
 
-`Event` has a name, alliance scope (`main`, `farm`, or `both`), and a status derived from its slots
-or dates.
+`Event` has a name, a scope (`both`, `main`, or `farm`), and a status (`upcoming` or `past`).
 
-`EventSlot` has an event, a UTC time of day, and an in-game vote count.
+`EventSlot` is a time that won the in-game vote, stored as minutes after midnight UTC, with optional
+votes and the order it was entered in. A time is unique within its event.
 
-`EventAssignment` links a chief to an event and, optionally, to one slot, plus a participation
-rating (`always`, `usually`, `sometimes`, `rarely`). A chief with no rating shows as not rated, and
-a chief with no slot shows as unassigned.
-
-`Responsibility` has a name and description. `ResponsibilityAssignment` links it to R5 and R4 chiefs.
+`EventAssignment` links a chief to an event, optionally to one slot, with an optional participation
+rating (`always`, `usually`, `sometimes`, `rarely`). A row exists only while the chief has a slot, a
+rating, or both. No row means unassigned and not rated. It is deleted with the event, the chief, or
+(for the slot link only) the slot.
 
 `SmtpSettings` stores the mail host, port, username, encrypted password, from name, and from
 address. Admin only.

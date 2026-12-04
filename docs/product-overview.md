@@ -53,6 +53,19 @@ accounts are kept and unlinked, and show as Unlinked on the roster until someone
 Any R5 or R4 can add, edit, or remove chiefs. Notes can be edited or deleted by their author, and by
 the site admin. Note times show as 24-hour UTC.
 
+## Events
+
+Events are added ad hoc. Each has a name, a scope (both alliances, main only, or farm only) and a list
+of logged times (24-hour UTC), with an optional in-game vote count per time. The time with the most
+votes is marked Top time. Leadership links each chief in scope to one of the times and rates how
+often they take part: Always, Usually, Sometimes, or Rarely. Regular participants are the chiefs rated
+Always or Usually.
+
+The wireframes do not say how an event becomes Past, so the breakdown page has a Mark as past and
+Reopen button. They also do not show how to fix or remove an event, so the breakdown page has an Edit
+event dialog (name, scope, and times) and a Delete event button. Removing a time unassigns the chiefs
+linked to it. Narrowing the scope removes assignments for chiefs outside it.
+
 ## Self-hosting
 
 The target is the same shape as CoreBudget: one Docker image with an embedded PostgreSQL server
@@ -72,8 +85,7 @@ These came up while reading the wireframes and need an answer before the schema 
   which suggests yes, but the sign-up form only asks for an email and display name.
 - Is "Viewing: Both / Main / Farm" a per-user preference or a per-browser filter? It is built as a
   per-browser cookie for now. The switch only shows when a farm alliance exists.
-- Can one event cover both alliances with separate slot lists, or is it one slot list shared by
-  both? The event list shows a BOTH tag, and the breakdown shows chiefs from both alliances under
-  shared slots.
+- The profile's Event details table in the wireframe has a Last event column. Events have no dates,
+  so the column is left out. Add a date to events if you want it.
 - Is two-factor authentication optional, as the account page suggests, or required like in
   CoreBudget?

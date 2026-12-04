@@ -42,7 +42,7 @@ function closeOnBackdropClick(onClose: () => void) {
   };
 }
 
-const DIALOG_WIDTHS = { md: "max-w-md", lg: "max-w-lg" } as const;
+const DIALOG_WIDTHS = { md: "max-w-md", lg: "max-w-lg", xl: "max-w-[560px]" } as const;
 
 /** A centered modal on the native dialog element, which traps focus and closes on Escape. */
 export function Dialog({
@@ -62,7 +62,7 @@ export function Dialog({
       onClose={onClose}
       onClick={closeOnBackdropClick(onClose)}
       className={clsx(
-        "m-auto w-[calc(100%-2rem)] rounded-lg border border-line bg-surface p-0 text-fg backdrop:bg-black/50",
+        "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-lg border border-line bg-surface p-0 text-fg backdrop:bg-black/50",
         DIALOG_WIDTHS[size],
       )}
     >
