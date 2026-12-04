@@ -70,25 +70,30 @@ enum Region {
 
 /// Singleton row, one per instance.
 model Site {
-  id        String    @id @default("site")
-  setupStep SetupStep @default(database)
-  publicUrl String
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  id               String    @id @default("site")
+  setupStep        SetupStep @default(database)
+  publicUrl        String
+  /// Default lifetime of a new leadership invite link, in days.
+  inviteExpiryDays Int       @default(7)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 }
 
 model User {
-  id           String        @id @default(uuid()) @db.Uuid
-  username     String        @unique
+  id           String         @id @default(uuid()) @db.Uuid
+  username     String         @unique
   displayName  String
-  email        String        @unique
+  email        String         @unique
   passwordHash String
   rank         Rank
-  isSiteAdmin  Boolean       @default(false)
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  isSiteAdmin  Boolean        @default(false)
+  /// Alliances this leader can manage. Site admins manage every alliance.
+  manages      AllianceKind[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
   sessions     UserSession[]
   chiefNotes   ChiefNote[]
+  invitesSent  Invite[]
 }
 
 model UserSession {
@@ -226,4 +231,22 @@ model ResponsibilityAssignment {
 
   @@id([responsibilityId, chiefId])
   @@index([chiefId])
+}
+
+/// A pending invitation for an R5 or R4 leader. Deleted once accepted or revoked.
+model Invite {
+  id             String         @id @default(uuid()) @db.Uuid
+  email          String         @unique
+  displayName    String
+  rank           Rank
+  isSiteAdmin    Boolean        @default(false)
+  manages        AllianceKind[]
+  /// SHA-256 of the token, used to look the invite up.
+  tokenHash      String         @unique
+  /// The token encrypted with APP_ENCRYPTION_KEY, so an admin can copy the link again.
+  tokenEncrypted String
+  expiresAt      DateTime
+  createdById    String?        @db.Uuid
+  createdBy      User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt      DateTime       @default(now())
 }

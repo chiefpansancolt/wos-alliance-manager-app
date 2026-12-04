@@ -2,6 +2,8 @@ export interface FormState {
   error?: string;
   fieldErrors?: Record<string, string>;
   values?: Record<string, string>;
+  /** Set when a settings form saved, so the page can say so. */
+  saved?: boolean;
 }
 
 export const initialFormState: FormState = {};

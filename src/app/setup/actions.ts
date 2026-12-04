@@ -3,18 +3,10 @@
 import { redirect } from "next/navigation";
 import type { ZodError } from "zod";
 import { prisma } from "@/lib/prisma";
-import { decrypt, encrypt } from "@/lib/crypto";
 import { hashPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
-import { sendTestEmail, type SmtpConfig } from "@/lib/mailer";
-import {
-  adminSchema,
-  allianceSchema,
-  databaseSchema,
-  emailSchema,
-  firstFieldErrors,
-  type EmailInput,
-} from "@/lib/setup/schemas";
+import { saveSmtpFromForm, testSmtpFromForm, type TestEmailResult } from "@/lib/email/settings";
+import { adminSchema, allianceSchema, databaseSchema, firstFieldErrors } from "@/lib/setup/schemas";
 import { advanceSetup, getDatabaseStatus } from "@/lib/setup/state";
 import { stepPath } from "@/lib/setup/steps";
 import type { FormState } from "@/app/_shared/forms/formState";
@@ -138,60 +130,23 @@ export async function saveAlliances(_prev: FormState, formData: FormData): Promi
     }
   });
 
+  const kinds = farm?.data ? (["main", "farm"] as const) : (["main"] as const);
+  await prisma.user.updateMany({ where: { isSiteAdmin: true }, data: { manages: [...kinds] } });
+
   await advanceSetup("alliances", progress);
   redirect(stepPath("email"));
 }
 
-export interface TestEmailResult {
-  status: "success" | "error";
-  message: string;
-}
-
-async function resolveSmtpPassword(input: EmailInput): Promise<string | undefined> {
-  if (input.password) return input.password;
-  const saved = await prisma.smtpSettings.findUnique({ where: { id: "smtp" } });
-  const reusesSavedLogin = saved?.username === (input.username ?? null);
-  return saved?.passwordEncrypted && reusesSavedLogin
-    ? decrypt(saved.passwordEncrypted)
-    : undefined;
-}
-
 export async function testEmail(formData: FormData): Promise<TestEmailResult> {
   const { user } = await requireAdminSetupStep("email");
-
-  const parsed = emailSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) {
-    return { status: "error", message: "Fill in the email settings above before sending a test." };
-  }
-
-  const config: SmtpConfig = { ...parsed.data, password: await resolveSmtpPassword(parsed.data) };
-  const result = await sendTestEmail(config, user.email);
-  return result.ok
-    ? { status: "success", message: `Test email sent to ${user.email}.` }
-    : { status: "error", message: result.error };
+  return testSmtpFromForm(formData, user.email);
 }
 
 export async function saveEmail(_prev: FormState, formData: FormData): Promise<FormState> {
   const { progress } = await requireAdminSetupStep("email");
 
-  const parsed = emailSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return invalid(formData, parsed.error);
-
-  const { host, port, username, fromName, fromAddress } = parsed.data;
-  const password = await resolveSmtpPassword(parsed.data);
-  const data = {
-    host,
-    port,
-    fromName,
-    fromAddress,
-    username: username ?? null,
-    passwordEncrypted: username && password ? encrypt(password) : null,
-  };
-  await prisma.smtpSettings.upsert({
-    where: { id: "smtp" },
-    create: { id: "smtp", ...data },
-    update: data,
-  });
+  const result = await saveSmtpFromForm(formData);
+  if (!result.ok) return { fieldErrors: result.fieldErrors, values: result.values };
 
   await advanceSetup("email", progress);
   redirect(stepPath("finish"));

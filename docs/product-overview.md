@@ -78,6 +78,24 @@ including those with none). A leader's chief profile lists their responsibilitie
 assignments button. Deleting a responsibility removes it from every leader. A chief who is changed to
 R3 or lower gives up their responsibilities.
 
+## Leadership access and invites
+
+Only the site admin can open Leadership access and Email. The access page lists every leader and every
+unused invite with rank, admin status, the alliances they manage, expiry, and status. The admin invites
+someone by email address, display name, rank (R5 or R4), site admin or not, and which alliances they
+manage. The invite can be emailed from the admin's own mailbox or created as a link to copy. Links last
+3, 7, or 30 days, and the default is a setting. Each link works once, because the email address is
+locked to the invite.
+
+The invitee opens the link, checks their display name, sets a password, and is signed in. Their rank and
+alliance access come from the invite. A username is made from their email address; they can change it
+later on the Account page. There is one R5: an R5 account, or an unused R5 invite, holds the seat until
+it is revoked. The admin can revoke an unused invite or remove a leader. Removing a leader signs them out
+and keeps the notes they wrote. The admin cannot remove themselves or the last site admin.
+
+The Email page holds the SMTP settings that invites use, with a test button. The same fields appear in
+first-time setup.
+
 ## Self-hosting
 
 The target is the same shape as CoreBudget: one Docker image with an embedded PostgreSQL server
@@ -94,7 +112,9 @@ entered by hand. Chiefs never sign in.
 These came up while reading the wireframes and need an answer before the schema is final.
 
 - Does a leadership user link to a chief record? The invite list shows entries like Chief_A (R5),
-  which suggests yes, but the sign-up form only asks for an email and display name.
+  which suggests yes, but the sign-up form only asks for a display name. Today they are separate.
+- "Alliances they can manage" is stored on each leader but nothing enforces it yet. Decide what a
+  leader may do per alliance before wiring it in.
 - Is "Viewing: Both / Main / Farm" a per-user preference or a per-browser filter? It is built as a
   per-browser cookie for now. The switch only shows when a farm alliance exists.
 - The profile's Event details table in the wireframe has a Last event column. Events are not tracked

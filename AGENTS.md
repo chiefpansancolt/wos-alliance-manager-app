@@ -101,6 +101,16 @@ dialogs on one page, and the chief profile can also set a chief's assignments. O
 hold a responsibility: `validLeaderIds` drops any other id the form sends, and `updateChief` clears a
 demoted chief's assignments. Reuse `LEADER_LEVELS` instead of repeating the R levels.
 
+## Leadership access
+
+Code lives in `src/app/(app)/admin`, `src/app/invite/[token]`, and `src/lib/invites`. Invite tokens are
+256-bit random values. Lookups use the SHA-256 hash, and the encrypted copy exists only so the admin can
+copy a link again. Accepting an invite claims it by deleting the row inside the transaction, so one link
+cannot make two accounts. Only one R5 may exist, counting unused invites, and both the invite and the
+accept step check it. Mail settings share `src/lib/email/settings.ts` between setup and the Email page.
+Dialog forms reset after a failed submit, so echo every control (checkboxes too) through
+`state.values` or it snaps back to its default.
+
 ## Decisions to keep
 
 - Only R5 and R4 sign in. Chiefs are records and never need an account.
