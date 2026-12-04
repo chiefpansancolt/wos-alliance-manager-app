@@ -109,7 +109,9 @@ Code lives in `src/app/(app)/admin`, `src/app/invite/[token]`, and `src/lib/invi
 copy a link again. Accepting an invite claims it by deleting the row inside the transaction, so one link
 cannot make two accounts. Only one R5 may exist, counting unused invites, and both the invite and the
 accept step check it. Mail settings share `src/lib/email/settings.ts` between setup and the Email page.
-Dialog forms reset after a failed submit, so echo every control (checkboxes too) through
+Password resets work the same way: `sendPasswordReset` stores only a hash and emails the link, and
+`resetPassword` claims the token by deleting it inside the transaction. Link tokens come from
+`src/lib/auth/token.ts`. Do not show a reset link to the admin. Dialog forms reset after a failed submit, so echo every control (checkboxes too) through
 `state.values` or it snaps back to its default.
 
 ## Settings and account

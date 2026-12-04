@@ -91,3 +91,28 @@ export async function sendInviteEmail(invite: {
     ].join("\n"),
   });
 }
+
+export async function sendPasswordResetEmail(reset: {
+  to: string;
+  displayName: string;
+  link: string;
+  validForHours: number;
+  requestedBy: string;
+}): Promise<MailResult> {
+  const config = await loadSmtpConfig();
+  if (!config) return { ok: false, error: "Email is not set up yet." };
+
+  return deliver(config, {
+    to: reset.to,
+    subject: "Reset your Alliance Tracker password",
+    text: [
+      `Hi ${reset.displayName},`,
+      "",
+      `${reset.requestedBy} sent you a link to set a new Alliance Tracker password:`,
+      reset.link,
+      "",
+      `The link works once and expires in ${reset.validForHours} hour${reset.validForHours === 1 ? "" : "s"}.`,
+      "Your current password keeps working until you use the link. If you did not expect this email, you can ignore it.",
+    ].join("\n"),
+  });
+}

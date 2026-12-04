@@ -8,8 +8,11 @@ import { encrypt } from "@/lib/crypto";
 import { EXPIRY_DAY_OPTIONS, expiryDate } from "@/lib/invites/expiry";
 import { findRankHolder } from "@/lib/invites/queries";
 import { inviteSchema } from "@/lib/invites/schemas";
-import { generateInviteToken, inviteUrl } from "@/lib/invites/token";
-import { sendInviteEmail } from "@/lib/mailer";
+import { generateToken } from "@/lib/auth/token";
+import { inviteUrl } from "@/lib/invites/token";
+import { resetUrl } from "@/lib/auth/passwordReset";
+import { RESET_LINK_HOURS } from "@/lib/auth/resetLinkHours";
+import { sendInviteEmail, sendPasswordResetEmail } from "@/lib/mailer";
 import { prisma } from "@/lib/prisma";
 import { firstFieldErrors } from "@/lib/setup/schemas";
 
@@ -76,7 +79,7 @@ export async function createInvite(_prev: InviteState, formData: FormData): Prom
   const site = await prisma.site.findUnique({ where: { id: "site" } });
   if (!site) return { error: "The site is not set up yet." };
 
-  const { token, hash } = generateInviteToken();
+  const { token, hash } = generateToken();
   const expiresAt = expiryDate(invite.expiryDays);
   await prisma.$transaction([
     prisma.invite.deleteMany({ where: { email: invite.email } }),
@@ -145,4 +148,41 @@ export async function saveInviteExpiry(days: number): Promise<void> {
   if (!(EXPIRY_DAY_OPTIONS as readonly number[]).includes(days)) return;
   await prisma.site.update({ where: { id: "site" }, data: { inviteExpiryDays: days } });
   revalidatePath("/admin/leadership");
+}
+
+/** Emails a leader a one-time link to set a new password. The admin never sees the link. */
+export async function sendPasswordReset(_prev: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireSiteAdmin();
+  const id = uuid.safeParse(formData.get("id"));
+  const user = id.success ? await prisma.user.findUnique({ where: { id: id.data } }) : null;
+  if (!user) return { error: "This leader no longer exists." };
+  if (user.id === admin.id) {
+    return { error: "Change your own password on the Account page." };
+  }
+
+  const site = await prisma.site.findUnique({ where: { id: "site" } });
+  if (!site) return { error: "The site is not set up yet." };
+
+  const { token, hash } = generateToken();
+  await prisma.passwordResetToken.deleteMany({ where: { userId: user.id } });
+  await prisma.passwordResetToken.create({
+    data: {
+      userId: user.id,
+      tokenHash: hash,
+      expiresAt: new Date(Date.now() + RESET_LINK_HOURS * 60 * 60 * 1000),
+    },
+  });
+
+  const sent = await sendPasswordResetEmail({
+    to: user.email,
+    displayName: user.displayName,
+    link: resetUrl(site.publicUrl, token),
+    validForHours: RESET_LINK_HOURS,
+    requestedBy: admin.displayName,
+  });
+  if (!sent.ok) {
+    await prisma.passwordResetToken.deleteMany({ where: { userId: user.id } });
+    return { error: `The email could not be sent (${sent.error}).` };
+  }
+  return { saved: true };
 }

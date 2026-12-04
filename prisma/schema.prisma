@@ -104,27 +104,28 @@ model Site {
 }
 
 model User {
-  id                       String           @id @default(uuid()) @db.Uuid
-  username                 String           @unique
+  id                       String               @id @default(uuid()) @db.Uuid
+  username                 String               @unique
   displayName              String
-  email                    String           @unique
+  email                    String               @unique
   passwordHash             String
   rank                     Rank
-  isSiteAdmin              Boolean          @default(false)
+  isSiteAdmin              Boolean              @default(false)
   /// Alliances this leader can manage. Site admins manage every alliance.
   manages                  AllianceKind[]
-  language                 String           @default("en")
-  theme                    ThemePref        @default(system)
-  dateFormat               DateFormatPref   @default(iso)
-  numberFormat             NumberFormatPref @default(comma)
+  language                 String               @default("en")
+  theme                    ThemePref            @default(system)
+  dateFormat               DateFormatPref       @default(iso)
+  numberFormat             NumberFormatPref     @default(comma)
   /// The TOTP secret, encrypted with APP_ENCRYPTION_KEY. Set during setup and kept once enabled.
   twoFactorSecretEncrypted String?
-  twoFactorEnabled         Boolean          @default(false)
+  twoFactorEnabled         Boolean              @default(false)
   /// The last accepted TOTP time step, so a code cannot be used twice.
   twoFactorLastStep        Int?
   recoveryCodes            RecoveryCode[]
-  createdAt                DateTime         @default(now())
-  updatedAt                DateTime         @updatedAt
+  passwordResets           PasswordResetToken[]
+  createdAt                DateTime             @default(now())
+  updatedAt                DateTime             @updatedAt
   sessions                 UserSession[]
   chiefNotes               ChiefNote[]
   invitesSent              Invite[]
@@ -296,4 +297,15 @@ model RecoveryCode {
   createdAt DateTime  @default(now())
 
   @@unique([userId, codeHash])
+}
+
+/// A single-use link an admin sends so a leader can set a new password. At most one per leader.
+model PasswordResetToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @unique @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// SHA-256 of the token. The link itself is only ever in the email.
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
 }

@@ -11,6 +11,7 @@ import { RLevelChip } from "../../chiefs/chips";
 import { CopyLinkButton } from "./CopyLinkButton";
 import { ExpirySetting } from "./ExpirySetting";
 import { InviteDialog, type InviteOptions } from "./InviteDialog";
+import { ResetPasswordDialog } from "./ResetPasswordDialog";
 import { RevokeDialog } from "./RevokeDialog";
 
 const STATUS_STYLES = {
@@ -23,14 +24,29 @@ const STATUS_LABELS = { active: "Active", pending: "Pending", expired: "Expired"
 
 function Actions({
   row,
+  emailReady,
+  onReset,
   onRevoke,
 }: {
   row: LeadershipRow;
+  emailReady: boolean;
+  onReset: (row: LeadershipRow) => void;
   onRevoke: (row: LeadershipRow) => void;
 }) {
   return (
     <div className="flex flex-wrap items-center">
       {row.link && <CopyLinkButton link={row.link} />}
+      {row.kind === "user" && !row.isSelf && (
+        <Button
+          variant="text"
+          disabled={!emailReady}
+          title={emailReady ? undefined : "Set up email first"}
+          aria-label={`Reset password for ${row.name}`}
+          onClick={() => onReset(row)}
+        >
+          Reset password
+        </Button>
+      )}
       {!row.isSelf && (
         <Button
           variant="textDanger"
@@ -53,6 +69,7 @@ export function LeadershipView({
 }) {
   const [inviting, setInviting] = useState(false);
   const [revoking, setRevoking] = useState<LeadershipRow | null>(null);
+  const [resetting, setResetting] = useState<LeadershipRow | null>(null);
 
   return (
     <div className="flex flex-col gap-5">
@@ -107,7 +124,12 @@ export function LeadershipView({
                     <Chip className={STATUS_STYLES[row.status]}>{STATUS_LABELS[row.status]}</Chip>
                   </td>
                   <td className="border-b border-line px-3 py-1.5 whitespace-nowrap">
-                    <Actions row={row} onRevoke={setRevoking} />
+                    <Actions
+                      row={row}
+                      emailReady={options.emailReady}
+                      onReset={setResetting}
+                      onRevoke={setRevoking}
+                    />
                   </td>
                 </tr>
               ))}
@@ -138,7 +160,12 @@ export function LeadershipView({
                 )}
               </div>
               <div className="-ml-3">
-                <Actions row={row} onRevoke={setRevoking} />
+                <Actions
+                  row={row}
+                  emailReady={options.emailReady}
+                  onReset={setResetting}
+                  onRevoke={setRevoking}
+                />
               </div>
             </Panel>
           ))}
@@ -155,6 +182,7 @@ export function LeadershipView({
 
       <InviteDialog open={inviting} options={options} onClose={() => setInviting(false)} />
       <RevokeDialog target={revoking} onClose={() => setRevoking(null)} />
+      <ResetPasswordDialog target={resetting} onClose={() => setResetting(null)} />
     </div>
   );
 }

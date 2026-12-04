@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getSetupProgress } from "@/lib/setup/state";
 
-const PUBLIC_PREFIXES = ["/invite/"];
+const PUBLIC_PREFIXES = ["/invite/", "/reset-password/"];
 
 function noIndex(response: NextResponse): NextResponse {
   response.headers.set("X-Robots-Tag", "noindex, nofollow");

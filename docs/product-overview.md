@@ -93,6 +93,15 @@ later on the Account page. There is one R5: an R5 account, or an unused R5 invit
 it is revoked. The admin can revoke an unused invite or remove a leader. Removing a leader signs them out
 and keeps the notes they wrote. The admin cannot remove themselves or the last site admin.
 
+## Password reset
+
+Only the site admin can start a password reset. On Leadership access, Reset password on a leader emails
+that leader a link to set a new password. The admin never sees the link, so a reset cannot be used to
+take over an account. The link works once and expires after an hour, and a newer reset replaces an older
+one. The leader's current password keeps working until they use the link. Setting the new password signs
+out all their devices and sends them to sign in. Two-factor stays required if they turned it on. The
+button is disabled until email is set up. Leaders change their own password on the Account page.
+
 The Email page holds the SMTP settings that invites use, with a test button. The same fields appear in
 first-time setup.
 

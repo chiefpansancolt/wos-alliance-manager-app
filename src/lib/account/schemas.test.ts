@@ -3,6 +3,7 @@ import {
   passwordChangeSchema,
   preferencesSchema,
   profileSchema,
+  resetPasswordSchema,
   twoFactorCodeSchema,
 } from "./schemas";
 
@@ -69,5 +70,19 @@ describe("twoFactorCodeSchema", () => {
   it("rejects anything else", () => {
     expect(twoFactorCodeSchema.safeParse("12345").success).toBe(false);
     expect(twoFactorCodeSchema.safeParse("abcdef").success).toBe(false);
+  });
+});
+
+describe("resetPasswordSchema", () => {
+  it("needs a long password that matches its confirmation", () => {
+    const valid = { newPassword: "a-long-new-password", confirmPassword: "a-long-new-password" };
+    expect(resetPasswordSchema.safeParse(valid).success).toBe(true);
+    expect(
+      resetPasswordSchema.safeParse({ ...valid, newPassword: "short", confirmPassword: "short" })
+        .success,
+    ).toBe(false);
+    expect(
+      resetPasswordSchema.safeParse({ ...valid, confirmPassword: "different-password-1" }).success,
+    ).toBe(false);
   });
 });

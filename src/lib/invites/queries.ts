@@ -2,7 +2,8 @@ import "server-only";
 import { decrypt } from "@/lib/crypto";
 import { prisma } from "@/lib/prisma";
 import { describeExpiry } from "./expiry";
-import { hashInviteToken, inviteUrl } from "./token";
+import { hashToken } from "@/lib/auth/token";
+import { inviteUrl } from "./token";
 
 export interface LeadershipRow {
   key: string;
@@ -85,6 +86,6 @@ export async function findRankHolder(): Promise<string | null> {
 /** The invite for this token, only when it has not expired. */
 export async function findValidInvite(token: string) {
   return prisma.invite.findFirst({
-    where: { tokenHash: hashInviteToken(token), expiresAt: { gt: new Date() } },
+    where: { tokenHash: hashToken(token), expiresAt: { gt: new Date() } },
   });
 }
