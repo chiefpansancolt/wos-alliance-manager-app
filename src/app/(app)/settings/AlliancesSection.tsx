@@ -24,30 +24,34 @@ export function AlliancesSection({
 
   return (
     <form action={formAction} noValidate className="flex flex-col gap-4">
-      <AllianceFields
-        prefix="main"
-        title="Main alliance"
-        state={state}
-        defaults={main}
-        readOnly={!canEdit}
-      />
-      <AllianceFields
-        prefix="farm"
-        title="Farm alliance"
-        state={state}
-        defaults={farm}
-        showFields={trackFarm}
-        readOnly={!canEdit}
-      >
-        <Choice
-          type="checkbox"
-          name="trackFarm"
-          label="Also track a farm alliance"
-          checked={trackFarm}
-          disabled={!canEdit}
-          onChange={(event) => setTrackFarm(event.target.checked)}
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <AllianceFields
+          prefix="main"
+          title="Main alliance"
+          state={state}
+          defaults={main}
+          readOnly={!canEdit}
+          stacked
         />
-      </AllianceFields>
+        <AllianceFields
+          prefix="farm"
+          title="Farm alliance"
+          state={state}
+          defaults={farm}
+          showFields={trackFarm}
+          readOnly={!canEdit}
+          stacked
+        >
+          <Choice
+            type="checkbox"
+            name="trackFarm"
+            label="Also track a farm alliance"
+            checked={trackFarm}
+            disabled={!canEdit}
+            onChange={(event) => setTrackFarm(event.target.checked)}
+          />
+        </AllianceFields>
+      </div>
       {state.error && <Alert severity="error">{state.error}</Alert>}
       {state.saved && <Alert severity="success">Alliances saved.</Alert>}
       {canEdit ? (

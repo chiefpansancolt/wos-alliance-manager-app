@@ -1,5 +1,6 @@
 "use client";
 
+import clsx from "clsx";
 import { Field } from "@/app/_shared/forms/Field";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { Panel } from "@/app/_shared/ui/Panel";
@@ -17,6 +18,8 @@ interface AllianceFieldsProps {
   defaults?: AllianceDefaults;
   showFields?: boolean;
   readOnly?: boolean;
+  /** Puts the name above the tag and state, for a narrow card. */
+  stacked?: boolean;
   children?: React.ReactNode;
 }
 
@@ -27,14 +30,17 @@ export function AllianceFields({
   defaults,
   showFields = true,
   readOnly,
+  stacked,
   children,
 }: AllianceFieldsProps) {
   return (
     <Panel className="flex flex-col gap-3 p-4">
-      <h2 className="font-semibold">{title}</h2>
-      {children}
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4">
+        <h2 className="font-semibold">{title}</h2>
+        {children}
+      </div>
       {showFields && (
-        <div className="flex flex-col gap-4 sm:flex-row">
+        <div className={clsx("flex flex-col gap-4", !stacked && "sm:flex-row")}>
           <Field
             name={`${prefix}Name`}
             label="Alliance name"
@@ -43,27 +49,29 @@ export function AllianceFields({
             required
             readOnly={readOnly}
           />
-          <Field
-            name={`${prefix}Tag`}
-            label="Tag"
-            placeholder="e.g. ABC"
-            initialValue={defaults?.tag}
-            state={state}
-            required
-            readOnly={readOnly}
-            className="sm:max-w-36"
-          />
-          <Field
-            name={`${prefix}ServerNumber`}
-            numeric
-            label="State / server"
-            placeholder="Number"
-            initialValue={defaults?.serverNumber}
-            state={state}
-            required
-            readOnly={readOnly}
-            className="sm:max-w-40"
-          />
+          <div className={stacked ? "flex gap-4" : "contents"}>
+            <Field
+              name={`${prefix}Tag`}
+              label="Tag"
+              placeholder="e.g. ABC"
+              initialValue={defaults?.tag}
+              state={state}
+              required
+              readOnly={readOnly}
+              className={stacked ? undefined : "sm:max-w-36"}
+            />
+            <Field
+              name={`${prefix}ServerNumber`}
+              numeric
+              label="State / server"
+              placeholder="Number"
+              initialValue={defaults?.serverNumber}
+              state={state}
+              required
+              readOnly={readOnly}
+              className={stacked ? undefined : "sm:max-w-40"}
+            />
+          </div>
         </div>
       )}
     </Panel>

@@ -27,7 +27,7 @@ export default async function SettingsPage() {
   };
 
   return (
-    <div className="flex max-w-3xl flex-col gap-5">
+    <div className="flex flex-col gap-5">
       <PageHeader
         title="Alliances & settings"
         description="Track up to two alliances at once, usually a main and a farm alliance."

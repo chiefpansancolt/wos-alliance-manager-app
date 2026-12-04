@@ -12,7 +12,7 @@ export function EmailSettingsForm({ initial }: { initial: SmtpDefaults | null })
   const [state, formAction] = useActionState(saveEmailSettings, initialFormState);
 
   return (
-    <Panel className="max-w-3xl p-5">
+    <Panel className="p-5">
       <form action={formAction} noValidate className="flex flex-col gap-5">
         <h2 className="text-lg font-semibold">Email (your mailbox)</h2>
         <SmtpFields state={state} initial={initial} testAction={testEmailSettings} />
