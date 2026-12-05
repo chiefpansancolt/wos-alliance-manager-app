@@ -21,6 +21,14 @@ describe("inviteSchema", () => {
     expect(result.expiryDays).toBe(7);
   });
 
+  it("allows a link-only invite without an email", () => {
+    expect(inviteSchema.parse({ ...validInvite, email: "  " }).email).toBeNull();
+  });
+
+  it("rejects an email that is not valid", () => {
+    expect(inviteSchema.safeParse({ ...validInvite, email: "not-an-email" }).success).toBe(false);
+  });
+
   it("requires at least one alliance", () => {
     expect(inviteSchema.safeParse({ ...validInvite, manages: [] }).success).toBe(false);
   });

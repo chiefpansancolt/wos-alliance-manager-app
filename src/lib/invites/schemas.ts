@@ -16,7 +16,8 @@ export const createInviteSchema = (v: Validation) =>
       .string()
       .trim()
       .toLowerCase()
-      .pipe(z.email(v("invalidEmail"))),
+      .refine((email) => email === "" || z.email().safeParse(email).success, v("invalidEmail"))
+      .transform((email) => email || null),
     displayName: createDisplayName(v),
     rank: z.enum(["R5", "R4"], { message: v("chooseRank") }),
     isSiteAdmin: z.boolean(),
@@ -28,6 +29,13 @@ export const createInviteSchema = (v: Validation) =>
         v("chooseExpiry"),
       ),
   });
+
+export const createInviteeEmailSchema = (v: Validation) =>
+  z
+    .string()
+    .trim()
+    .toLowerCase()
+    .pipe(z.email(v("invalidEmail")));
 
 export const createAcceptInviteSchema = (v: Validation) =>
   z

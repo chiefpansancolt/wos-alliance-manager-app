@@ -16,7 +16,7 @@ export function SignupForm({
   displayName,
 }: {
   token: string;
-  email: string;
+  email: string | null;
   displayName: string;
 }) {
   const t = useTranslations("invite");
@@ -25,22 +25,33 @@ export function SignupForm({
   return (
     <form action={formAction} className="flex flex-col gap-5">
       <input type="hidden" name="token" value={token} />
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="invite-email" className={LABEL_CLASS}>
-          {t("email")}
-        </label>
-        <input
-          id="invite-email"
+      {email === null ? (
+        <Field
+          name="email"
           type="email"
-          value={email}
-          readOnly
-          aria-describedby="invite-email-note"
-          className={`${INPUT_CLASS} bg-subtle`}
+          label={t("email")}
+          autoComplete="email"
+          state={state}
+          required
         />
-        <p id="invite-email-note" className="text-xs text-muted">
-          {t("emailLocked")}
-        </p>
-      </div>
+      ) : (
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="invite-email" className={LABEL_CLASS}>
+            {t("email")}
+          </label>
+          <input
+            id="invite-email"
+            type="email"
+            value={email}
+            readOnly
+            aria-describedby="invite-email-note"
+            className={`${INPUT_CLASS} bg-subtle`}
+          />
+          <p id="invite-email-note" className="text-xs text-muted">
+            {t("emailLocked")}
+          </p>
+        </div>
+      )}
       <Field
         name="displayName"
         label={t("displayName")}

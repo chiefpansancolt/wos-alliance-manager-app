@@ -8,10 +8,10 @@ import { Alert } from "@/app/_shared/ui/Alert";
 import { Button } from "@/app/_shared/ui/Button";
 import { Dialog } from "@/app/_shared/ui/Dialog";
 import { RESET_LINK_HOURS } from "@/lib/auth/resetLinkHours";
-import type { LeadershipRow } from "@/lib/invites/queries";
+import type { UserRow } from "@/lib/invites/queries";
 import { sendPasswordReset } from "./actions";
 
-function ResetForm({ row, onClose }: { row: LeadershipRow; onClose: () => void }) {
+function ResetForm({ row, onClose }: { row: UserRow; onClose: () => void }) {
   const t = useTranslations("leadership.resetDialog");
   const common = useTranslations("common");
   const [state, formAction] = useActionState(sendPasswordReset, initialFormState);
@@ -58,7 +58,7 @@ export function ResetPasswordDialog({
   target,
   onClose,
 }: {
-  target: LeadershipRow | null;
+  target: UserRow | null;
   onClose: () => void;
 }) {
   return (

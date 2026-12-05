@@ -24,7 +24,9 @@ function RevokeForm({ row, onClose }: { row: LeadershipRow; onClose: () => void 
       <input type="hidden" name="id" value={row.id} />
       <input type="hidden" name="kind" value={row.kind} />
       <h2 id="revoke-title" className="text-xl font-semibold">
-        {isInvite ? t("inviteTitle", { email: row.email }) : t("userTitle", { name: row.name })}
+        {isInvite
+          ? t("inviteTitle", { email: row.email ?? row.name })
+          : t("userTitle", { name: row.name })}
       </h2>
       <p className="text-sm leading-relaxed text-muted">
         {isInvite ? t("inviteBody") : t("userBody")}

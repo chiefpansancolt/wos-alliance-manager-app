@@ -109,7 +109,6 @@ function InviteForm({ options, onClose }: { options: InviteOptions; onClose: () 
         label={t("email")}
         placeholder={t("emailPlaceholder")}
         state={state}
-        required
       />
       <Field
         name="displayName"

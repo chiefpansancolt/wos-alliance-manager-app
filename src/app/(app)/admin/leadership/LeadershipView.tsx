@@ -7,7 +7,7 @@ import { PageHeader } from "@/app/_shared/PageHeader";
 import { Button } from "@/app/_shared/ui/Button";
 import { Chip } from "@/app/_shared/ui/Chip";
 import { Panel } from "@/app/_shared/ui/Panel";
-import type { LeadershipRow } from "@/lib/invites/queries";
+import type { LeadershipRow, UserRow } from "@/lib/invites/queries";
 import { RLevelChip } from "../../chiefs/chips";
 import { CopyLinkButton } from "./CopyLinkButton";
 import { ExpirySetting } from "./ExpirySetting";
@@ -29,7 +29,7 @@ function Actions({
 }: {
   row: LeadershipRow;
   emailReady: boolean;
-  onReset: (row: LeadershipRow) => void;
+  onReset: (row: UserRow) => void;
   onRevoke: (row: LeadershipRow) => void;
 }) {
   const t = useTranslations("leadership");
@@ -50,7 +50,9 @@ function Actions({
       {!row.isSelf && (
         <Button
           variant="textDanger"
-          aria-label={t("revokeAria", { target: row.kind === "invite" ? row.email : row.name })}
+          aria-label={t("revokeAria", {
+            target: row.kind === "invite" ? (row.email ?? row.name) : row.name,
+          })}
           onClick={() => onRevoke(row)}
         >
           {t("revoke")}
@@ -72,7 +74,7 @@ export function LeadershipView({
   const locale = useLocale();
   const [inviting, setInviting] = useState(false);
   const [revoking, setRevoking] = useState<LeadershipRow | null>(null);
-  const [resetting, setResetting] = useState<LeadershipRow | null>(null);
+  const [resetting, setResetting] = useState<UserRow | null>(null);
 
   const managesText = (row: LeadershipRow) =>
     row.manages.length === 0
@@ -130,7 +132,7 @@ export function LeadershipView({
                       {row.name}
                       {row.isSelf && <span className="font-normal text-muted"> {t("you")}</span>}
                     </div>
-                    <div className="text-xs text-muted">{row.email}</div>
+                    {row.email && <div className="text-xs text-muted">{row.email}</div>}
                   </td>
                   <td className="border-b border-line px-3 py-3">{row.rank}</td>
                   <td className="border-b border-line px-3 py-3">
@@ -163,7 +165,7 @@ export function LeadershipView({
                     {row.name}
                     {row.isSelf && <span className="font-normal text-muted"> {t("you")}</span>}
                   </div>
-                  <div className="text-xs break-all text-muted">{row.email}</div>
+                  {row.email && <div className="text-xs break-all text-muted">{row.email}</div>}
                 </div>
                 <Chip className={STATUS_STYLES[row.status]}>{t(`status.${row.status}`)}</Chip>
               </div>

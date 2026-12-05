@@ -67,12 +67,16 @@ export async function createInvite(_prev: InviteState, formData: FormData): Prom
     return fail("manages", t("unknownAlliance"));
   }
 
-  if (await prisma.user.findUnique({ where: { email: invite.email } })) {
-    return fail("email", t("emailHasAccount"));
-  }
-  const existing = await prisma.invite.findUnique({ where: { email: invite.email } });
-  if (existing && existing.expiresAt > new Date()) {
-    return fail("email", t("pendingInvite"));
+  const sendsEmail = formData.get("intent") === "email";
+  if (sendsEmail && invite.email === null) return fail("email", v("invalidEmail"));
+  if (invite.email !== null) {
+    if (await prisma.user.findUnique({ where: { email: invite.email } })) {
+      return fail("email", t("emailHasAccount"));
+    }
+    const existing = await prisma.invite.findUnique({ where: { email: invite.email } });
+    if (existing && existing.expiresAt > new Date()) {
+      return fail("email", t("pendingInvite"));
+    }
   }
 
   if (invite.rank === "R5") {
@@ -85,8 +89,10 @@ export async function createInvite(_prev: InviteState, formData: FormData): Prom
 
   const { token, hash } = generateToken();
   const expiresAt = expiryDate(invite.expiryDays);
+  const staleInvites =
+    invite.email === null ? [] : [prisma.invite.deleteMany({ where: { email: invite.email } })];
   await prisma.$transaction([
-    prisma.invite.deleteMany({ where: { email: invite.email } }),
+    ...staleInvites,
     prisma.invite.create({
       data: {
         email: invite.email,
@@ -104,7 +110,7 @@ export async function createInvite(_prev: InviteState, formData: FormData): Prom
   revalidatePath("/admin/leadership");
 
   const link = inviteUrl(site.publicUrl, token);
-  if (formData.get("intent") !== "email") {
+  if (!sendsEmail || invite.email === null) {
     return { link, notice: { kind: "success", text: n("inviteCreated") } };
   }
 

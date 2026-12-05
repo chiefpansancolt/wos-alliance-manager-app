@@ -267,7 +267,8 @@ model ResponsibilityAssignment {
 /// A pending invitation for an R5 or R4 leader. Deleted once accepted or revoked.
 model Invite {
   id             String         @id @default(uuid()) @db.Uuid
-  email          String         @unique
+  /// Empty for a link-only invite. The invitee enters their own email when they accept.
+  email          String?        @unique
   displayName    String
   rank           Rank
   isSiteAdmin    Boolean        @default(false)
