@@ -2,19 +2,17 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Button } from "@/app/_shared/ui/Button";
 import { Choice, ChoiceGroup } from "@/app/_shared/ui/Choice";
 import { SideSheet } from "@/app/_shared/ui/Dialog";
 import { CloseIcon } from "@/app/_shared/ui/icons";
 import { INPUT_CLASS, LABEL_CLASS } from "@/app/_shared/ui/inputStyles";
 import {
-  ACCOUNT_TYPE_LABELS,
   ACCOUNT_TYPES,
   CHIEF_STATUSES,
   REGIONS,
-  REGION_LABELS,
   R_LEVELS,
-  STATUS_LABELS,
   furnaceOptions,
   parsePower,
 } from "@/lib/chiefs/labels";
@@ -68,6 +66,7 @@ function FurnaceSelect({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const t = useTranslations("chiefs.filters");
   return (
     <label className="flex flex-1 flex-col gap-1.5">
       <span className="text-xs text-muted">{label}</span>
@@ -76,7 +75,7 @@ function FurnaceSelect({
         onChange={(event) => onChange(event.target.value)}
         className={INPUT_CLASS}
       >
-        <option value="">Any</option>
+        <option value="">{t("any")}</option>
         {FURNACE_CHOICES.map((choice) => (
           <option key={choice.value} value={choice.value}>
             {choice.label}
@@ -120,6 +119,8 @@ function FiltersForm({
   showAllianceFilter: boolean;
   onClose: () => void;
 }) {
+  const t = useTranslations("chiefs.filters");
+  const labels = useTranslations("labels");
   const router = useRouter();
   const [alliance, setAlliance] = useState<string[]>(filters.alliance);
   const [accountType, setAccountType] = useState<string[]>(filters.accountType);
@@ -155,11 +156,11 @@ function FiltersForm({
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between p-4">
         <h2 id="filters-title" className="text-lg font-semibold">
-          Filters
+          {t("title")}
         </h2>
         <button
           type="button"
-          aria-label="Close filters"
+          aria-label={t("close")}
           onClick={onClose}
           className="flex size-11 cursor-pointer items-center justify-center rounded-md hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"
         >
@@ -169,58 +170,61 @@ function FiltersForm({
       <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-4 pb-4">
         {showAllianceFilter && (
           <CheckboxGroup
-            legend="Alliance"
+            legend={t("alliance")}
             options={[
-              { value: "main", label: "Main alliance" },
-              { value: "farm", label: "Farm alliance" },
+              { value: "main", label: labels("scope.main") },
+              { value: "farm", label: labels("scope.farm") },
             ]}
             selected={alliance}
             onChange={setAlliance}
           />
         )}
         <CheckboxGroup
-          legend="Account type"
-          options={ACCOUNT_TYPES.map((value) => ({ value, label: ACCOUNT_TYPE_LABELS[value] }))}
+          legend={t("accountType")}
+          options={ACCOUNT_TYPES.map((value) => ({
+            value,
+            label: labels(`accountType.${value}`),
+          }))}
           selected={accountType}
           onChange={setAccountType}
         />
         <CheckboxGroup
-          legend="R level"
+          legend={t("rLevel")}
           options={R_LEVELS.map((value) => ({ value, label: value }))}
           selected={rLevel}
           onChange={setRLevel}
         />
         <CheckboxGroup
-          legend="Status"
-          options={CHIEF_STATUSES.map((value) => ({ value, label: STATUS_LABELS[value] }))}
+          legend={t("status")}
+          options={CHIEF_STATUSES.map((value) => ({ value, label: labels(`status.${value}`) }))}
           selected={status}
           onChange={setStatus}
         />
         <CheckboxGroup
-          legend="Region"
-          options={REGIONS.map((value) => ({ value, label: REGION_LABELS[value] }))}
+          legend={t("region")}
+          options={REGIONS.map((value) => ({ value, label: labels(`region.${value}`) }))}
           selected={region}
           onChange={setRegion}
         />
         <fieldset className="m-0 border-0 p-0">
-          <legend className={`${LABEL_CLASS} mb-2 p-0`}>Furnace level</legend>
+          <legend className={`${LABEL_CLASS} mb-2 p-0`}>{t("furnaceLevel")}</legend>
           <div className="flex gap-3">
-            <FurnaceSelect label="From" value={furnaceFrom} onChange={setFurnaceFrom} />
-            <FurnaceSelect label="To" value={furnaceTo} onChange={setFurnaceTo} />
+            <FurnaceSelect label={t("from")} value={furnaceFrom} onChange={setFurnaceFrom} />
+            <FurnaceSelect label={t("to")} value={furnaceTo} onChange={setFurnaceTo} />
           </div>
         </fieldset>
         <fieldset className="m-0 border-0 p-0">
-          <legend className={`${LABEL_CLASS} mb-2 p-0`}>Power</legend>
+          <legend className={`${LABEL_CLASS} mb-2 p-0`}>{t("power")}</legend>
           <div className="flex gap-3">
             <PowerInput
-              label="Min"
-              placeholder="e.g. 100M"
+              label={t("min")}
+              placeholder={t("minPlaceholder")}
               value={powerMin}
               onChange={setPowerMin}
             />
             <PowerInput
-              label="Max"
-              placeholder="e.g. 500M"
+              label={t("max")}
+              placeholder={t("maxPlaceholder")}
               value={powerMax}
               onChange={setPowerMax}
             />
@@ -229,9 +233,9 @@ function FiltersForm({
       </div>
       <div className="flex gap-2 border-t border-line p-4">
         <Button variant="primary" onClick={apply} className="flex-1">
-          Apply filters
+          {t("apply")}
         </Button>
-        <Button onClick={() => go({})}>Clear all</Button>
+        <Button onClick={() => go({})}>{t("clearAll")}</Button>
       </div>
     </div>
   );
@@ -250,7 +254,7 @@ export function FiltersDrawer({
 }) {
   return (
     <SideSheet
-      side="right"
+      side="end"
       open={open}
       onClose={onClose}
       labelledBy="filters-title"

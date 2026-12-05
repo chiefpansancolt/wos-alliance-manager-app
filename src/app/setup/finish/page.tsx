@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { FinishForm } from "../FinishForm";
 import { SetupFrame } from "../SetupFrame";
@@ -15,27 +16,26 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 }
 
 export default async function SetupFinishPage() {
+  const t = await getTranslations("setup.finish");
   const { user } = await requireAdminSetupStep("finish");
   const [alliances, smtp] = await Promise.all([
     prisma.alliance.findMany({ orderBy: { kind: "asc" } }),
     prisma.smtpSettings.findUnique({ where: { id: "smtp" } }),
   ]);
-  const allianceSummary = alliances.some((a) => a.kind === "farm") ? "Main + Farm" : "Main only";
+  const allianceSummary = alliances.some((a) => a.kind === "farm")
+    ? t("mainAndFarm")
+    : t("mainOnly");
 
   return (
-    <SetupFrame
-      active="finish"
-      title="Review and finish"
-      description="You can change everything here later from settings."
-    >
+    <SetupFrame active="finish" title={t("title")} description={t("description")}>
       <FinishForm>
         <div className="flex flex-col gap-2">
-          <SummaryRow label="Database" value="Connected" />
-          <SummaryRow label={`Site admin (${user.rank})`} value={user.username} />
-          <SummaryRow label="Alliances" value={allianceSummary} />
-          <SummaryRow label="Email" value={smtp ? "Configured" : "Skipped for now"} />
+          <SummaryRow label={t("database")} value={t("databaseValue")} />
+          <SummaryRow label={t("admin", { rank: user.rank })} value={user.username} />
+          <SummaryRow label={t("alliances")} value={allianceSummary} />
+          <SummaryRow label={t("email")} value={smtp ? t("emailConfigured") : t("emailSkipped")} />
         </div>
-        <p className="text-sm text-muted">Next: add your chiefs, then invite other leadership.</p>
+        <p className="text-sm text-muted">{t("next")}</p>
       </FinishForm>
     </SetupFrame>
   );

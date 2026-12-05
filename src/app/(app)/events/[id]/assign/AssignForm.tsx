@@ -2,16 +2,13 @@
 
 import { useActionState, useMemo, useState } from "react";
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
 import { Alert } from "@/app/_shared/ui/Alert";
 import { Choice, ChoiceGroup } from "@/app/_shared/ui/Choice";
 import { Panel } from "@/app/_shared/ui/Panel";
-import {
-  PARTICIPATION_LABELS,
-  PARTICIPATION_LEVELS,
-  type ParticipationValue,
-} from "@/lib/events/labels";
+import { PARTICIPATION_LEVELS, type ParticipationValue } from "@/lib/events/labels";
 import { AllianceChip } from "../../../chiefs/chips";
 import { saveAssignments } from "../../actions";
 
@@ -45,12 +42,10 @@ function ParticipationButtons({
   value: string;
   onChange: (next: string) => void;
 }) {
+  const t = useTranslations("events.assign");
+  const labels = useTranslations("labels.participation");
   return (
-    <div
-      role="group"
-      aria-label={`How often ${name} takes part`}
-      className="flex flex-wrap gap-1.5"
-    >
+    <div role="group" aria-label={t("howOftenAria", { name })} className="flex flex-wrap gap-1.5">
       {PARTICIPATION_LEVELS.map((level) => {
         const selected = value === level;
         return (
@@ -66,7 +61,7 @@ function ParticipationButtons({
                 : "border-line bg-surface hover:bg-subtle",
             )}
           >
-            {PARTICIPATION_LABELS[level]}
+            {labels(level)}
           </button>
         );
       })}
@@ -75,6 +70,9 @@ function ParticipationButtons({
 }
 
 export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: AssignFormProps) {
+  const t = useTranslations("events.assign");
+  const common = useTranslations("common");
+  const scopes = useTranslations("labels.scope");
   const [state, formAction] = useActionState(saveAssignments, initialFormState);
   const [filter, setFilter] = useState<Filter>("all");
   const [choices, setChoices] = useState<Record<string, Choices>>(() =>
@@ -92,12 +90,12 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
   );
 
   const filters: { value: Filter; label: string }[] = [
-    { value: "all", label: "All chiefs" },
-    { value: "unassigned", label: "Unassigned only" },
+    { value: "all", label: t("all") },
+    { value: "unassigned", label: t("unassignedOnly") },
     ...(showAllianceFilters
       ? ([
-          { value: "main", label: "Main alliance" },
-          { value: "farm", label: "Farm alliance" },
+          { value: "main", label: scopes("main") },
+          { value: "farm", label: scopes("farm") },
         ] as const)
       : []),
   ];
@@ -122,8 +120,12 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
       ))}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Show" className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[13px] text-muted">Show:</span>
+        <div
+          role="group"
+          aria-label={t("showGroup")}
+          className="flex flex-wrap items-center gap-1.5"
+        >
+          <span className="me-1 text-[13px] text-muted">{t("show")}</span>
           {filters.map((option) => (
             <button
               key={option.value}
@@ -141,15 +143,15 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
             </button>
           ))}
         </div>
-        <SubmitButton>Save all</SubmitButton>
+        <SubmitButton>{t("saveAll")}</SubmitButton>
       </div>
       {state.error && <Alert severity="error">{state.error}</Alert>}
 
       {visible.length === 0 ? (
-        <Panel className="p-8 text-center text-muted">No chiefs match this view.</Panel>
+        <Panel className="p-8 text-center text-muted">{t("noMatch")}</Panel>
       ) : (
         <>
-          <Panel className="hidden overflow-x-auto md:block">
+          <Panel className="relative hidden overflow-x-auto md:block">
             <table className="w-full min-w-[760px] border-collapse text-sm">
               <thead>
                 <tr className="bg-subtle">
@@ -157,13 +159,13 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
                     scope="col"
                     className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
                   >
-                    Chief
+                    {t("chief")}
                   </th>
                   <th
                     scope="col"
                     className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
                   >
-                    Alliance
+                    {t("alliance")}
                   </th>
                   {slots.map((slot) => (
                     <th
@@ -178,13 +180,13 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
                     scope="col"
                     className="border-b-2 border-line px-3 py-2.5 text-center text-xs font-semibold text-muted"
                   >
-                    Unassigned
+                    {common("unassigned")}
                   </th>
                   <th
                     scope="col"
                     className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
                   >
-                    How often they take part
+                    {t("howOften")}
                   </th>
                 </tr>
               </thead>
@@ -200,7 +202,7 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
                     <td className="border-b border-line px-3 py-2">
                       <AllianceChip kind={chief.alliance} />
                     </td>
-                    {[...slots, { id: "", label: "Unassigned" }].map((slot) => (
+                    {[...slots, { id: "", label: common("unassigned") }].map((slot) => (
                       <td
                         key={slot.id || "none"}
                         className="border-b border-line px-3 py-2 text-center"
@@ -209,7 +211,7 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
                           <input
                             type="radio"
                             name={`wide-slot-${chief.id}`}
-                            aria-label={`${chief.name}: ${slot.label}`}
+                            aria-label={t("radioAria", { name: chief.name, slot: slot.label })}
                             checked={choices[chief.id].slot === slot.id}
                             onChange={() => choose(chief.id, { slot: slot.id })}
                             className="size-[18px] accent-primary"
@@ -237,8 +239,8 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
                   <AllianceChip kind={chief.alliance} />
                   <span className="font-semibold">{chief.name}</span>
                 </div>
-                <ChoiceGroup legend="Time slot" row>
-                  {[...slots, { id: "", label: "Unassigned" }].map((slot) => (
+                <ChoiceGroup legend={t("timeSlot")} row>
+                  {[...slots, { id: "", label: common("unassigned") }].map((slot) => (
                     <Choice
                       key={slot.id || "none"}
                       type="radio"
@@ -250,7 +252,7 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
                   ))}
                 </ChoiceGroup>
                 <div>
-                  <p className="mb-1.5 text-[13px] font-semibold">How often they take part</p>
+                  <p className="mb-1.5 text-[13px] font-semibold">{t("howOften")}</p>
                   <ParticipationButtons
                     name={chief.name}
                     value={choices[chief.id].part}

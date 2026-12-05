@@ -1,6 +1,7 @@
+import { useTranslations } from "next-intl";
 import { Panel } from "@/app/_shared/ui/Panel";
 import { TextLink } from "@/app/_shared/ui/Button";
-import { REGION_LABELS, formatFurnace, formatPower } from "@/lib/chiefs/labels";
+import { formatFurnace, formatPower } from "@/lib/chiefs/labels";
 import type { NumberFormat } from "@/lib/preferences";
 import type { ChiefStatusValue, RegionValue, RLevelValue } from "@/lib/chiefs/labels";
 import { AllianceChip, RLevelChip, StatusChip } from "./chips";
@@ -20,17 +21,20 @@ export interface RosterRow {
 }
 
 function AccountCell({ row }: { row: RosterRow }) {
-  if (row.accountType === "main") return <>Main</>;
+  const t = useTranslations("chiefs.table");
+  const types = useTranslations("labels.accountType");
+  if (row.accountType === "main") return <>{types("main")}</>;
   return (
     <>
-      Farm
+      {types("farm")}
       <div className="text-xs text-muted">
         {row.mainChief ? (
           <>
-            Main: <TextLink href={`/chiefs/${row.mainChief.id}`}>{row.mainChief.name}</TextLink>
+            {t("mainLabel")}{" "}
+            <TextLink href={`/chiefs/${row.mainChief.id}`}>{row.mainChief.name}</TextLink>
           </>
         ) : (
-          "Unlinked"
+          t("unlinked")
         )}
       </div>
     </>
@@ -38,12 +42,14 @@ function AccountCell({ row }: { row: RosterRow }) {
 }
 
 function RosterCard({ row, numberFormat }: { row: RosterRow; numberFormat: NumberFormat }) {
+  const t = useTranslations("chiefs.table");
+  const regions = useTranslations("labels.region");
   const details = [
-    ["Chief ID", row.gameId],
-    ["Furnace", formatFurnace(row.furnaceLevel)],
-    ["Power", formatPower(row.power, numberFormat)],
-    ["Region", REGION_LABELS[row.region]],
-  ];
+    ["chiefId", row.gameId],
+    ["furnace", formatFurnace(row.furnaceLevel)],
+    ["power", formatPower(row.power, numberFormat)],
+    ["region", regions(row.region)],
+  ] as const;
   return (
     <Panel className="p-4">
       <div className="flex items-center justify-between gap-2">
@@ -52,10 +58,10 @@ function RosterCard({ row, numberFormat }: { row: RosterRow; numberFormat: Numbe
         </TextLink>
         <TextLink
           href={`/chiefs/${row.id}/edit`}
-          aria-label={`Edit ${row.name}`}
+          aria-label={t("editAria", { name: row.name })}
           className="p-2 text-[13px]"
         >
-          Edit
+          {t("edit")}
         </TextLink>
       </div>
       <div className="my-3 flex flex-wrap gap-1.5">
@@ -64,14 +70,14 @@ function RosterCard({ row, numberFormat }: { row: RosterRow; numberFormat: Numbe
         <StatusChip status={row.status} />
       </div>
       <div className="grid grid-cols-2 gap-3">
-        {details.map(([label, value]) => (
-          <div key={label}>
-            <div className="text-xs font-semibold text-muted">{label}</div>
+        {details.map(([key, value]) => (
+          <div key={key}>
+            <div className="text-xs font-semibold text-muted">{t(key)}</div>
             <div className="text-sm">{value}</div>
           </div>
         ))}
         <div>
-          <div className="text-xs font-semibold text-muted">Account</div>
+          <div className="text-xs font-semibold text-muted">{t("account")}</div>
           <div className="text-sm">
             <AccountCell row={row} />
           </div>
@@ -82,16 +88,16 @@ function RosterCard({ row, numberFormat }: { row: RosterRow; numberFormat: Numbe
 }
 
 const HEADERS = [
-  "Chief",
-  "Chief ID",
-  "R level",
-  "Alliance",
-  "Account",
-  "Furnace",
-  "Power",
-  "Region",
-  "Status",
-];
+  "chief",
+  "chiefId",
+  "rLevel",
+  "alliance",
+  "account",
+  "furnace",
+  "power",
+  "region",
+  "status",
+] as const;
 
 export function RosterTable({
   rows,
@@ -100,9 +106,11 @@ export function RosterTable({
   rows: RosterRow[];
   numberFormat: NumberFormat;
 }) {
+  const t = useTranslations("chiefs.table");
+  const regions = useTranslations("labels.region");
   return (
     <>
-      <Panel className="hidden overflow-x-auto md:block">
+      <Panel className="relative hidden overflow-x-auto md:block">
         <table className="w-full min-w-[1040px] border-collapse text-sm">
           <thead>
             <tr className="bg-subtle">
@@ -112,11 +120,11 @@ export function RosterTable({
                   scope="col"
                   className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
                 >
-                  {header}
+                  {t(header)}
                 </th>
               ))}
               <th scope="col" className="border-b-2 border-line px-3 py-2.5">
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{t("actions")}</span>
               </th>
             </tr>
           </thead>
@@ -144,13 +152,16 @@ export function RosterTable({
                 <td className="border-b border-line px-3 py-3">
                   {formatPower(row.power, numberFormat)}
                 </td>
-                <td className="border-b border-line px-3 py-3">{REGION_LABELS[row.region]}</td>
+                <td className="border-b border-line px-3 py-3">{regions(row.region)}</td>
                 <td className="border-b border-line px-3 py-3">
                   <StatusChip status={row.status} />
                 </td>
                 <td className="border-b border-line px-3 py-3">
-                  <TextLink href={`/chiefs/${row.id}/edit`} aria-label={`Edit ${row.name}`}>
-                    Edit
+                  <TextLink
+                    href={`/chiefs/${row.id}/edit`}
+                    aria-label={t("editAria", { name: row.name })}
+                  >
+                    {t("edit")}
                   </TextLink>
                 </td>
               </tr>

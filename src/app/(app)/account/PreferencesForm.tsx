@@ -1,68 +1,54 @@
 "use client";
 
 import { useActionState } from "react";
+import { useTranslations } from "next-intl";
 import { SelectField } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
+import { LANGUAGE_NAMES, SUPPORTED_LOCALES, type Locale } from "@/i18n/locales";
 import { Alert } from "@/app/_shared/ui/Alert";
 import { Panel } from "@/app/_shared/ui/Panel";
 import {
   DATE_FORMATS,
-  DATE_FORMAT_LABELS,
   NUMBER_FORMATS,
   NUMBER_FORMAT_LABELS,
   THEMES,
-  THEME_LABELS,
   type Preferences,
 } from "@/lib/preferences";
 import { savePreferences } from "./actions";
 
-const LANGUAGES = [
-  { value: "en", label: "English", available: true },
-  { value: "es", label: "Español", available: false },
-  { value: "fr", label: "Français", available: false },
-  { value: "de", label: "Deutsch", available: false },
-  { value: "pt", label: "Português", available: false },
-];
-
-export function PreferencesForm({ initial }: { initial: Preferences }) {
+export function PreferencesForm({ initial, language }: { initial: Preferences; language: Locale }) {
+  const t = useTranslations("account.preferences");
   const [state, formAction] = useActionState(savePreferences, initialFormState);
 
   return (
     <Panel as="section" className="p-5">
       <form action={formAction} noValidate className="flex flex-col gap-4">
-        <h2 className="text-lg font-semibold">Preferences</h2>
-        <SelectField
-          name="language"
-          label="Language"
-          initialValue="en"
-          helperText="Other languages are not available yet."
-          state={state}
-        >
-          {LANGUAGES.map((language) => (
-            <option key={language.value} value={language.value} disabled={!language.available}>
-              {language.label}
-              {language.available ? "" : " (coming soon)"}
+        <h2 className="text-lg font-semibold">{t("title")}</h2>
+        <SelectField name="language" label={t("language")} initialValue={language} state={state}>
+          {SUPPORTED_LOCALES.map((locale) => (
+            <option key={locale} value={locale}>
+              {LANGUAGE_NAMES[locale]}
             </option>
           ))}
         </SelectField>
         <SelectField
           name="dateFormat"
-          label="Date format"
+          label={t("dateFormat")}
           initialValue={initial.dateFormat}
           state={state}
         >
           {DATE_FORMATS.map((format) => (
             <option key={format} value={format}>
-              {DATE_FORMAT_LABELS[format]}
+              {t(`dates.${format}`)}
             </option>
           ))}
         </SelectField>
         <SelectField
           name="numberFormat"
-          label="Number format"
+          label={t("numberFormat")}
           initialValue={initial.numberFormat}
-          helperText="Used for power and other numbers."
+          helperText={t("numberHelp")}
           state={state}
         >
           {NUMBER_FORMATS.map((format) => (
@@ -71,17 +57,17 @@ export function PreferencesForm({ initial }: { initial: Preferences }) {
             </option>
           ))}
         </SelectField>
-        <SelectField name="theme" label="Theme" initialValue={initial.theme} state={state}>
+        <SelectField name="theme" label={t("theme")} initialValue={initial.theme} state={state}>
           {THEMES.map((theme) => (
             <option key={theme} value={theme}>
-              {THEME_LABELS[theme]}
+              {t(`themes.${theme}`)}
             </option>
           ))}
         </SelectField>
-        <p className="text-xs text-muted">Event times always show as 24-hour UTC.</p>
-        {state.saved && <Alert severity="success">Preferences saved.</Alert>}
+        <p className="text-xs text-muted">{t("utcNote")}</p>
+        {state.saved && <Alert severity="success">{t("saved")}</Alert>}
         <div>
-          <SubmitButton>Save preferences</SubmitButton>
+          <SubmitButton>{t("save")}</SubmitButton>
         </div>
       </form>
     </Panel>

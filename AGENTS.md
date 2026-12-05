@@ -54,8 +54,12 @@ pnpm db:generate    # regenerate the Prisma client after a schema change
   client components; shared constants live in `src/lib/auth/passwordPolicy.ts`.
 - Validation: `zod` schemas in `src/lib/setup/schemas.ts`. Server actions return field errors and never
   echo password fields back.
-- Planned, not installed yet: `next-intl` for UI strings and `node-cron` for in-process jobs. Add each
-  dependency in the change that first uses it.
+- Planned, not installed yet: `node-cron` for in-process jobs. Add the dependency in the change that
+  first uses it.
+- Languages: `next-intl` with no locale routing. The 19 languages are listed in `src/i18n/locales.ts`;
+  the locale comes from the `wos_locale` cookie (set at sign-in and when preferences are saved), then
+  the `Accept-Language` header. English is the source (`src/i18n/messages/en.json`), and a key a
+  language leaves out reads as English. `es-419` only holds its differences over `es`.
 - Self-hosting: there is no Docker image, and none is planned. The operator runs the Next.js server
   (`pnpm build`, then `pnpm start`) against their own PostgreSQL and applies migrations with
   `pnpm exec prisma migrate deploy`.
@@ -131,6 +135,18 @@ choice. Sign-in with two-factor sets a short-lived `wos_pending_2fa` cookie and 
 protection through `twoFactorLastStep`. Anything sensitive (changing the password, making new recovery
 codes, turning two-factor off) re-checks the password through `confirmPassword`, which shares the
 sign-in lockout.
+
+## Translations
+
+No user-visible text in code. Components call `useTranslations("<namespace>")` (also in non-async server
+components); async pages and actions call `getTranslations`. Validation schemas are factories that take
+the `validation` translator (`createChiefSchema(v)`), because their messages must follow the person's
+language. Labels for enums are catalog keys (`labels.region.eu`), never module-level text. Plurals pass
+the count for the plural choice and a formatted `amount` for display; never use `#`. Use logical Tailwind
+classes (`ms-*`, `text-start`, `end-0`) so Arabic mirrors. `pnpm i18n:check` lists hardcoded text and
+must print 0. To add or change a language, run `pnpm i18n:catalog flatten` for the numbered English
+source and `pnpm i18n:catalog unflatten <code> <file>` to validate and write a catalog. The catalog test
+checks every language has the English keys and formats without errors.
 
 ## Decisions to keep
 

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 import { Brand } from "@/app/_shared/Brand";
 import { SideSheet } from "@/app/_shared/ui/Dialog";
 import { MenuIcon } from "@/app/_shared/ui/icons";
@@ -47,6 +48,7 @@ function SidebarContent({
   logoVersion,
   onNavigate,
 }: Omit<AppShellProps, "children"> & { onNavigate?: () => void }) {
+  const t = useTranslations("shell");
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -54,12 +56,12 @@ function SidebarContent({
     <div className="flex min-h-full flex-col gap-6 bg-navy p-5 text-navy-fg">
       <Brand logoVersion={logoVersion} />
       {showViewing && <ViewingSwitch viewing={viewing} />}
-      <nav aria-label="Main" className="flex flex-col gap-5">
+      <nav aria-label={t("mainNavigation")} className="flex flex-col gap-5">
         {groups.map((group) => (
-          <div key={group.heading ?? "main"} className="flex flex-col gap-1">
-            {group.heading && (
+          <div key={group.isAdminOnly ? "admin" : "main"} className="flex flex-col gap-1">
+            {group.isAdminOnly && (
               <span className="px-3 pb-1 text-xs font-semibold text-navy-muted">
-                {group.heading}
+                {t("adminOnlyHeading")}
               </span>
             )}
             {group.items.map((item) => (
@@ -73,7 +75,7 @@ function SidebarContent({
                   isActive(item.href) && "bg-accent font-semibold text-accent-ink hover:bg-accent",
                 )}
               >
-                {item.label}
+                {t(`nav.${item.id}`)}
               </Link>
             ))}
           </div>
@@ -83,7 +85,7 @@ function SidebarContent({
         <Link
           href="/account"
           onClick={onNavigate}
-          aria-label="Account settings"
+          aria-label={t("accountSettings")}
           className={clsx(NAV_LINK, "min-h-13 gap-3 px-2 py-1.5")}
         >
           <span
@@ -96,7 +98,7 @@ function SidebarContent({
             <strong className="truncate text-sm">{user.displayName}</strong>
             <span className="text-xs text-navy-muted">
               {user.rank}
-              {user.isSiteAdmin ? " · Site admin" : ""}
+              {user.isSiteAdmin ? ` · ${t("siteAdmin")}` : ""}
             </span>
           </span>
         </Link>
@@ -105,7 +107,7 @@ function SidebarContent({
             type="submit"
             className={clsx(NAV_LINK, "cursor-pointer text-[13px] text-accent")}
           >
-            Sign out
+            {t("signOut")}
           </button>
         </form>
       </div>
@@ -114,6 +116,7 @@ function SidebarContent({
 }
 
 export function AppShell({ children, ...sidebarProps }: AppShellProps) {
+  const t = useTranslations("shell");
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -127,7 +130,7 @@ export function AppShell({ children, ...sidebarProps }: AppShellProps) {
           <Brand logoVersion={sidebarProps.logoVersion} />
           <button
             type="button"
-            aria-label="Open menu"
+            aria-label={t("openMenu")}
             onClick={() => setMenuOpen(true)}
             className="flex size-11 cursor-pointer items-center justify-center rounded-md text-navy-fg hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent"
           >
@@ -135,14 +138,14 @@ export function AppShell({ children, ...sidebarProps }: AppShellProps) {
           </button>
         </header>
         <SideSheet
-          side="left"
+          side="start"
           open={menuOpen}
           onClose={() => setMenuOpen(false)}
           labelledBy="menu-title"
           className="w-62 bg-navy md:hidden"
         >
           <h2 id="menu-title" className="sr-only">
-            Menu
+            {t("menu")}
           </h2>
           <SidebarContent {...sidebarProps} onNavigate={() => setMenuOpen(false)} />
         </SideSheet>

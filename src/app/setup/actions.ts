@@ -1,12 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import type { ZodError } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
 import { saveSmtpFromForm, testSmtpFromForm, type TestEmailResult } from "@/lib/email/settings";
-import { adminSchema, databaseSchema, firstFieldErrors } from "@/lib/setup/schemas";
+import { createAdminSchema, createDatabaseSchema, firstFieldErrors } from "@/lib/setup/schemas";
 import { advanceSetup, getDatabaseStatus } from "@/lib/setup/state";
 import { stepPath } from "@/lib/setup/steps";
 import type { FormState } from "@/app/_shared/forms/formState";
@@ -28,11 +29,12 @@ function invalid(formData: FormData, error: ZodError): FormState {
 
 export async function saveDatabase(_prev: FormState, formData: FormData): Promise<FormState> {
   if ((await getDatabaseStatus()) !== "ready") {
-    return { error: "The database is not ready. Fix the status above, then reload this page." };
+    return { error: (await getTranslations("setup"))("databaseNotReady") };
   }
   const { progress } = await requireSetupStep("database");
 
-  const parsed = databaseSchema.safeParse(Object.fromEntries(formData));
+  const v = await getTranslations("validation");
+  const parsed = createDatabaseSchema(v).safeParse(Object.fromEntries(formData));
   if (!parsed.success) return invalid(formData, parsed.error);
 
   const { publicUrl } = parsed.data;
@@ -47,7 +49,8 @@ export async function saveDatabase(_prev: FormState, formData: FormData): Promis
 export async function saveAdmin(_prev: FormState, formData: FormData): Promise<FormState> {
   const { progress, user: currentUser } = await requireSetupStep("admin");
 
-  const parsed = adminSchema.safeParse(Object.fromEntries(formData));
+  const [t, v] = await Promise.all([getTranslations("setup"), getTranslations("validation")]);
+  const parsed = createAdminSchema(v).safeParse(Object.fromEntries(formData));
   if (!parsed.success) return invalid(formData, parsed.error);
 
   const { password, username, displayName, email, rank } = parsed.data;
@@ -59,7 +62,7 @@ export async function saveAdmin(_prev: FormState, formData: FormData): Promise<F
   if (existingAdmin) {
     const isSignedInAsAdmin = currentUser?.id === existingAdmin.id;
     if (!passwordHash && !isSignedInAsAdmin) {
-      return { fieldErrors: { password: "Password is required" }, values: echoValues(formData) };
+      return { fieldErrors: { password: t("passwordRequired") }, values: echoValues(formData) };
     }
     await prisma.user.update({
       where: { id: existingAdmin.id },
@@ -74,7 +77,7 @@ export async function saveAdmin(_prev: FormState, formData: FormData): Promise<F
     adminId = existingAdmin.id;
   } else {
     if (!passwordHash) {
-      return { fieldErrors: { password: "Password is required" }, values: echoValues(formData) };
+      return { fieldErrors: { password: t("passwordRequired") }, values: echoValues(formData) };
     }
     const created = await prisma.user.create({
       data: { ...profile, passwordHash, isSiteAdmin: true },
@@ -90,7 +93,7 @@ export async function saveAdmin(_prev: FormState, formData: FormData): Promise<F
 export async function saveAlliances(_prev: FormState, formData: FormData): Promise<FormState> {
   const { progress } = await requireAdminSetupStep("alliances");
 
-  const parsed = parseAlliancesForm(formData);
+  const parsed = await parseAlliancesForm(formData);
   if (!parsed.ok) return { fieldErrors: parsed.fieldErrors, values: echoValues(formData) };
 
   const saved = await saveAlliancesToDb(parsed.main, parsed.farm);

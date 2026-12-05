@@ -1,6 +1,8 @@
+import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/app/_shared/PageHeader";
 import { LinkButton } from "@/app/_shared/ui/Button";
 import { Panel } from "@/app/_shared/ui/Panel";
+import { pageTitle } from "@/i18n/metadata";
 import { listAllianceKinds, listRoster } from "@/lib/chiefs/queries";
 import {
   activeFilterCount,
@@ -15,13 +17,16 @@ import { RosterStats } from "./RosterStats";
 import { RosterTable } from "./RosterTable";
 import { RosterToolbar } from "./RosterToolbar";
 
-export const metadata = { title: "Chiefs | Alliance Tracker" };
+export async function generateMetadata() {
+  return { title: await pageTitle("chiefs") };
+}
 
 export default async function ChiefsPage({
   searchParams,
 }: {
   searchParams: Promise<SearchParamsInput>;
 }) {
+  const t = await getTranslations("chiefs");
   const filters = parseRosterQuery(await searchParams);
   const hasFarmAlliance = (await listAllianceKinds()).includes("farm");
   const viewing = await getViewing(hasFarmAlliance);
@@ -38,11 +43,11 @@ export default async function ChiefsPage({
   return (
     <div className="flex flex-col gap-5">
       <PageHeader
-        title="Chiefs"
-        description="One list across both alliances, tagged by alliance. Leadership only: chiefs are records here, not users."
+        title={t("title")}
+        description={t("description")}
         actions={
           <LinkButton href="/chiefs/new" variant="primary">
-            + Add chief
+            {t("add")}
           </LinkButton>
         }
       />
@@ -50,19 +55,15 @@ export default async function ChiefsPage({
       <RosterToolbar filters={filters} showAllianceFilter={viewing === "both" && hasFarmAlliance} />
       {rows.length === 0 ? (
         <Panel className="p-8 text-center">
-          <p className="font-semibold">
-            {isFiltered ? "No chiefs match these filters." : "No chiefs yet."}
-          </p>
+          <p className="font-semibold">{isFiltered ? t("emptyFiltered") : t("emptyNone")}</p>
           <p className="mt-1 mb-4 text-muted">
-            {isFiltered
-              ? "Try removing a filter or searching for something else."
-              : "Add your first chief to start building the roster."}
+            {isFiltered ? t("emptyFilteredHint") : t("emptyNoneHint")}
           </p>
           {isFiltered ? (
-            <LinkButton href="/chiefs">Clear filters</LinkButton>
+            <LinkButton href="/chiefs">{t("clearFilters")}</LinkButton>
           ) : (
             <LinkButton href="/chiefs/new" variant="primary">
-              + Add chief
+              {t("add")}
             </LinkButton>
           )}
         </Panel>
@@ -71,14 +72,18 @@ export default async function ChiefsPage({
           <RosterTable rows={rows} numberFormat={numberFormat} />
           <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
             <span>
-              Showing {firstShown}-{firstShown + rows.length - 1} of {total}
+              {t("showing", {
+                from: firstShown,
+                to: firstShown + rows.length - 1,
+                total,
+              })}
             </span>
             <div className="flex gap-2">
               <LinkButton href={pageHref(page - 1)} disabled={page <= 1}>
-                Prev
+                {t("prev")}
               </LinkButton>
               <LinkButton href={pageHref(page + 1)} disabled={page >= pageCount}>
-                Next
+                {t("next")}
               </LinkButton>
             </div>
           </div>

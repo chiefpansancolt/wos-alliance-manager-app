@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "Quay lại",
+    "adminOnlyLabel": "Chỉ dành cho quản trị viên.",
+    "adminOnlyBody": "Các thành viên ban lãnh đạo khác không thể xem hoặc mở trang này.",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "close": "Đóng",
+    "utcTime": "{time} UTC",
+    "unassigned": "Chưa phân công",
+    "done": "Xong"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "Thủ lĩnh",
+      "events": "Sự kiện",
+      "responsibilities": "Nhiệm vụ",
+      "settings": "Liên minh và cài đặt",
+      "leadership": "Quyền truy cập của ban lãnh đạo",
+      "email": "Email"
+    },
+    "adminOnlyHeading": "CHỈ DÀNH CHO QUẢN TRỊ VIÊN",
+    "mainNavigation": "Chính",
+    "viewing": "Đang xem",
+    "viewingHeading": "ĐANG XEM",
+    "viewingOptions": {
+      "both": "Cả hai",
+      "main": "Chính",
+      "farm": "Phụ"
+    },
+    "accountSettings": "Cài đặt tài khoản",
+    "siteAdmin": "Quản trị viên trang",
+    "signOut": "Đăng xuất",
+    "openMenu": "Mở menu",
+    "menu": "Menu"
+  },
+  "allianceFields": {
+    "name": "Tên liên minh",
+    "tag": "Thẻ",
+    "tagPlaceholder": "ví dụ: ABC",
+    "server": "State / máy chủ",
+    "serverPlaceholder": "Số"
+  },
+  "smtp": {
+    "host": "Máy chủ SMTP",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "Cổng",
+    "portPlaceholder": "587",
+    "username": "Tên đăng nhập",
+    "usernamePlaceholder": "ban@example.com",
+    "password": "Mật khẩu",
+    "keepPassword": "Để trống để giữ mật khẩu đã lưu.",
+    "fromName": "Tên người gửi",
+    "fromNamePlaceholder": "Thủ lĩnh liên minh",
+    "fromAddress": "Địa chỉ người gửi",
+    "fromAddressPlaceholder": "ban@example.com",
+    "sending": "Đang gửi...",
+    "sendTest": "Gửi email thử"
+  },
+  "validation": {
+    "enterIdentifier": "Nhập tên đăng nhập hoặc email của bạn",
+    "enterPassword": "Nhập mật khẩu của bạn",
+    "enterCurrentPassword": "Nhập mật khẩu hiện tại của bạn",
+    "fieldRequired": "{field} là bắt buộc",
+    "fieldTooLong": "{field} tối đa {max} ký tự",
+    "fields": {
+      "displayName": "Tên hiển thị",
+      "allianceName": "Tên liên minh",
+      "tag": "Thẻ",
+      "smtpHost": "Máy chủ SMTP",
+      "fromName": "Tên người gửi",
+      "chiefName": "Tên thủ lĩnh",
+      "eventName": "Tên sự kiện",
+      "name": "Tên"
+    },
+    "atMost": "Tối đa {max} ký tự",
+    "atLeast": "Tối thiểu {min} ký tự",
+    "passwordTooLong": "Mật khẩu tối đa {max} ký tự",
+    "passwordsDoNotMatch": "Mật khẩu không khớp",
+    "usernameFormat": "Dùng từ 3 đến 32 chữ cái, chữ số, dấu chấm, dấu gạch ngang hoặc dấu gạch dưới",
+    "invalidEmail": "Nhập địa chỉ email hợp lệ",
+    "publicUrl": "Nhập địa chỉ đầy đủ bắt đầu bằng http hoặc https",
+    "chooseYourRank": "Chọn cấp bậc của bạn",
+    "chooseRank": "Chọn một cấp bậc",
+    "enterStateNumber": "Nhập số State",
+    "wholeNumber": "Nhập một số nguyên",
+    "validStateNumber": "Nhập số State hợp lệ",
+    "enterPort": "Nhập một cổng",
+    "portRange": "Nhập cổng từ 1 đến 65535",
+    "enterPower": "Nhập mức sức mạnh",
+    "powerFormat": "Nhập một số như 312000000 hoặc 312M",
+    "gameIdFormat": "Dùng ID dạng số trong hồ sơ trong game",
+    "chooseRLevel": "Chọn cấp R",
+    "chooseFurnaceLevel": "Chọn cấp Furnace",
+    "chooseRegion": "Chọn một khu vực",
+    "chooseAlliance": "Chọn một liên minh",
+    "chooseAccountType": "Chọn loại tài khoản",
+    "chooseMainChief": "Chọn thủ lĩnh chính",
+    "chooseMainForFarm": "Chọn thủ lĩnh chính mà tài khoản phụ này thuộc về",
+    "chooseStatus": "Chọn một trạng thái",
+    "writeNoteFirst": "Hãy viết ghi chú trước",
+    "noteTooLong": "Ghi chú tối đa {max} ký tự",
+    "chooseEventScope": "Chọn đối tượng áp dụng của sự kiện này",
+    "slotTime": "Khung giờ {number}: dùng giờ UTC 24 giờ, ví dụ 20:00.",
+    "slotDuplicate": "Khung giờ {number}: {time} đã có trong danh sách.",
+    "slotVotes": "Khung giờ {number}: số phiếu phải là số nguyên.",
+    "needSlot": "Thêm ít nhất một khung giờ.",
+    "chooseAlliances": "Chọn ít nhất một liên minh",
+    "chooseExpiry": "Chọn thời hạn của liên kết",
+    "enterCode": "Nhập mã 6 chữ số từ ứng dụng của bạn",
+    "discordTooLong": "Liên kết quá dài",
+    "discordFullLink": "Nhập liên kết đầy đủ, ví dụ https://discord.gg/yourcode",
+    "discordHost": "Dùng liên kết https từ discord.gg hoặc discord.com",
+    "logoChoose": "Hãy chọn một hình ảnh trước.",
+    "logoTooBig": "Hình ảnh lớn hơn 1 MB.",
+    "logoType": "Dùng hình ảnh PNG, JPG hoặc SVG.",
+    "logoScripts": "Không cho phép tệp SVG có script hoặc nội dung nhúng.",
+    "fillEmailFirst": "Hãy điền cài đặt email ở trên trước khi gửi thử."
+  },
+  "mail": {
+    "notSetUp": "Email chưa được thiết lập.",
+    "sendFailed": "Không thể gửi email",
+    "testSubject": "Email thử của Alliance Tracker",
+    "testBody": "Đây là email thử từ Alliance Tracker. Cài đặt email của bạn hoạt động tốt.",
+    "inviteSubject": "Bạn được mời tham gia Alliance Tracker",
+    "greeting": "Xin chào {name},",
+    "inviteIntro": "{invitedBy} đã mời bạn tham gia ban lãnh đạo Alliance Tracker với cấp bậc {rank}.",
+    "inviteCreate": "Tạo tài khoản của bạn bằng liên kết này:",
+    "inviteExpiry": "Liên kết chỉ dùng được một lần và hết hạn vào {date}.",
+    "resetSubject": "Đặt lại mật khẩu Alliance Tracker của bạn",
+    "resetIntro": "{requestedBy} đã gửi cho bạn liên kết để đặt mật khẩu Alliance Tracker mới:",
+    "resetExpiry": "Liên kết chỉ dùng được một lần và hết hạn sau {hours, plural, other {{amount} giờ}}.",
+    "resetNote": "Mật khẩu hiện tại vẫn dùng được cho đến khi bạn dùng liên kết. Nếu bạn không mong đợi email này, hãy bỏ qua nó."
+  },
+  "settings": {
+    "farmInUse": "Liên minh phụ vẫn còn {parts}. Hãy chuyển hoặc xóa chúng trước.",
+    "chiefCount": "{count, plural, other {{amount} thủ lĩnh}}",
+    "eventCount": "{count, plural, other {{amount} sự kiện}}",
+    "testSent": "Đã gửi email thử đến {to}.",
+    "title": "Liên minh và cài đặt",
+    "description": "Theo dõi tối đa hai liên minh cùng lúc, thường là một liên minh chính và một liên minh phụ.",
+    "logo": {
+      "title": "Logo trang",
+      "hint": "Hiển thị ở góc trên bên trái của mọi trang. Để trống để dùng biểu tượng mặc định.",
+      "preview": "XEM TRƯỚC",
+      "dropTitle": "Thả hình ảnh vào đây",
+      "orChoose": "hoặc chọn một tệp",
+      "formats": "PNG, JPG hoặc SVG. Hình vuông là tốt nhất, tối đa 1 MB.",
+      "inputAria": "Hình logo",
+      "saved": "Đã lưu logo.",
+      "upload": "Tải hình lên",
+      "save": "Lưu logo",
+      "remove": "Xóa logo",
+      "adminOnly": "Chỉ quản trị viên trang mới đổi được logo."
+    },
+    "discord": {
+      "title": "Liên kết mời Discord",
+      "body": "Lưu liên kết mời vào Discord của liên minh để mọi thủ lĩnh đều có thể sao chép và chia sẻ.",
+      "label": "Liên kết mời",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "copyFailed": "Không thể sao chép. Hãy sao chép thủ công.",
+      "saved": "Đã lưu liên kết Discord.",
+      "adminOnly": "Chỉ quản trị viên trang mới đổi được liên kết này."
+    },
+    "alliances": {
+      "trackFarm": "Theo dõi thêm một liên minh phụ",
+      "saved": "Đã lưu các liên minh.",
+      "save": "Lưu liên minh",
+      "adminOnly": "Chỉ quản trị viên trang mới đổi được các liên minh."
+    }
+  },
+  "auth": {
+    "invalidCredentials": "Tên đăng nhập hoặc mật khẩu không đúng.",
+    "lockedOut": "Quá nhiều lần thất bại. Hãy thử lại sau 15 phút.",
+    "invalidCode": "Mã này không hợp lệ. Hãy thử lại hoặc dùng mã khôi phục."
+  },
+  "setup": {
+    "databaseNotReady": "Cơ sở dữ liệu chưa sẵn sàng. Hãy khắc phục trạng thái ở trên rồi tải lại trang này.",
+    "passwordRequired": "Mật khẩu là bắt buộc",
+    "headerLabel": "Thiết lập lần đầu",
+    "steps": {
+      "database": "Cơ sở dữ liệu",
+      "admin": "Tài khoản quản trị",
+      "alliances": "Liên minh",
+      "email": "Email",
+      "finish": "Hoàn tất"
+    },
+    "database": {
+      "title": "Chào mừng. Hãy thiết lập máy chủ của bạn.",
+      "description": "Bước này chỉ chạy một lần, trước khi có ai đăng nhập. Mất vài phút.",
+      "connection": "Kết nối cơ sở dữ liệu Postgres",
+      "connected": "Đã kết nối",
+      "notConnected": "Chưa kết nối",
+      "tables": "Đã tạo bảng",
+      "done": "Xong",
+      "notReady": "Chưa sẵn sàng",
+      "unreachable": "Máy chủ không kết nối được với Postgres. Hãy kiểm tra DATABASE_URL trong cài đặt máy chủ rồi tải lại trang này.",
+      "needsMigration": "Kết nối được Postgres nhưng các bảng chưa tồn tại. Hãy chạy migration cơ sở dữ liệu rồi tải lại trang này.",
+      "fromSettings": "Kết nối cơ sở dữ liệu lấy từ cài đặt máy chủ, không phải từ trang này.",
+      "publicUrl": "Địa chỉ công khai của trang này",
+      "publicUrlPlaceholder": "https://ten-mien-cua-ban",
+      "publicUrlHelp": "Dùng cho các liên kết đăng ký bạn gửi đi.",
+      "continue": "Tiếp tục"
+    },
+    "admin": {
+      "title": "Tạo tài khoản quản trị viên trang",
+      "description": "Quản trị viên quản lý email và quyền truy cập của ban lãnh đạo. Quản trị viên có thể ở bất kỳ cấp bậc nào.",
+      "username": "Tên đăng nhập",
+      "displayName": "Tên hiển thị",
+      "displayNamePlaceholder": "Tên hiển thị cho các thành viên ban lãnh đạo khác",
+      "email": "Email",
+      "emailPlaceholder": "ban@example.com",
+      "emailHelp": "Dùng để đăng nhập và đặt lại mật khẩu.",
+      "password": "Mật khẩu",
+      "keepPassword": "Để trống để giữ mật khẩu hiện tại.",
+      "passwordHelp": "Tối thiểu {min} ký tự.",
+      "confirmPassword": "Xác nhận mật khẩu",
+      "rank": "Cấp bậc của bạn trong liên minh",
+      "continue": "Tiếp tục"
+    },
+    "alliances": {
+      "title": "Thiết lập các liên minh của bạn",
+      "description": "Theo dõi tối đa hai liên minh cùng nhau, thường là một liên minh chính và một liên minh phụ.",
+      "main": "Liên minh chính",
+      "farm": "Liên minh phụ (tùy chọn)",
+      "trackFarm": "Theo dõi thêm một liên minh phụ",
+      "continue": "Tiếp tục"
+    },
+    "email": {
+      "title": "Kết nối email của bạn (tùy chọn)",
+      "description": "Lời mời được gửi từ hộp thư của chính bạn. Bạn có thể bỏ qua và thiết lập sau trong mục Email, chỉ quản trị viên mới mở được.",
+      "skip": "Bỏ qua lúc này",
+      "continue": "Tiếp tục"
+    },
+    "finish": {
+      "title": "Xem lại và hoàn tất",
+      "description": "Bạn có thể đổi mọi thứ ở đây sau trong phần cài đặt.",
+      "database": "Cơ sở dữ liệu",
+      "databaseValue": "Đã kết nối",
+      "admin": "Quản trị viên trang ({rank})",
+      "alliances": "Liên minh",
+      "mainAndFarm": "Chính + Phụ",
+      "mainOnly": "Chỉ chính",
+      "email": "Email",
+      "emailConfigured": "Đã cấu hình",
+      "emailSkipped": "Đã bỏ qua lúc này",
+      "next": "Tiếp theo: thêm các thủ lĩnh của bạn, rồi mời các thành viên ban lãnh đạo khác.",
+      "submit": "Hoàn tất thiết lập"
+    }
+  },
+  "invite": {
+    "invalidLink": "Liên kết mời này không còn hợp lệ. Hãy nhờ thủ lĩnh liên minh gửi liên kết mới.",
+    "accountExists": "Đã có tài khoản dùng email này.",
+    "r5Exists": "Đã có một R5. Hãy nhờ thủ lĩnh liên minh gửi lời mời mới.",
+    "changed": "Có thay đổi trong lúc tạo tài khoản của bạn. Vui lòng thử lại.",
+    "linkInvalidTitle": "Liên kết này không hợp lệ hoặc đã hết hạn",
+    "linkInvalidBody": "Hãy nhờ thủ lĩnh liên minh gửi liên kết mời mới.",
+    "title": "Tham gia ban lãnh đạo",
+    "introRank": "Bạn được mời với cấp bậc <strong>{rank}</strong>.",
+    "introAccess": "Bạn được mời với cấp bậc <strong>{rank}</strong> và quyền truy cập {alliances, plural, other {liên minh <strong>{names}</strong>}}.",
+    "introNote": "Cấp bậc và quyền truy cập do lời mời của bạn quy định.",
+    "email": "Email",
+    "emailLocked": "Khóa theo địa chỉ được mời",
+    "displayName": "Tên hiển thị",
+    "password": "Mật khẩu",
+    "passwordHelp": "Tối thiểu {min} ký tự.",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "submit": "Tạo tài khoản"
+  },
+  "reset": {
+    "invalidLink": "Liên kết đặt lại này không còn hợp lệ. Hãy nhờ quản trị viên trang gửi liên kết mới.",
+    "title": "Đặt mật khẩu mới",
+    "intro": "Dành cho <strong>{name}</strong>. Bạn sẽ bị đăng xuất khỏi mọi nơi và phải đăng nhập lại.",
+    "linkInvalidTitle": "Liên kết này không hợp lệ hoặc đã hết hạn",
+    "linkInvalidBody": "Hãy nhờ quản trị viên trang gửi cho bạn email đặt lại mới.",
+    "newPassword": "Mật khẩu mới",
+    "passwordHelp": "Tối thiểu {min} ký tự.",
+    "confirmPassword": "Xác nhận mật khẩu mới",
+    "submit": "Đặt mật khẩu mới"
+  },
+  "account": {
+    "errors": {
+      "locked": "Quá nhiều mật khẩu sai. Hãy thử lại sau 15 phút.",
+      "usernameInUse": "Tên đăng nhập này đã được dùng",
+      "emailInUse": "Email này đã được dùng",
+      "currentPasswordWrong": "Mật khẩu hiện tại không đúng",
+      "passwordWrong": "Mật khẩu không đúng",
+      "twoFactorAlreadyOn": "Xác thực hai yếu tố đã được bật.",
+      "twoFactorNotOn": "Xác thực hai yếu tố chưa được bật.",
+      "startAgain": "Hãy bắt đầu lại phần thiết lập.",
+      "codeWrong": "Mã này không đúng. Hãy kiểm tra ứng dụng và thử lại."
+    },
+    "title": "Cài đặt tài khoản",
+    "description": "Các cài đặt này chỉ ảnh hưởng đến đăng nhập của riêng bạn.",
+    "profile": {
+      "title": "Hồ sơ",
+      "username": "Tên đăng nhập",
+      "usernameHelp": "Dùng để đăng nhập.",
+      "displayName": "Tên hiển thị",
+      "displayNamePlaceholder": "Tên hiển thị cho các thành viên ban lãnh đạo khác",
+      "displayNameHelp": "Hiển thị trên ghi chú và phân công.",
+      "email": "Email",
+      "emailHelp": "Dùng để đăng nhập và đặt lại mật khẩu.",
+      "saved": "Đã lưu hồ sơ.",
+      "save": "Lưu hồ sơ"
+    },
+    "password": {
+      "title": "Mật khẩu",
+      "current": "Mật khẩu hiện tại",
+      "new": "Mật khẩu mới",
+      "help": "Tối thiểu {min} ký tự.",
+      "confirm": "Xác nhận mật khẩu mới",
+      "saved": "Đã cập nhật mật khẩu. Các thiết bị khác của bạn đã bị đăng xuất.",
+      "update": "Cập nhật mật khẩu"
+    },
+    "preferences": {
+      "title": "Tùy chọn",
+      "language": "Ngôn ngữ",
+      "dateFormat": "Định dạng ngày",
+      "numberFormat": "Định dạng số",
+      "numberHelp": "Dùng cho sức mạnh và các số khác.",
+      "theme": "Giao diện",
+      "utcNote": "Giờ sự kiện luôn hiển thị theo UTC 24 giờ.",
+      "saved": "Đã lưu tùy chọn.",
+      "save": "Lưu tùy chọn",
+      "themes": {
+        "system": "Theo thiết bị của tôi",
+        "light": "Sáng",
+        "dark": "Tối"
+      },
+      "dates": {
+        "iso": "YYYY-MM-DD (2026-12-04)",
+        "us": "MM/DD/YYYY (12/04/2026)",
+        "eu": "DD/MM/YYYY (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "Xác thực hai yếu tố",
+      "enabled": "Đã bật",
+      "notEnabled": "Chưa bật",
+      "intro": "Yêu cầu mã từ ứng dụng xác thực mỗi lần đăng nhập, ngoài mật khẩu của bạn.",
+      "newCodes": "Tạo mã khôi phục mới",
+      "turnOff": "Tắt",
+      "codesLeft": "{count, plural, other {Còn {amount} mã khôi phục.}}",
+      "setUp": "Thiết lập ứng dụng xác thực",
+      "codesAfter": "Mã khôi phục sẽ xuất hiện sau khi bạn bật xác thực hai yếu tố.",
+      "codesIntro": "Mỗi mã chỉ dùng được một lần nếu bạn mất ứng dụng xác thực. Hãy lưu ở nơi an toàn. Các mã sẽ không hiển thị lại.",
+      "copyCodes": "Sao chép mã",
+      "copied": "Đã sao chép",
+      "download": "Tải xuống",
+      "savedCodes": "Tôi đã lưu các mã của mình",
+      "isOn": "Xác thực hai yếu tố đang bật",
+      "setupTitle": "Thiết lập xác thực hai yếu tố",
+      "step1": "1. Quét bằng ứng dụng xác thực của bạn",
+      "qrAlt": "Mã QR cho ứng dụng xác thực của bạn",
+      "cannotScan": "Không quét được? Hãy nhập khóa này:",
+      "step2": "2. Nhập mã 6 chữ số từ ứng dụng",
+      "afterThis": "Sau đó bạn sẽ nhận được các mã khôi phục dùng một lần. Hãy lưu ở nơi an toàn.",
+      "verify": "Xác minh và bật",
+      "newCodesTitle": "Mã khôi phục mới",
+      "regenerateTitle": "Tạo mã khôi phục mới",
+      "disableTitle": "Tắt xác thực hai yếu tố",
+      "regenerateBody": "Các mã khôi phục cũ sẽ ngừng hoạt động. Nhập mật khẩu của bạn để tiếp tục.",
+      "disableBody": "Bạn chỉ cần mật khẩu để đăng nhập. Nhập mật khẩu của bạn để tiếp tục.",
+      "password": "Mật khẩu",
+      "makeCodes": "Tạo mã mới"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "Chọn trong số các liên minh đã thiết lập",
+      "emailHasAccount": "Đã có người dùng email này tạo tài khoản",
+      "pendingInvite": "Email này đã có lời mời đang chờ. Hãy thu hồi trước để gửi lời mời mới",
+      "onlyOneR5": "Chỉ cho phép một R5, và {holder} đang giữ vị trí đó",
+      "siteNotSetUp": "Trang chưa được thiết lập.",
+      "cannotRemoveSelf": "Bạn không thể gỡ quyền truy cập của chính mình.",
+      "needOneAdmin": "Phải có ít nhất một quản trị viên trang.",
+      "leaderGone": "Thủ lĩnh này không còn tồn tại.",
+      "resetSelf": "Hãy đổi mật khẩu của chính bạn ở trang Tài khoản.",
+      "resetEmailFailed": "Không thể gửi email ({error})."
+    },
+    "notices": {
+      "inviteCreated": "Đã tạo liên kết mời.",
+      "inviteSent": "Đã gửi lời mời đến {email}.",
+      "emailFailedShare": "Không thể gửi email ({error}). Hãy tự chia sẻ liên kết."
+    },
+    "title": "Quyền truy cập của ban lãnh đạo",
+    "description": "Chỉ R5 và R4 mới đăng nhập. Chỉ có một R5; quản trị viên trang có thể ở bất kỳ cấp bậc nào. Thủ lĩnh được theo dõi như hồ sơ và không bao giờ cần tài khoản.",
+    "invite": "+ Mời ban lãnh đạo",
+    "listTitle": "Ban lãnh đạo và lời mời",
+    "columns": {
+      "person": "Người",
+      "rank": "Cấp bậc",
+      "siteAdmin": "Quản trị viên trang",
+      "manages": "Quản lý",
+      "expires": "Hết hạn",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    },
+    "you": "(bạn)",
+    "yes": "Có",
+    "no": "Không",
+    "status": {
+      "active": "Đang hoạt động",
+      "pending": "Đang chờ",
+      "expired": "Đã hết hạn"
+    },
+    "manages": "Quản lý {alliances}",
+    "expiresLabel": "Hết hạn {when}",
+    "noAlliances": "Không có",
+    "expiry": {
+      "na": "không áp dụng",
+      "expired": "đã hết hạn",
+      "days": "{count, plural, other {sau {amount} ngày}}",
+      "hours": "{count, plural, other {sau {amount} giờ}}"
+    },
+    "resetPassword": "Đặt lại mật khẩu",
+    "setUpEmailFirst": "Hãy thiết lập email trước",
+    "resetAria": "Đặt lại mật khẩu cho {name}",
+    "revoke": "Thu hồi",
+    "revokeAria": "Thu hồi {target}",
+    "signUp": {
+      "title": "Đăng ký ban lãnh đạo",
+      "body": "Chỉ đăng ký bằng lời mời: cần một liên kết mời hợp lệ, và mỗi liên kết chỉ dùng được một lần.",
+      "defaultExpiry": "Thời hạn liên kết mặc định",
+      "startLength": "Lời mời mới bắt đầu với thời hạn này.",
+      "saved": "Đã lưu."
+    },
+    "days": "{count, plural, other {{amount} ngày}}",
+    "inviteDialog": {
+      "created": "Đã tạo lời mời",
+      "title": "Mời ban lãnh đạo",
+      "copyLink": "Sao chép liên kết",
+      "email": "Địa chỉ email",
+      "emailPlaceholder": "ten@example.com",
+      "displayName": "Tên hiển thị",
+      "displayNamePlaceholder": "Tên thủ lĩnh hoặc sĩ quan",
+      "rank": "Cấp bậc liên minh",
+      "r5Taken": "R5 (đã có người)",
+      "r5TakenNote": "Chỉ cho phép một R5, và {holder} đang giữ vị trí đó. Hãy giải phóng vị trí trước để mời R5 mới.",
+      "siteAdmin": "Quản trị viên trang",
+      "siteAdminBody": "Có thể mời người khác và sửa cài đặt, email. Không phụ thuộc cấp bậc, nên R4 cũng có thể là quản trị viên.",
+      "manages": "Các liên minh họ có thể quản lý",
+      "linkExpires": "Liên kết hết hạn",
+      "sendByEmail": "Gửi qua email",
+      "linkOnly": "Chỉ tạo liên kết",
+      "emailReadyNote": "Email được gửi từ hộp thư của chính bạn. Chỉ ban lãnh đạo mới có tài khoản.",
+      "emailNotReady": "Email chưa được thiết lập nên bạn chỉ có thể tạo liên kết. <link>Thiết lập email</link>.",
+      "oneUse": "Mỗi liên kết chỉ dùng được một lần vì địa chỉ email bị khóa theo lời mời."
+    },
+    "resetDialog": {
+      "sentTitle": "Đã gửi email đặt lại",
+      "sentBody": "Một email có liên kết đặt lại đã được gửi đến {email}.",
+      "title": "Đặt lại mật khẩu của {name}?",
+      "body": "Việc này gửi đến {email} một liên kết để đặt mật khẩu mới. Liên kết chỉ dùng được một lần và hết hạn sau {hours, plural, other {{amount} giờ}}. Bạn sẽ không thấy liên kết. Mật khẩu hiện tại vẫn dùng được cho đến khi họ dùng liên kết.",
+      "send": "Gửi email đặt lại"
+    },
+    "revokeDialog": {
+      "inviteTitle": "Thu hồi lời mời gửi đến {email}?",
+      "userTitle": "Gỡ quyền truy cập của {name}?",
+      "inviteBody": "Liên kết mời ngừng hoạt động ngay lập tức.",
+      "userBody": "Họ bị đăng xuất và không thể đăng nhập nữa. Các ghi chú họ viết vẫn nằm trong hồ sơ thủ lĩnh.",
+      "revokeInvite": "Thu hồi lời mời",
+      "removeAccess": "Gỡ quyền truy cập"
+    },
+    "copy": {
+      "copied": "Đã sao chép",
+      "announceCopied": "Đã sao chép liên kết",
+      "announceFailed": "Không thể sao chép liên kết"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "Liên minh này chưa được thiết lập",
+      "gameIdExists": "Đã có thủ lĩnh với ID này",
+      "chooseMainAccount": "Chọn một tài khoản chính",
+      "hasLinkedFarms": "Thủ lĩnh này có các tài khoản phụ đã liên kết. Hãy chuyển hoặc hủy liên kết chúng trước.",
+      "chiefGone": "Thủ lĩnh này không còn tồn tại.",
+      "noteGone": "Ghi chú này không còn tồn tại.",
+      "editOwnNotes": "Bạn chỉ có thể sửa các ghi chú do bạn thêm.",
+      "deleteOwnNotes": "Bạn chỉ có thể xóa các ghi chú do bạn thêm."
+    },
+    "title": "Thủ lĩnh",
+    "description": "Một danh sách chung cho cả hai liên minh, gắn thẻ theo liên minh. Chỉ dành cho ban lãnh đạo: ở đây thủ lĩnh là hồ sơ, không phải người dùng.",
+    "add": "+ Thêm thủ lĩnh",
+    "emptyFiltered": "Không có thủ lĩnh nào khớp với các bộ lọc này.",
+    "emptyNone": "Chưa có thủ lĩnh nào.",
+    "emptyFilteredHint": "Hãy thử bỏ một bộ lọc hoặc tìm kiếm điều gì khác.",
+    "emptyNoneHint": "Thêm thủ lĩnh đầu tiên của bạn để bắt đầu lập danh sách.",
+    "clearFilters": "Xóa bộ lọc",
+    "showing": "Hiển thị {from}-{to} trên {total}",
+    "prev": "Trước",
+    "next": "Sau",
+    "stats": {
+      "total": "Tổng số thủ lĩnh",
+      "main": "Tài khoản chính",
+      "farm": "Tài khoản phụ",
+      "active": "Trạng thái hoạt động"
+    },
+    "toolbar": {
+      "searchLabel": "Tìm thủ lĩnh",
+      "searchPlaceholder": "Tìm theo tên hoặc ID thủ lĩnh",
+      "filters": "Bộ lọc",
+      "activeCount": ", {count} đang bật"
+    },
+    "table": {
+      "chief": "Thủ lĩnh",
+      "chiefId": "ID thủ lĩnh",
+      "rLevel": "Cấp R",
+      "alliance": "Liên minh",
+      "account": "Tài khoản",
+      "furnace": "Furnace",
+      "power": "Sức mạnh",
+      "region": "Khu vực",
+      "status": "Trạng thái",
+      "actions": "Thao tác",
+      "edit": "Sửa",
+      "editAria": "Sửa {name}",
+      "mainLabel": "Chính:",
+      "unlinked": "Chưa liên kết"
+    },
+    "filters": {
+      "title": "Bộ lọc",
+      "close": "Đóng bộ lọc",
+      "alliance": "Liên minh",
+      "accountType": "Loại tài khoản",
+      "rLevel": "Cấp R",
+      "status": "Trạng thái",
+      "region": "Khu vực",
+      "furnaceLevel": "Cấp Furnace",
+      "from": "Từ",
+      "to": "Đến",
+      "any": "Bất kỳ",
+      "power": "Sức mạnh",
+      "min": "Tối thiểu",
+      "max": "Tối đa",
+      "minPlaceholder": "ví dụ: 100M",
+      "maxPlaceholder": "ví dụ: 500M",
+      "apply": "Áp dụng bộ lọc",
+      "clearAll": "Xóa tất cả"
+    },
+    "form": {
+      "name": "Tên thủ lĩnh",
+      "namePlaceholder": "Tên trong game",
+      "gameId": "ID thủ lĩnh",
+      "gameIdPlaceholder": "ID người chơi trong game",
+      "gameIdHelp": "ID dạng số hiển thị trong hồ sơ game",
+      "rLevel": "Cấp R",
+      "rLevelHelp": "Cấp bậc liên minh",
+      "furnace": "Cấp Furnace",
+      "furnaceHelp": "1-30, rồi FC1-FC10",
+      "power": "Mức sức mạnh",
+      "powerPlaceholder": "ví dụ: 120000000",
+      "powerHelp": "Số đầy đủ, hoặc dạng rút gọn như 312M",
+      "region": "Khu vực",
+      "alliance": "Liên minh",
+      "accountType": "Loại tài khoản",
+      "linkedMain": "Tài khoản chính đã liên kết",
+      "linkedMainHelp": "Bắt buộc với tài khoản phụ. Hiển thị trong danh sách dưới dạng liên kết đến tài khoản chính.",
+      "selectMain": "Chọn thủ lĩnh chính...",
+      "status": "Trạng thái",
+      "statusHelp": "Mức độ hoạt động của thủ lĩnh này. Dùng để lọc danh sách.",
+      "save": "Lưu thủ lĩnh",
+      "addingFarmTitle": "Thêm tài khoản phụ?",
+      "addingFarmBody": "Đặt loại tài khoản là Phụ và chọn tài khoản chính của nó. Khi loại là Chính, trường tài khoản chính đã liên kết sẽ bị ẩn.",
+      "linkedFarmsTitle": "Các tài khoản phụ liên kết với thủ lĩnh này",
+      "farmEntry": "{name} ({alliance})",
+      "noFarms": "Chưa có tài khoản phụ nào được liên kết.",
+      "addFarm": "+ Thêm tài khoản phụ"
+    },
+    "pages": {
+      "addTitle": "Thêm thủ lĩnh",
+      "editTitle": "Sửa thủ lĩnh",
+      "formDescription": "Liên minh và loại tài khoản là hai thứ riêng: một tài khoản phụ có thể nằm trong bất kỳ liên minh nào.",
+      "backToChiefs": "Thủ lĩnh"
+    },
+    "profile": {
+      "fallbackTitle": "Thủ lĩnh",
+      "editChief": "Sửa thủ lĩnh",
+      "profile": "Hồ sơ",
+      "chiefId": "ID thủ lĩnh",
+      "rLevel": "Cấp R",
+      "furnace": "Furnace",
+      "power": "Sức mạnh",
+      "region": "Khu vực",
+      "alliance": "Liên minh",
+      "accountType": "Loại tài khoản",
+      "status": "Trạng thái",
+      "linkedFarms": "CÁC TÀI KHOẢN PHỤ ĐÃ LIÊN KẾT",
+      "mainAccount": "TÀI KHOẢN CHÍNH",
+      "notLinked": "Chưa liên kết với tài khoản chính. Hãy sửa thủ lĩnh này để liên kết.",
+      "eventDetails": "Chi tiết sự kiện",
+      "noEvents": "Chưa liên kết với sự kiện nào.",
+      "formerLeader": "Cựu thủ lĩnh"
+    },
+    "remove": {
+      "button": "Xóa thủ lĩnh",
+      "title": "Xóa {name}?",
+      "body": "Việc này xóa vĩnh viễn thủ lĩnh, các phân công sự kiện và ghi chú của họ.",
+      "farmNote": "Các tài khoản phụ đã liên kết ({names}) được giữ lại nhưng bị hủy liên kết khỏi tài khoản chính này.",
+      "irreversible": "Không thể hoàn tác thao tác này."
+    },
+    "notes": {
+      "title": "Ghi chú",
+      "adminHint": "Bạn là quản trị viên trang nên có thể sửa hoặc xóa mọi ghi chú.",
+      "memberHint": "Bạn chỉ có thể sửa hoặc xóa các ghi chú do bạn thêm.",
+      "addLabel": "Thêm ghi chú",
+      "placeholder": "Chỉ ban lãnh đạo xem được",
+      "savedWith": "Được lưu cùng tên và ngày của bạn.",
+      "addButton": "Thêm ghi chú",
+      "editTitle": "Sửa ghi chú",
+      "noteLabel": "Ghi chú",
+      "saveNote": "Lưu ghi chú",
+      "deleteTitle": "Xóa ghi chú này?",
+      "cannotUndo": "Không thể hoàn tác thao tác này.",
+      "deleteButton": "Xóa ghi chú",
+      "empty": "Chưa có ghi chú nào.",
+      "editAria": "Sửa ghi chú ngày {when}",
+      "deleteAria": "Xóa ghi chú ngày {when}"
+    },
+    "responsibilities": {
+      "title": "Nhiệm vụ",
+      "dialogTitle": "Nhiệm vụ của {name}",
+      "none": "Chưa có nhiệm vụ nào. Hãy <link>thêm một nhiệm vụ</link> trước.",
+      "editAssignments": "Sửa phân công",
+      "noneAssigned": "Chưa phân công nhiệm vụ nào.",
+      "leadersOnly": "Chỉ hiển thị cho thủ lĩnh R5 và R4."
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "Nhiệm vụ này không còn tồn tại.",
+      "nameExists": "Đã có nhiệm vụ cùng tên",
+      "chiefGone": "Thủ lĩnh này không còn tồn tại.",
+      "leadersOnly": "Chỉ thủ lĩnh R5 và R4 mới có thể đảm nhận nhiệm vụ."
+    },
+    "title": "Nhiệm vụ",
+    "description": "Xác định mỗi thủ lĩnh phụ trách việc gì, rồi phân công thủ lĩnh R5 và R4 cho nhiệm vụ đó. R5 hoặc R4 nào cũng có thể sửa.",
+    "add": "+ Thêm nhiệm vụ",
+    "byResponsibility": "Theo nhiệm vụ",
+    "byLeader": "Theo thủ lĩnh",
+    "emptyTitle": "Chưa có nhiệm vụ nào.",
+    "emptyBody": "Hãy thêm một nhiệm vụ, chẳng hạn Tuyển dụng hoặc Kêu gọi Rally, rồi phân công các thủ lĩnh.",
+    "columns": {
+      "responsibility": "Nhiệm vụ",
+      "description": "Mô tả",
+      "assignedTo": "Phân công cho",
+      "actions": "Thao tác"
+    },
+    "editAria": "Sửa {name}",
+    "noLeaders": "Chưa có thủ lĩnh R5 hoặc R4. Hãy thêm họ ở trang Thủ lĩnh.",
+    "count": "{count, plural, other {{amount} nhiệm vụ}}",
+    "dialog": {
+      "addTitle": "Thêm nhiệm vụ",
+      "editTitle": "Sửa nhiệm vụ",
+      "name": "Tên",
+      "namePlaceholder": "ví dụ: Tuyển dụng",
+      "description": "Mô tả",
+      "assignedLeaders": "Thủ lĩnh được phân công",
+      "leadersOnly": "Chỉ có thể phân công thủ lĩnh R5 và R4."
+    },
+    "delete": {
+      "title": "Xóa {name}?",
+      "body": "Việc này gỡ nhiệm vụ và các phân công của nó khỏi mọi thủ lĩnh, kể cả trong hồ sơ thủ lĩnh. Không thể hoàn tác thao tác này."
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "Sự kiện này không còn tồn tại.",
+      "noFarmAlliance": "Chưa thiết lập liên minh phụ nào",
+      "slotsChanged": "Các khung giờ đã thay đổi trong lúc bạn chỉnh sửa. Hãy đóng cửa sổ này và thử lại.",
+      "somethingChanged": "Có thay đổi trong lúc bạn chỉnh sửa. Hãy tải lại trang và thử lại."
+    },
+    "title": "Sự kiện",
+    "description": "Các sự kiện liên minh của bạn tổ chức và giờ các thành viên có thể tham gia. Ghi lại các khung giờ hàng đầu từ game, rồi liên kết thủ lĩnh với giờ phù hợp với họ. Giờ theo UTC 24 giờ.",
+    "emptyTitle": "Chưa có sự kiện nào.",
+    "emptyBody": "Hãy thêm sự kiện đầu tiên, rồi ghi lại các khung giờ từ cuộc bình chọn trong game.",
+    "slotCount": "{count, plural, other {{amount} khung giờ}}",
+    "table": {
+      "event": "Sự kiện",
+      "alliance": "Liên minh",
+      "logged": "Giờ đã ghi (UTC)",
+      "assigned": "Thủ lĩnh đã phân công",
+      "regular": "Người tham gia thường xuyên"
+    },
+    "new": {
+      "button": "+ Sự kiện mới",
+      "title": "Sự kiện mới",
+      "afterSaving": "Sau khi lưu, hãy liên kết thủ lĩnh với giờ họ đã chọn.",
+      "create": "Tạo sự kiện"
+    },
+    "edit": {
+      "button": "Sửa sự kiện",
+      "title": "Sửa sự kiện",
+      "note": "Xóa một khung giờ sẽ bỏ phân công các thủ lĩnh liên kết với nó. Đổi đối tượng áp dụng của sự kiện sẽ loại các thủ lĩnh nằm ngoài phạm vi.",
+      "save": "Lưu sự kiện"
+    },
+    "form": {
+      "name": "Tên sự kiện",
+      "namePlaceholder": "ví dụ: Bear Trap",
+      "appliesTo": "Áp dụng cho"
+    },
+    "slots": {
+      "heading": "Các khung giờ hàng đầu từ game (UTC 24 giờ)",
+      "hint": "Ghi lại các khung giờ thắng trong cuộc bình chọn trong game. Số phiếu là tùy chọn.",
+      "timeAria": "Giờ của khung giờ {number} (UTC)",
+      "timePlaceholder": "UTC 24 giờ, ví dụ 20:00",
+      "votesAria": "Số phiếu trong game của khung giờ {number}",
+      "votesPlaceholder": "Số phiếu",
+      "removeAria": "Xóa khung giờ {number}",
+      "add": "+ Thêm khung giờ"
+    },
+    "chips": {
+      "notRated": "Chưa đánh giá"
+    },
+    "delete": {
+      "button": "Xóa sự kiện",
+      "title": "Xóa {name}?",
+      "body": "Việc này xóa vĩnh viễn sự kiện, các khung giờ và mọi phân công thủ lĩnh. Không thể hoàn tác thao tác này.",
+      "sectionTitle": "Xóa sự kiện này",
+      "sectionBody": "Xóa sự kiện, các khung giờ và mọi liên kết thủ lĩnh."
+    },
+    "copy": {
+      "button": "Sao chép danh sách chưa phân công",
+      "copied": "{count, plural, other {Đã sao chép {amount} tên}}",
+      "failed": "Không thể sao chép. Trình duyệt đã chặn quyền truy cập bảng nhớ tạm.",
+      "everyoneAssigned": "Mọi người đều đã được phân công"
+    },
+    "detail": {
+      "fallbackTitle": "Sự kiện",
+      "back": "Sự kiện",
+      "description": "{scope}. Giờ được ghi từ cuộc bình chọn trong game; thủ lĩnh được liên kết thủ công. Mức tham gia cho biết mỗi thủ lĩnh tham gia sự kiện này thường xuyên đến đâu.",
+      "assignChiefs": "Phân công thủ lĩnh",
+      "bySlot": "Thủ lĩnh theo khung giờ",
+      "topTime": "Giờ hàng đầu",
+      "inGameVotes": "{votes} phiếu trong game",
+      "chiefsAssigned": "{count, plural, other {Đã phân công {amount} thủ lĩnh}}",
+      "noneInSlot": "Chưa có thủ lĩnh nào liên kết với giờ này.",
+      "more": "+ {count} nữa",
+      "allChiefs": "Tất cả thủ lĩnh của sự kiện này",
+      "noChiefs": "Chưa có thủ lĩnh nào áp dụng cho sự kiện này. Hãy thêm thủ lĩnh vào danh sách trước.",
+      "columns": {
+        "chief": "Thủ lĩnh",
+        "alliance": "Liên minh",
+        "assignedTime": "Giờ được phân công",
+        "takesPart": "Mức tham gia"
+      }
+    },
+    "assign": {
+      "title": "Phân công thủ lĩnh vào các khung giờ",
+      "description": "Liên kết mỗi thủ lĩnh với khung giờ họ đã chọn trong game. Đặt mức độ họ thường tham gia sự kiện này.",
+      "back": "Chi tiết {name}",
+      "howOften": "Mức độ tham gia",
+      "howOftenAria": "Mức độ {name} tham gia",
+      "show": "Hiển thị:",
+      "showGroup": "Hiển thị",
+      "all": "Tất cả thủ lĩnh",
+      "unassignedOnly": "Chỉ chưa phân công",
+      "saveAll": "Lưu tất cả",
+      "noMatch": "Không có thủ lĩnh nào khớp với chế độ xem này.",
+      "chief": "Thủ lĩnh",
+      "alliance": "Liên minh",
+      "timeSlot": "Khung giờ",
+      "radioAria": "{name}: {slot}"
+    }
+  },
+  "meta": {
+    "description": "Trình quản lý liên minh tự lưu trữ dành cho ban lãnh đạo Whiteout Survival.",
+    "signIn": "Đăng nhập",
+    "twoFactor": "Đăng nhập hai bước",
+    "invite": "Tham gia ban lãnh đạo",
+    "reset": "Đặt lại mật khẩu của bạn",
+    "chiefs": "Thủ lĩnh",
+    "editChief": "Sửa thủ lĩnh",
+    "addChief": "Thêm thủ lĩnh",
+    "responsibilities": "Nhiệm vụ",
+    "settings": "Liên minh và cài đặt",
+    "email": "Email",
+    "account": "Cài đặt tài khoản",
+    "leadership": "Quyền truy cập của ban lãnh đạo",
+    "events": "Sự kiện",
+    "assign": "Phân công thủ lĩnh"
+  },
+  "login": {
+    "title": "Đăng nhập",
+    "intro": "Chỉ dành cho ban lãnh đạo. Hãy nhờ thủ lĩnh liên minh gửi lời mời nếu bạn chưa có tài khoản.",
+    "passwordChanged": "Mật khẩu của bạn đã được đổi. Hãy đăng nhập bằng mật khẩu mới.",
+    "identifier": "Tên đăng nhập hoặc email",
+    "password": "Mật khẩu",
+    "submit": "Đăng nhập"
+  },
+  "verify": {
+    "title": "Xác thực hai yếu tố",
+    "intro": "Nhập mã để hoàn tất đăng nhập.",
+    "code": "Mã",
+    "codeHelp": "Mã 6 chữ số từ ứng dụng xác thực của bạn, hoặc một mã khôi phục.",
+    "submit": "Xác minh",
+    "backToSignIn": "Quay lại đăng nhập"
+  },
+  "labels": {
+    "region": {
+      "na_east": "Bắc Mỹ Đông (UTC-5)",
+      "na_west": "Bắc Mỹ Tây (UTC-8)",
+      "eu": "Châu Âu (UTC+1)",
+      "asia": "Châu Á (UTC+8)",
+      "sa": "Nam Mỹ (UTC-3)",
+      "oceania": "Châu Đại Dương (UTC+10)"
+    },
+    "status": {
+      "active": "Hoạt động",
+      "casual": "Thỉnh thoảng",
+      "inactive": "Không hoạt động",
+      "away": "Vắng mặt"
+    },
+    "accountType": {
+      "main": "Chính",
+      "farm": "Phụ"
+    },
+    "scope": {
+      "both": "Cả hai liên minh",
+      "main": "Liên minh chính",
+      "farm": "Liên minh phụ"
+    },
+    "participation": {
+      "always": "Luôn luôn",
+      "usually": "Thường xuyên",
+      "sometimes": "Đôi khi",
+      "rarely": "Hiếm khi"
+    },
+    "scopeShort": {
+      "both": "Cả hai",
+      "main": "Chính",
+      "farm": "Phụ"
+    }
+  },
+  "email": {
+    "title": "Email",
+    "description": "Lời mời được gửi từ hộp thư của chính bạn qua SMTP.",
+    "formTitle": "Email (hộp thư của bạn)",
+    "saved": "Đã lưu cài đặt email."
+  }
+}

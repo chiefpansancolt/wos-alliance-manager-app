@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
 import { Brand } from "@/app/_shared/Brand";
@@ -19,6 +20,8 @@ export function LogoSection({
   canEdit: boolean;
   logoVersion: number | null;
 }) {
+  const t = useTranslations("settings.logo");
+  const v = useTranslations("validation");
   const [uploadState, uploadAction] = useActionState(uploadLogo, initialFormState);
   const inputRef = useRef<HTMLInputElement>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -30,8 +33,8 @@ export function LogoSection({
     setPreviewUrl(null);
     setFileError(null);
     if (!file) return;
-    if (!ACCEPTED_TYPES.includes(file.type)) return setFileError("Use a PNG, JPG, or SVG image.");
-    if (file.size > MAX_LOGO_BYTES) return setFileError("The image is larger than 1 MB.");
+    if (!ACCEPTED_TYPES.includes(file.type)) return setFileError(v("logoType"));
+    if (file.size > MAX_LOGO_BYTES) return setFileError(v("logoTooBig"));
     setPreviewUrl(URL.createObjectURL(file));
   }
 
@@ -52,13 +55,11 @@ export function LogoSection({
   return (
     <Panel as="section" className="flex flex-col gap-4 p-5">
       <div>
-        <h2 className="text-lg font-semibold">Site logo</h2>
-        <p className="text-sm text-muted">
-          Shown in the top left of every page. Leave it empty to use the default mark.
-        </p>
+        <h2 className="text-lg font-semibold">{t("title")}</h2>
+        <p className="text-sm text-muted">{t("hint")}</p>
       </div>
       <div>
-        <p className="mb-1.5 text-xs font-semibold text-muted">PREVIEW</p>
+        <p className="mb-1.5 text-xs font-semibold text-muted">{t("preview")}</p>
         <div className="inline-flex rounded-md bg-navy px-4 py-3">
           <Brand logoVersion={logoVersion} logoSrc={previewUrl} />
         </div>
@@ -75,34 +76,34 @@ export function LogoSection({
               onDrop={onDrop}
               className={`flex flex-col items-center gap-1 rounded-lg border-2 border-dashed px-4 py-6 text-center ${dragging ? "border-primary bg-subtle" : "border-field"}`}
             >
-              <p className="font-semibold">Drop an image here</p>
-              <p className="text-sm text-muted">or choose a file</p>
-              <p className="text-xs text-muted">PNG, JPG or SVG. Square works best, up to 1 MB.</p>
+              <p className="font-semibold">{t("dropTitle")}</p>
+              <p className="text-sm text-muted">{t("orChoose")}</p>
+              <p className="text-xs text-muted">{t("formats")}</p>
               <input
                 ref={inputRef}
                 type="file"
                 name="logo"
                 accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml"
-                aria-label="Logo image"
+                aria-label={t("inputAria")}
                 className="sr-only"
                 onChange={(event) => choose(event.target.files?.[0])}
               />
             </div>
             {error && <Alert severity="error">{error}</Alert>}
-            {uploadState.saved && !error && <Alert severity="success">Logo saved.</Alert>}
+            {uploadState.saved && !error && <Alert severity="success">{t("saved")}</Alert>}
             <div className="flex flex-wrap gap-2">
-              <Button onClick={() => inputRef.current?.click()}>Upload image</Button>
-              <SubmitButton disabled={previewUrl === null}>Save logo</SubmitButton>
+              <Button onClick={() => inputRef.current?.click()}>{t("upload")}</Button>
+              <SubmitButton disabled={previewUrl === null}>{t("save")}</SubmitButton>
             </div>
           </form>
           {logoVersion !== null && (
             <form action={removeLogo}>
-              <SubmitButton variant="danger">Remove logo</SubmitButton>
+              <SubmitButton variant="danger">{t("remove")}</SubmitButton>
             </form>
           )}
         </>
       ) : (
-        <p className="text-sm text-muted">Only the site admin can change the logo.</p>
+        <p className="text-sm text-muted">{t("adminOnly")}</p>
       )}
     </Panel>
   );

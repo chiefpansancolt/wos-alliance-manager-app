@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { loginSchema } from "./schemas";
+import { createLoginSchema } from "./schemas";
+import { englishValidation } from "@/i18n/testing";
+
+const loginSchema = createLoginSchema(englishValidation);
 
 describe("loginSchema", () => {
   it("lowercases and trims the identifier so username and email match any casing", () => {

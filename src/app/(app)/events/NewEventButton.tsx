@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
 import { Alert } from "@/app/_shared/ui/Alert";
@@ -19,16 +20,18 @@ function NewEventForm({
   hasFarmAlliance: boolean;
   onClose: () => void;
 }) {
+  const t = useTranslations("events.new");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState(createEvent, initialFormState);
   return (
     <form action={formAction} noValidate className="flex flex-col gap-4 p-5">
       <div className="flex items-center justify-between">
         <h2 id="new-event-title" className="text-xl font-semibold">
-          New event
+          {t("title")}
         </h2>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={common("close")}
           onClick={onClose}
           className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-line hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"
         >
@@ -36,22 +39,23 @@ function NewEventForm({
         </button>
       </div>
       <EventFormBody state={state} initial={BLANK} hasFarmAlliance={hasFarmAlliance} />
-      <p className="text-xs text-muted">After saving, link chiefs to the time they picked.</p>
+      <p className="text-xs text-muted">{t("afterSaving")}</p>
       {state.error && <Alert severity="error">{state.error}</Alert>}
       <div className="flex justify-end gap-2 border-t border-line pt-3.5">
-        <Button onClick={onClose}>Cancel</Button>
-        <SubmitButton>Create event</SubmitButton>
+        <Button onClick={onClose}>{common("cancel")}</Button>
+        <SubmitButton>{t("create")}</SubmitButton>
       </div>
     </form>
   );
 }
 
 export function NewEventButton({ hasFarmAlliance }: { hasFarmAlliance: boolean }) {
+  const t = useTranslations("events.new");
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button variant="primary" onClick={() => setOpen(true)}>
-        + New event
+        {t("button")}
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} labelledBy="new-event-title" size="xl">
         <NewEventForm hasFarmAlliance={hasFarmAlliance} onClose={() => setOpen(false)} />

@@ -1,7 +1,9 @@
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 import { SETUP_STEPS, stepIndex, type SetupStepKey } from "@/lib/setup/steps";
 
 export function StepIndicator({ active }: { active: SetupStepKey }) {
+  const t = useTranslations("setup.steps");
   const activeIndex = stepIndex(active);
 
   return (
@@ -29,7 +31,7 @@ export function StepIndicator({ active }: { active: SetupStepKey }) {
             >
               {index + 1}
             </span>
-            {step.label}
+            {t(step.key)}
           </li>
         );
       })}

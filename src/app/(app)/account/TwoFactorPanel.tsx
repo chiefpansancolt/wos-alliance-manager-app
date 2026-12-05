@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { Field } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { didSucceed, initialFormState } from "@/app/_shared/forms/formState";
@@ -20,6 +21,7 @@ import {
 } from "./actions";
 
 function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void }) {
+  const t = useTranslations("account.twoFactor");
   const [copied, setCopied] = useState(false);
   const text = codes.join("\n");
 
@@ -43,22 +45,22 @@ function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void 
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted">
-        Each code works once if you lose your authenticator app. Save them somewhere safe. They are
-        not shown again.
-      </p>
-      <ul className="m-0 grid list-none grid-cols-2 gap-2 rounded-md border border-line bg-subtle p-4 font-mono text-sm">
+      <p className="text-sm text-muted">{t("codesIntro")}</p>
+      <ul
+        dir="ltr"
+        className="m-0 grid list-none grid-cols-2 gap-2 rounded-md border border-line bg-subtle p-4 font-mono text-sm"
+      >
         {codes.map((code) => (
           <li key={code}>{code}</li>
         ))}
       </ul>
       <div className="flex flex-wrap gap-2">
-        <Button onClick={copy}>{copied ? "Copied" : "Copy codes"}</Button>
-        <Button onClick={download}>Download</Button>
+        <Button onClick={copy}>{copied ? t("copied") : t("copyCodes")}</Button>
+        <Button onClick={download}>{t("download")}</Button>
       </div>
       <div className="flex justify-end border-t border-line pt-3.5">
         <Button variant="primary" onClick={onDone}>
-          I have saved my codes
+          {t("savedCodes")}
         </Button>
       </div>
     </div>
@@ -66,10 +68,11 @@ function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void 
 }
 
 function CloseButton({ onClose }: { onClose: () => void }) {
+  const common = useTranslations("common");
   return (
     <button
       type="button"
-      aria-label="Close"
+      aria-label={common("close")}
       onClick={onClose}
       className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-line hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"
     >
@@ -83,6 +86,8 @@ function groupKey(secret: string): string {
 }
 
 function SetupForm({ setup, onClose }: { setup: TwoFactorSetup; onClose: () => void }) {
+  const t = useTranslations("account.twoFactor");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState<TwoFactorState, FormData>(
     confirmTwoFactor,
     initialFormState,
@@ -92,7 +97,7 @@ function SetupForm({ setup, onClose }: { setup: TwoFactorSetup; onClose: () => v
     return (
       <div className="flex flex-col gap-4 p-5">
         <h2 id="two-factor-title" className="text-xl font-semibold">
-          Two-factor authentication is on
+          {t("isOn")}
         </h2>
         <RecoveryCodes codes={state.recoveryCodes} onDone={onClose} />
       </div>
@@ -103,7 +108,7 @@ function SetupForm({ setup, onClose }: { setup: TwoFactorSetup; onClose: () => v
     <form action={formAction} noValidate className="flex flex-col gap-4 p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 id="two-factor-title" className="text-xl font-semibold">
-          Set up two-factor authentication
+          {t("setupTitle")}
         </h2>
         <CloseButton onClose={onClose} />
       </div>
@@ -112,19 +117,22 @@ function SetupForm({ setup, onClose }: { setup: TwoFactorSetup; onClose: () => v
       ) : (
         <>
           <div className="flex flex-col gap-2">
-            <strong className="text-sm">1. Scan with your authenticator app</strong>
+            <strong className="text-sm">{t("step1")}</strong>
             <div className="flex flex-wrap items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element -- a data URL made on the server */}
               <img
                 src={setup.qrDataUrl}
-                alt="QR code for your authenticator app"
+                alt={t("qrAlt")}
                 width={148}
                 height={148}
                 className="rounded-md border border-line bg-white"
               />
               <div className="min-w-48 flex-1 text-[13px] text-muted">
-                Cannot scan? Enter this key instead:
-                <div className="mt-1.5 font-mono text-[15px] font-semibold tracking-wide break-all text-fg">
+                {t("cannotScan")}
+                <div
+                  dir="ltr"
+                  className="mt-1.5 font-mono text-[15px] font-semibold tracking-wide break-all text-fg"
+                >
                   {groupKey(setup.secret ?? "")}
                 </div>
               </div>
@@ -132,19 +140,17 @@ function SetupForm({ setup, onClose }: { setup: TwoFactorSetup; onClose: () => v
           </div>
           <Field
             name="code"
-            label="2. Enter the 6-digit code from the app"
+            label={t("step2")}
             placeholder="000000"
             numeric
             autoComplete="one-time-code"
             state={state}
           />
-          <p className="text-xs text-muted">
-            After this you will get one-time recovery codes. Save them somewhere safe.
-          </p>
+          <p className="text-xs text-muted">{t("afterThis")}</p>
           {state.error && <Alert severity="error">{state.error}</Alert>}
           <div className="flex justify-end gap-2 border-t border-line pt-3.5">
-            <Button onClick={onClose}>Cancel</Button>
-            <SubmitButton>Verify and enable</SubmitButton>
+            <Button onClick={onClose}>{common("cancel")}</Button>
+            <SubmitButton>{t("verify")}</SubmitButton>
           </div>
         </>
       )}
@@ -159,6 +165,8 @@ function PasswordConfirmForm({
   mode: "regenerate" | "disable";
   onClose: () => void;
 }) {
+  const t = useTranslations("account.twoFactor");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState<TwoFactorState, FormData>(
     mode === "regenerate" ? regenerateRecoveryCodes : disableTwoFactor,
     initialFormState,
@@ -171,7 +179,7 @@ function PasswordConfirmForm({
     return (
       <div className="flex flex-col gap-4 p-5">
         <h2 id="two-factor-title" className="text-xl font-semibold">
-          New recovery codes
+          {t("newCodesTitle")}
         </h2>
         <RecoveryCodes codes={state.recoveryCodes} onDone={onClose} />
       </div>
@@ -182,26 +190,22 @@ function PasswordConfirmForm({
   return (
     <form action={formAction} noValidate className="flex flex-col gap-4 p-6">
       <h2 id="two-factor-title" className="text-xl font-semibold">
-        {regenerate ? "Make new recovery codes" : "Turn off two-factor authentication"}
+        {regenerate ? t("regenerateTitle") : t("disableTitle")}
       </h2>
-      <p className="text-sm text-muted">
-        {regenerate
-          ? "Your old recovery codes stop working. Enter your password to continue."
-          : "You will only need your password to sign in. Enter your password to continue."}
-      </p>
+      <p className="text-sm text-muted">{regenerate ? t("regenerateBody") : t("disableBody")}</p>
       <Field
         name="password"
         type="password"
-        label="Password"
+        label={t("password")}
         autoComplete="current-password"
         state={state}
         required
       />
       {state.error && <Alert severity="error">{state.error}</Alert>}
       <div className="flex justify-end gap-2 border-t border-line pt-3.5">
-        <Button onClick={onClose}>Cancel</Button>
+        <Button onClick={onClose}>{common("cancel")}</Button>
         <SubmitButton variant={regenerate ? "primary" : "danger"}>
-          {regenerate ? "Make new codes" : "Turn off"}
+          {regenerate ? t("makeCodes") : t("turnOff")}
         </SubmitButton>
       </div>
     </form>
@@ -209,6 +213,7 @@ function PasswordConfirmForm({
 }
 
 export function TwoFactorPanel({ enabled, codesLeft }: { enabled: boolean; codesLeft: number }) {
+  const t = useTranslations("account.twoFactor");
   const [setup, setSetup] = useState<TwoFactorSetup | null>(null);
   const [confirming, setConfirming] = useState<"regenerate" | "disable" | null>(null);
   const [isStarting, startSetup] = useTransition();
@@ -216,7 +221,7 @@ export function TwoFactorPanel({ enabled, codesLeft }: { enabled: boolean; codes
   return (
     <Panel as="section" className="flex flex-col gap-3 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Two-factor authentication</h2>
+        <h2 className="text-lg font-semibold">{t("title")}</h2>
         <Chip
           className={
             enabled
@@ -224,22 +229,20 @@ export function TwoFactorPanel({ enabled, codesLeft }: { enabled: boolean; codes
               : "border-dashed border-muted bg-surface text-muted"
           }
         >
-          {enabled ? "Enabled" : "Not enabled"}
+          {enabled ? t("enabled") : t("notEnabled")}
         </Chip>
       </div>
-      <p className="text-sm leading-relaxed text-muted">
-        Ask for a code from an authenticator app each time you sign in, on top of your password.
-      </p>
+      <p className="text-sm leading-relaxed text-muted">{t("intro")}</p>
       {enabled ? (
         <>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={() => setConfirming("regenerate")}>Make new recovery codes</Button>
+            <Button onClick={() => setConfirming("regenerate")}>{t("newCodes")}</Button>
             <Button variant="danger" onClick={() => setConfirming("disable")}>
-              Turn off
+              {t("turnOff")}
             </Button>
           </div>
           <p className="border-t border-line pt-3 text-[13px] text-muted">
-            {codesLeft} recovery code{codesLeft === 1 ? "" : "s"} left.
+            {t("codesLeft", { count: codesLeft, amount: String(codesLeft) })}
           </p>
         </>
       ) : (
@@ -250,12 +253,10 @@ export function TwoFactorPanel({ enabled, codesLeft }: { enabled: boolean; codes
               disabled={isStarting}
               onClick={() => startSetup(async () => setSetup(await beginTwoFactor()))}
             >
-              Set up authenticator app
+              {t("setUp")}
             </Button>
           </div>
-          <p className="border-t border-line pt-3 text-[13px] text-muted">
-            Recovery codes appear after you turn two-factor on.
-          </p>
+          <p className="border-t border-line pt-3 text-[13px] text-muted">{t("codesAfter")}</p>
         </>
       )}
       <Dialog

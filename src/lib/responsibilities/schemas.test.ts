@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { responsibilitySchema } from "./schemas";
+import { createResponsibilitySchema } from "./schemas";
+import { englishValidation } from "@/i18n/testing";
+
+const responsibilitySchema = createResponsibilitySchema(englishValidation);
 
 describe("responsibilitySchema", () => {
   it("trims the name and allows an empty description", () => {

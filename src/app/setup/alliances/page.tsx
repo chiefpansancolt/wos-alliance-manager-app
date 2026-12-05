@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import type { Alliance } from "@/generated/prisma/client";
 import type { AllianceDefaults } from "@/app/_shared/forms/AllianceFields";
@@ -18,15 +19,12 @@ function toDefaults(alliance: Alliance | undefined): AllianceDefaults | undefine
 }
 
 export default async function SetupAlliancesPage() {
+  const t = await getTranslations("setup.alliances");
   await requireAdminSetupStep("alliances");
   const alliances = await prisma.alliance.findMany();
 
   return (
-    <SetupFrame
-      active="alliances"
-      title="Set up your alliances"
-      description="Track up to two alliances together, usually a main and a farm alliance."
-    >
+    <SetupFrame active="alliances" title={t("title")} description={t("description")}>
       <AlliancesForm
         main={toDefaults(alliances.find((a) => a.kind === "main"))}
         farm={toDefaults(alliances.find((a) => a.kind === "farm"))}

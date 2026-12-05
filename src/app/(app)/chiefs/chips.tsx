@@ -1,13 +1,18 @@
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 import { Chip } from "@/app/_shared/ui/Chip";
-import { STATUS_LABELS, type ChiefStatusValue } from "@/lib/chiefs/labels";
+import type { ChiefStatusValue } from "@/lib/chiefs/labels";
 
 export function AllianceChip({ kind }: { kind: "main" | "farm" }) {
+  const t = useTranslations("labels.accountType");
   return (
     <Chip
-      className={clsx("border-fg", kind === "main" ? "bg-fg text-surface" : "bg-surface text-fg")}
+      className={clsx(
+        "border-fg uppercase",
+        kind === "main" ? "bg-fg text-surface" : "bg-surface text-fg",
+      )}
     >
-      {kind.toUpperCase()}
+      {t(kind)}
     </Chip>
   );
 }
@@ -24,5 +29,6 @@ const STATUS_STYLES: Record<ChiefStatusValue, string> = {
 };
 
 export function StatusChip({ status }: { status: ChiefStatusValue }) {
-  return <Chip className={STATUS_STYLES[status]}>{STATUS_LABELS[status]}</Chip>;
+  const t = useTranslations("labels.status");
+  return <Chip className={STATUS_STYLES[status]}>{t(status)}</Chip>;
 }

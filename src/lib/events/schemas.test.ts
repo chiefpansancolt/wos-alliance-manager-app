@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseSlotRows } from "./schemas";
+import { englishValidation } from "@/i18n/testing";
+import { parseSlotRows as parseSlotRowsWith } from "./schemas";
+
+type Rows = Parameters<typeof parseSlotRowsWith>[0];
+const parseSlotRows = (rows: Rows) => parseSlotRowsWith(rows, englishValidation);
 
 const row = (time: string, votes = "", id = "") => ({ id, time, votes });
 

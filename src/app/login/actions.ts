@@ -1,29 +1,29 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { prisma } from "@/lib/prisma";
 import { clearFailedSignIns, isLockedOut, recordFailedSignIn } from "@/lib/auth/loginLimiter";
 import { verifyAgainstMissingUser, verifyPassword } from "@/lib/auth/password";
 import { safeNextPath } from "@/lib/auth/redirect";
-import { loginSchema } from "@/lib/auth/schemas";
+import { createLoginSchema } from "@/lib/auth/schemas";
 import { setPendingTwoFactor } from "@/lib/auth/pendingTwoFactor";
 import { createSession, destroySession } from "@/lib/auth/session";
 
-const INVALID_CREDENTIALS = "Invalid username or password.";
-
 export async function signIn(_prev: FormState, formData: FormData): Promise<FormState> {
-  const parsed = loginSchema.safeParse(Object.fromEntries(formData));
+  const [t, v] = await Promise.all([getTranslations("auth"), getTranslations("validation")]);
+  const parsed = createLoginSchema(v).safeParse(Object.fromEntries(formData));
   const next = safeNextPath(formData.get("next")?.toString());
   const echo = { identifier: formData.get("identifier")?.toString() ?? "" };
 
   if (!parsed.success) {
-    return { error: INVALID_CREDENTIALS, values: echo };
+    return { error: t("invalidCredentials"), values: echo };
   }
   const { identifier, password } = parsed.data;
 
   if (await isLockedOut(identifier)) {
-    return { error: "Too many failed attempts. Try again in 15 minutes.", values: echo };
+    return { error: t("lockedOut"), values: echo };
   }
 
   const user = await prisma.user.findFirst({
@@ -35,7 +35,7 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
 
   if (!user || !passwordMatches) {
     await recordFailedSignIn(identifier);
-    return { error: INVALID_CREDENTIALS, values: echo };
+    return { error: t("invalidCredentials"), values: echo };
   }
 
   await clearFailedSignIns(identifier);

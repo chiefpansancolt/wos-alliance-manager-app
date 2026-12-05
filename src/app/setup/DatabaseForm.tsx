@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 import { Field } from "@/app/_shared/forms/Field";
 import { FormFooter, SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
@@ -34,14 +35,13 @@ function StatusRow({ label, ok, okLabel, failLabel }: StatusRowProps) {
   );
 }
 
-const PROBLEM_MESSAGES: Record<Exclude<DatabaseStatus, "ready">, string> = {
-  unreachable:
-    "The server cannot reach Postgres. Check DATABASE_URL in the server settings, then reload this page.",
-  "needs-migration":
-    "Postgres is reachable but the tables do not exist yet. Run the database migrations, then reload this page.",
-};
+const PROBLEM_KEYS = {
+  unreachable: "unreachable",
+  "needs-migration": "needsMigration",
+} as const;
 
 export function DatabaseForm({ status, publicUrl }: { status: DatabaseStatus; publicUrl: string }) {
+  const t = useTranslations("setup.database");
   const [state, formAction] = useActionState(saveDatabase, initialFormState);
   const ready = status === "ready";
 
@@ -49,30 +49,28 @@ export function DatabaseForm({ status, publicUrl }: { status: DatabaseStatus; pu
     <form action={formAction} noValidate className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         <StatusRow
-          label="Postgres database connection"
+          label={t("connection")}
           ok={status !== "unreachable"}
-          okLabel="Connected"
-          failLabel="Not connected"
+          okLabel={t("connected")}
+          failLabel={t("notConnected")}
         />
-        <StatusRow label="Tables created" ok={ready} okLabel="Done" failLabel="Not ready" />
+        <StatusRow label={t("tables")} ok={ready} okLabel={t("done")} failLabel={t("notReady")} />
       </div>
-      {!ready && <Alert severity="error">{PROBLEM_MESSAGES[status]}</Alert>}
-      <p className="text-sm text-muted">
-        The database connection comes from the server settings, not from this page.
-      </p>
+      {!ready && <Alert severity="error">{t(PROBLEM_KEYS[status])}</Alert>}
+      <p className="text-sm text-muted">{t("fromSettings")}</p>
       <Field
         name="publicUrl"
         type="url"
-        label="Public address of this site"
-        placeholder="https://your-domain"
+        label={t("publicUrl")}
+        placeholder={t("publicUrlPlaceholder")}
         initialValue={publicUrl}
         state={state}
-        helperText="Used for the sign-up links you send out."
+        helperText={t("publicUrlHelp")}
         required
       />
       {state.error && <Alert severity="error">{state.error}</Alert>}
       <FormFooter>
-        <SubmitButton disabled={!ready}>Continue</SubmitButton>
+        <SubmitButton disabled={!ready}>{t("continue")}</SubmitButton>
       </FormFooter>
     </form>
   );

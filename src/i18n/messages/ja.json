@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "戻る",
+    "adminOnlyLabel": "管理者専用です。",
+    "adminOnlyBody": "ほかの幹部はこのページを表示したり開いたりできません。",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "edit": "編集",
+    "delete": "削除",
+    "close": "閉じる",
+    "utcTime": "{time} UTC",
+    "unassigned": "未割り当て",
+    "done": "完了"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "チーフ",
+      "events": "イベント",
+      "responsibilities": "担当",
+      "settings": "同盟と設定",
+      "leadership": "幹部のアクセス",
+      "email": "メール"
+    },
+    "adminOnlyHeading": "管理者専用",
+    "mainNavigation": "メイン",
+    "viewing": "表示",
+    "viewingHeading": "表示",
+    "viewingOptions": {
+      "both": "両方",
+      "main": "メイン",
+      "farm": "サブ"
+    },
+    "accountSettings": "アカウント設定",
+    "siteAdmin": "サイト管理者",
+    "signOut": "ログアウト",
+    "openMenu": "メニューを開く",
+    "menu": "メニュー"
+  },
+  "allianceFields": {
+    "name": "同盟名",
+    "tag": "タグ",
+    "tagPlaceholder": "例: ABC",
+    "server": "ステート / サーバー",
+    "serverPlaceholder": "番号"
+  },
+  "smtp": {
+    "host": "SMTPホスト",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "ポート",
+    "portPlaceholder": "587",
+    "username": "ユーザー名",
+    "usernamePlaceholder": "you@example.com",
+    "password": "パスワード",
+    "keepPassword": "保存済みのパスワードを使う場合は空欄のままにしてください。",
+    "fromName": "送信者名",
+    "fromNamePlaceholder": "同盟リーダー",
+    "fromAddress": "送信元アドレス",
+    "fromAddressPlaceholder": "you@example.com",
+    "sending": "送信中...",
+    "sendTest": "テストメールを送信"
+  },
+  "validation": {
+    "enterIdentifier": "ユーザー名またはメールアドレスを入力してください",
+    "enterPassword": "パスワードを入力してください",
+    "enterCurrentPassword": "現在のパスワードを入力してください",
+    "fieldRequired": "{field}は必須です",
+    "fieldTooLong": "{field}は{max}文字以内で入力してください",
+    "fields": {
+      "displayName": "表示名",
+      "allianceName": "同盟名",
+      "tag": "タグ",
+      "smtpHost": "SMTPホスト",
+      "fromName": "送信者名",
+      "chiefName": "チーフ名",
+      "eventName": "イベント名",
+      "name": "名前"
+    },
+    "atMost": "{max}文字以内",
+    "atLeast": "{min}文字以上",
+    "passwordTooLong": "パスワードは{max}文字以内で入力してください",
+    "passwordsDoNotMatch": "パスワードが一致しません",
+    "usernameFormat": "3〜32文字の英字、数字、ピリオド、ハイフン、アンダースコアを使ってください",
+    "invalidEmail": "有効なメールアドレスを入力してください",
+    "publicUrl": "httpまたはhttpsで始まる完全なアドレスを入力してください",
+    "chooseYourRank": "自分の階級を選んでください",
+    "chooseRank": "階級を選んでください",
+    "enterStateNumber": "ステート番号を入力してください",
+    "wholeNumber": "整数を入力してください",
+    "validStateNumber": "有効なステート番号を入力してください",
+    "enterPort": "ポートを入力してください",
+    "portRange": "1〜65535のポートを入力してください",
+    "enterPower": "戦力を入力してください",
+    "powerFormat": "312000000や312Mのような数値を入力してください",
+    "gameIdFormat": "ゲームのプロフィールにある数字のIDを使ってください",
+    "chooseRLevel": "Rレベルを選んでください",
+    "chooseFurnaceLevel": "Furnaceレベルを選んでください",
+    "chooseRegion": "地域を選んでください",
+    "chooseAlliance": "同盟を選んでください",
+    "chooseAccountType": "アカウントの種類を選んでください",
+    "chooseMainChief": "メインのチーフを選んでください",
+    "chooseMainForFarm": "このサブアカウントが属するメインのチーフを選んでください",
+    "chooseStatus": "ステータスを選んでください",
+    "writeNoteFirst": "先にメモを書いてください",
+    "noteTooLong": "メモは{max}文字以内で入力してください",
+    "chooseEventScope": "このイベントの対象を選んでください",
+    "slotTime": "時間枠{number}: 20:00のように24時間制のUTC時刻を使ってください。",
+    "slotDuplicate": "時間枠{number}: {time}はすでにリストにあります。",
+    "slotVotes": "時間枠{number}: 投票数は整数にしてください。",
+    "needSlot": "時間枠を1つ以上追加してください。",
+    "chooseAlliances": "同盟を1つ以上選んでください",
+    "chooseExpiry": "リンクの有効期間を選んでください",
+    "enterCode": "アプリの6桁のコードを入力してください",
+    "discordTooLong": "リンクが長すぎます",
+    "discordFullLink": "https://discord.gg/yourcode のような完全なリンクを入力してください",
+    "discordHost": "discord.ggまたはdiscord.comのhttpsリンクを使ってください",
+    "logoChoose": "先に画像を選んでください。",
+    "logoTooBig": "画像が1 MBを超えています。",
+    "logoType": "PNG、JPG、SVGの画像を使ってください。",
+    "logoScripts": "スクリプトや埋め込みコンテンツを含むSVGファイルは使えません。",
+    "fillEmailFirst": "テストを送る前に、上のメール設定を入力してください。"
+  },
+  "mail": {
+    "notSetUp": "メールはまだ設定されていません。",
+    "sendFailed": "メールを送信できませんでした",
+    "testSubject": "Alliance Trackerのテストメール",
+    "testBody": "これはAlliance Trackerからのテストメールです。メール設定は正常に動作しています。",
+    "inviteSubject": "Alliance Trackerに招待されました",
+    "greeting": "{name}さん",
+    "inviteIntro": "{invitedBy}さんから、{rank}としてAlliance Trackerの幹部チームへの招待が届いています。",
+    "inviteCreate": "次のリンクからアカウントを作成してください:",
+    "inviteExpiry": "リンクは1回だけ使え、{date}に失効します。",
+    "resetSubject": "Alliance Trackerのパスワードをリセット",
+    "resetIntro": "{requestedBy}さんから、Alliance Trackerの新しいパスワードを設定するリンクが届いています:",
+    "resetExpiry": "リンクは1回だけ使え、{hours, plural, other {{amount}時間}}後に失効します。",
+    "resetNote": "リンクを使うまで、現在のパスワードはそのまま使えます。このメールに心当たりがない場合は、無視してください。"
+  },
+  "settings": {
+    "farmInUse": "サブ同盟にはまだ{parts}がいます。先に移動または削除してください。",
+    "chiefCount": "{count, plural, other {チーフ{amount}人}}",
+    "eventCount": "{count, plural, other {イベント{amount}件}}",
+    "testSent": "テストメールを{to}に送信しました。",
+    "title": "同盟と設定",
+    "description": "最大2つの同盟を同時に管理できます。通常はメイン同盟とサブ同盟です。",
+    "logo": {
+      "title": "サイトのロゴ",
+      "hint": "すべてのページの左上に表示されます。空にすると標準のマークを使います。",
+      "preview": "プレビュー",
+      "dropTitle": "ここに画像をドロップ",
+      "orChoose": "またはファイルを選択",
+      "formats": "PNG、JPG、SVG。正方形が最適で、1 MBまでです。",
+      "inputAria": "ロゴ画像",
+      "saved": "ロゴを保存しました。",
+      "upload": "画像をアップロード",
+      "save": "ロゴを保存",
+      "remove": "ロゴを削除",
+      "adminOnly": "ロゴを変更できるのはサイト管理者だけです。"
+    },
+    "discord": {
+      "title": "Discord招待リンク",
+      "body": "同盟のDiscordの招待リンクを保存しておくと、どのリーダーもコピーして共有できます。",
+      "label": "招待リンク",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "copyFailed": "コピーできませんでした。手動でコピーしてください。",
+      "saved": "Discordリンクを保存しました。",
+      "adminOnly": "このリンクを変更できるのはサイト管理者だけです。"
+    },
+    "alliances": {
+      "trackFarm": "サブ同盟も管理する",
+      "saved": "同盟を保存しました。",
+      "save": "同盟を保存",
+      "adminOnly": "同盟を変更できるのはサイト管理者だけです。"
+    }
+  },
+  "auth": {
+    "invalidCredentials": "ユーザー名またはパスワードが正しくありません。",
+    "lockedOut": "失敗が多すぎます。15分後にもう一度お試しください。",
+    "invalidCode": "このコードは無効です。もう一度試すか、リカバリーコードを使ってください。"
+  },
+  "setup": {
+    "databaseNotReady": "データベースの準備ができていません。上の状態を直してから、このページを再読み込みしてください。",
+    "passwordRequired": "パスワードは必須です",
+    "headerLabel": "初期設定",
+    "steps": {
+      "database": "データベース",
+      "admin": "管理者アカウント",
+      "alliances": "同盟",
+      "email": "メール",
+      "finish": "完了"
+    },
+    "database": {
+      "title": "ようこそ。サーバーを設定しましょう。",
+      "description": "この設定は、誰かがログインする前に1回だけ実行されます。数分かかります。",
+      "connection": "Postgresデータベース接続",
+      "connected": "接続済み",
+      "notConnected": "未接続",
+      "tables": "テーブル作成済み",
+      "done": "完了",
+      "notReady": "未完了",
+      "unreachable": "サーバーがPostgresに接続できません。サーバー設定のDATABASE_URLを確認してから、このページを再読み込みしてください。",
+      "needsMigration": "Postgresには接続できますが、テーブルがまだありません。データベースのマイグレーションを実行してから、このページを再読み込みしてください。",
+      "fromSettings": "データベース接続はこのページではなく、サーバー設定から取得されます。",
+      "publicUrl": "このサイトの公開アドレス",
+      "publicUrlPlaceholder": "https://your-domain",
+      "publicUrlHelp": "送信する登録リンクに使われます。",
+      "continue": "続ける"
+    },
+    "admin": {
+      "title": "サイト管理者アカウントを作成",
+      "description": "管理者はメールと幹部のアクセスを管理します。管理者の階級は問いません。",
+      "username": "ユーザー名",
+      "displayName": "表示名",
+      "displayNamePlaceholder": "ほかの幹部に表示される名前",
+      "email": "メール",
+      "emailPlaceholder": "you@example.com",
+      "emailHelp": "ログインとパスワードのリセットに使います。",
+      "password": "パスワード",
+      "keepPassword": "現在のパスワードを使う場合は空欄のままにしてください。",
+      "passwordHelp": "{min}文字以上。",
+      "confirmPassword": "パスワードを確認",
+      "rank": "同盟での階級",
+      "continue": "続ける"
+    },
+    "alliances": {
+      "title": "同盟を設定",
+      "description": "最大2つの同盟をまとめて管理できます。通常はメイン同盟とサブ同盟です。",
+      "main": "メイン同盟",
+      "farm": "サブ同盟（任意）",
+      "trackFarm": "サブ同盟も管理する",
+      "continue": "続ける"
+    },
+    "email": {
+      "title": "メールを接続（任意）",
+      "description": "招待はあなた自身のメールボックスから送信されます。この手順は省略して、あとで管理者だけが開けるメールページから設定できます。",
+      "skip": "今はスキップ",
+      "continue": "続ける"
+    },
+    "finish": {
+      "title": "確認して完了",
+      "description": "これらはあとから設定でいつでも変更できます。",
+      "database": "データベース",
+      "databaseValue": "接続済み",
+      "admin": "サイト管理者（{rank}）",
+      "alliances": "同盟",
+      "mainAndFarm": "メイン + サブ",
+      "mainOnly": "メインのみ",
+      "email": "メール",
+      "emailConfigured": "設定済み",
+      "emailSkipped": "今はスキップ",
+      "next": "次へ: チーフを追加してから、ほかの幹部を招待しましょう。",
+      "submit": "設定を完了"
+    }
+  },
+  "invite": {
+    "invalidLink": "この招待リンクはもう有効ではありません。同盟リーダーに新しいリンクを頼んでください。",
+    "accountExists": "このメールアドレスのアカウントはすでにあります。",
+    "r5Exists": "すでにR5がいます。同盟リーダーに新しい招待を頼んでください。",
+    "changed": "アカウント作成中に変更がありました。もう一度お試しください。",
+    "linkInvalidTitle": "このリンクは無効か、期限切れです",
+    "linkInvalidBody": "同盟リーダーに新しい招待リンクを頼んでください。",
+    "title": "幹部チームに参加",
+    "introRank": "<strong>{rank}</strong>として招待されました。",
+    "introAccess": "<strong>{rank}</strong>として招待され、{alliances, plural, other {<strong>{names}</strong>同盟}}にアクセスできます。",
+    "introNote": "階級とアクセス権は招待で決まります。",
+    "email": "メール",
+    "emailLocked": "招待されたアドレスに固定",
+    "displayName": "表示名",
+    "password": "パスワード",
+    "passwordHelp": "{min}文字以上。",
+    "confirmPassword": "パスワードを確認",
+    "submit": "アカウントを作成"
+  },
+  "reset": {
+    "invalidLink": "このリセットリンクはもう有効ではありません。サイト管理者に新しいリンクの送信を頼んでください。",
+    "title": "新しいパスワードを設定",
+    "intro": "<strong>{name}</strong>さん用です。すべての端末からログアウトされ、再ログインが必要になります。",
+    "linkInvalidTitle": "このリンクは無効か、期限切れです",
+    "linkInvalidBody": "サイト管理者に新しいリセットメールの送信を頼んでください。",
+    "newPassword": "新しいパスワード",
+    "passwordHelp": "{min}文字以上。",
+    "confirmPassword": "新しいパスワードを確認",
+    "submit": "新しいパスワードを設定"
+  },
+  "account": {
+    "errors": {
+      "locked": "パスワードの誤りが多すぎます。15分後にもう一度お試しください。",
+      "usernameInUse": "このユーザー名はすでに使われています",
+      "emailInUse": "このメールアドレスはすでに使われています",
+      "currentPasswordWrong": "現在のパスワードが正しくありません",
+      "passwordWrong": "パスワードが正しくありません",
+      "twoFactorAlreadyOn": "二段階認証はすでにオンです。",
+      "twoFactorNotOn": "二段階認証はオンになっていません。",
+      "startAgain": "設定をやり直してください。",
+      "codeWrong": "このコードは正しくありません。アプリを確認してもう一度お試しください。"
+    },
+    "title": "アカウント設定",
+    "description": "これらの設定は自分のログインにのみ影響します。",
+    "profile": {
+      "title": "プロフィール",
+      "username": "ユーザー名",
+      "usernameHelp": "ログインに使います。",
+      "displayName": "表示名",
+      "displayNamePlaceholder": "ほかの幹部に表示される名前",
+      "displayNameHelp": "メモと割り当てに表示されます。",
+      "email": "メール",
+      "emailHelp": "ログインとパスワードのリセットに使います。",
+      "saved": "プロフィールを保存しました。",
+      "save": "プロフィールを保存"
+    },
+    "password": {
+      "title": "パスワード",
+      "current": "現在のパスワード",
+      "new": "新しいパスワード",
+      "help": "{min}文字以上。",
+      "confirm": "新しいパスワードを確認",
+      "saved": "パスワードを更新しました。ほかの端末はログアウトされました。",
+      "update": "パスワードを更新"
+    },
+    "preferences": {
+      "title": "設定",
+      "language": "言語",
+      "dateFormat": "日付の形式",
+      "numberFormat": "数値の形式",
+      "numberHelp": "戦力やそのほかの数値に使われます。",
+      "theme": "テーマ",
+      "utcNote": "イベントの時刻は常に24時間制のUTCで表示されます。",
+      "saved": "設定を保存しました。",
+      "save": "設定を保存",
+      "themes": {
+        "system": "端末に合わせる",
+        "light": "ライト",
+        "dark": "ダーク"
+      },
+      "dates": {
+        "iso": "YYYY-MM-DD (2026-12-04)",
+        "us": "MM/DD/YYYY (12/04/2026)",
+        "eu": "DD/MM/YYYY (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "二段階認証",
+      "enabled": "オン",
+      "notEnabled": "オフ",
+      "intro": "パスワードに加えて、ログインのたびに認証アプリのコードを求めます。",
+      "newCodes": "新しいリカバリーコードを作成",
+      "turnOff": "オフにする",
+      "codesLeft": "{count, plural, other {リカバリーコードは残り{amount}個です。}}",
+      "setUp": "認証アプリを設定",
+      "codesAfter": "リカバリーコードは二段階認証をオンにすると表示されます。",
+      "codesIntro": "認証アプリをなくした場合に、各コードを1回ずつ使えます。安全な場所に保管してください。再表示はされません。",
+      "copyCodes": "コードをコピー",
+      "copied": "コピーしました",
+      "download": "ダウンロード",
+      "savedCodes": "コードを保存しました",
+      "isOn": "二段階認証はオンです",
+      "setupTitle": "二段階認証を設定",
+      "step1": "1. 認証アプリでスキャン",
+      "qrAlt": "認証アプリ用のQRコード",
+      "cannotScan": "スキャンできませんか？代わりにこのキーを入力してください:",
+      "step2": "2. アプリの6桁のコードを入力",
+      "afterThis": "このあと、1回限りのリカバリーコードが表示されます。安全な場所に保管してください。",
+      "verify": "確認してオンにする",
+      "newCodesTitle": "新しいリカバリーコード",
+      "regenerateTitle": "新しいリカバリーコードを作成",
+      "disableTitle": "二段階認証をオフにする",
+      "regenerateBody": "古いリカバリーコードは使えなくなります。続けるにはパスワードを入力してください。",
+      "disableBody": "ログインにはパスワードだけが必要になります。続けるにはパスワードを入力してください。",
+      "password": "パスワード",
+      "makeCodes": "新しいコードを作成"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "設定済みの同盟から選んでください",
+      "emailHasAccount": "このメールアドレスのアカウントはすでにあります",
+      "pendingInvite": "このメールアドレスには保留中の招待があります。新しい招待を送るには、先に取り消してください",
+      "onlyOneR5": "R5は1人だけで、{holder}が務めています",
+      "siteNotSetUp": "サイトはまだ設定されていません。",
+      "cannotRemoveSelf": "自分自身のアクセスは削除できません。",
+      "needOneAdmin": "サイト管理者が最低1人は必要です。",
+      "leaderGone": "このリーダーはもう存在しません。",
+      "resetSelf": "自分のパスワードはアカウントページで変更してください。",
+      "resetEmailFailed": "メールを送信できませんでした（{error}）。"
+    },
+    "notices": {
+      "inviteCreated": "招待リンクを作成しました。",
+      "inviteSent": "{email}に招待を送信しました。",
+      "emailFailedShare": "メールを送信できませんでした（{error}）。リンクはご自身で共有してください。"
+    },
+    "title": "幹部のアクセス",
+    "description": "ログインできるのはR5とR4だけです。R5は1人で、サイト管理者の階級は問いません。チーフは記録として管理され、アカウントは不要です。",
+    "invite": "+ 幹部を招待",
+    "listTitle": "幹部と招待",
+    "columns": {
+      "person": "メンバー",
+      "rank": "階級",
+      "siteAdmin": "サイト管理者",
+      "manages": "管理対象",
+      "expires": "期限",
+      "status": "ステータス",
+      "actions": "操作"
+    },
+    "you": "（あなた）",
+    "yes": "はい",
+    "no": "いいえ",
+    "status": {
+      "active": "有効",
+      "pending": "保留中",
+      "expired": "期限切れ"
+    },
+    "manages": "管理: {alliances}",
+    "expiresLabel": "期限: {when}",
+    "noAlliances": "なし",
+    "expiry": {
+      "na": "該当なし",
+      "expired": "期限切れ",
+      "days": "{count, plural, other {{amount}日後}}",
+      "hours": "{count, plural, other {{amount}時間後}}"
+    },
+    "resetPassword": "パスワードをリセット",
+    "setUpEmailFirst": "先にメールを設定してください",
+    "resetAria": "{name}のパスワードをリセット",
+    "revoke": "取り消す",
+    "revokeAria": "{target}を取り消す",
+    "signUp": {
+      "title": "幹部の登録",
+      "body": "登録は招待制です。有効な招待リンクが必要で、各リンクは1回だけ使えます。",
+      "defaultExpiry": "リンクの標準の有効期間",
+      "startLength": "新しい招待はこの長さで始まります。",
+      "saved": "保存しました。"
+    },
+    "days": "{count, plural, other {{amount}日}}",
+    "inviteDialog": {
+      "created": "招待を作成しました",
+      "title": "幹部を招待",
+      "copyLink": "リンクをコピー",
+      "email": "メールアドレス",
+      "emailPlaceholder": "name@example.com",
+      "displayName": "表示名",
+      "displayNamePlaceholder": "リーダーまたは幹部の名前",
+      "rank": "同盟での階級",
+      "r5Taken": "R5（使用中）",
+      "r5TakenNote": "R5は1人だけで、{holder}が務めています。新しいR5を招待するには、先に空けてください。",
+      "siteAdmin": "サイト管理者",
+      "siteAdminBody": "人の招待、設定とメールの編集ができます。階級とは関係ないので、R4も管理者になれます。",
+      "manages": "管理できる同盟",
+      "linkExpires": "リンクの有効期間",
+      "sendByEmail": "メールで送信",
+      "linkOnly": "リンクだけ作成",
+      "emailReadyNote": "メールはあなた自身のメールボックスから送信されます。アカウントを持てるのは幹部だけです。",
+      "emailNotReady": "メールがまだ設定されていないため、リンクの作成のみ可能です。<link>メールを設定</link>。",
+      "oneUse": "メールアドレスが招待に固定されているため、各リンクは1回だけ使えます。"
+    },
+    "resetDialog": {
+      "sentTitle": "リセットメールを送信しました",
+      "sentBody": "リセットリンク付きのメールを{email}に送信しました。",
+      "title": "{name}のパスワードをリセットしますか？",
+      "body": "{email}に、新しいパスワードを設定するリンクをメールで送ります。リンクは1回だけ使え、{hours, plural, other {{amount}時間}}後に失効します。リンクはあなたには表示されません。本人がリンクを使うまで、現在のパスワードはそのまま使えます。",
+      "send": "リセットメールを送信"
+    },
+    "revokeDialog": {
+      "inviteTitle": "{email}への招待を取り消しますか？",
+      "userTitle": "{name}のアクセスを削除しますか？",
+      "inviteBody": "招待リンクはすぐに使えなくなります。",
+      "userBody": "ログアウトされ、以後ログインできなくなります。書いたメモはチーフのプロフィールに残ります。",
+      "revokeInvite": "招待を取り消す",
+      "removeAccess": "アクセスを削除"
+    },
+    "copy": {
+      "copied": "コピーしました",
+      "announceCopied": "リンクをコピーしました",
+      "announceFailed": "リンクをコピーできませんでした"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "この同盟は設定されていません",
+      "gameIdExists": "このIDのチーフはすでにいます",
+      "chooseMainAccount": "メインアカウントを選んでください",
+      "hasLinkedFarms": "このチーフにはリンクされたサブアカウントがあります。先に移動またはリンク解除してください。",
+      "chiefGone": "このチーフはもう存在しません。",
+      "noteGone": "このメモはもう存在しません。",
+      "editOwnNotes": "編集できるのは自分が追加したメモだけです。",
+      "deleteOwnNotes": "削除できるのは自分が追加したメモだけです。"
+    },
+    "title": "チーフ",
+    "description": "両方の同盟をまとめた1つのリストで、同盟ごとにタグが付きます。幹部専用です。ここではチーフは記録であり、ユーザーではありません。",
+    "add": "+ チーフを追加",
+    "emptyFiltered": "これらのフィルターに一致するチーフはいません。",
+    "emptyNone": "チーフはまだいません。",
+    "emptyFilteredHint": "フィルターを外すか、別の語で検索してみてください。",
+    "emptyNoneHint": "最初のチーフを追加して、名簿を作り始めましょう。",
+    "clearFilters": "フィルターをクリア",
+    "showing": "{total}件中{from}〜{to}件を表示",
+    "prev": "前へ",
+    "next": "次へ",
+    "stats": {
+      "total": "チーフ合計",
+      "main": "メインアカウント",
+      "farm": "サブアカウント",
+      "active": "アクティブ状態"
+    },
+    "toolbar": {
+      "searchLabel": "チーフを検索",
+      "searchPlaceholder": "チーフ名またはIDで検索",
+      "filters": "フィルター",
+      "activeCount": "、{count}件有効"
+    },
+    "table": {
+      "chief": "チーフ",
+      "chiefId": "チーフID",
+      "rLevel": "Rレベル",
+      "alliance": "同盟",
+      "account": "アカウント",
+      "furnace": "Furnace",
+      "power": "戦力",
+      "region": "地域",
+      "status": "ステータス",
+      "actions": "操作",
+      "edit": "編集",
+      "editAria": "{name}を編集",
+      "mainLabel": "メイン:",
+      "unlinked": "未リンク"
+    },
+    "filters": {
+      "title": "フィルター",
+      "close": "フィルターを閉じる",
+      "alliance": "同盟",
+      "accountType": "アカウントの種類",
+      "rLevel": "Rレベル",
+      "status": "ステータス",
+      "region": "地域",
+      "furnaceLevel": "Furnaceレベル",
+      "from": "から",
+      "to": "まで",
+      "any": "指定なし",
+      "power": "戦力",
+      "min": "最小",
+      "max": "最大",
+      "minPlaceholder": "例: 100M",
+      "maxPlaceholder": "例: 500M",
+      "apply": "フィルターを適用",
+      "clearAll": "すべてクリア"
+    },
+    "form": {
+      "name": "チーフ名",
+      "namePlaceholder": "ゲーム内の名前",
+      "gameId": "チーフID",
+      "gameIdPlaceholder": "ゲーム内のプレイヤーID",
+      "gameIdHelp": "ゲームのプロフィールに表示される数字のID",
+      "rLevel": "Rレベル",
+      "rLevelHelp": "同盟での階級",
+      "furnace": "Furnaceレベル",
+      "furnaceHelp": "1〜30、その後FC1〜FC10",
+      "power": "戦力レベル",
+      "powerPlaceholder": "例: 120000000",
+      "powerHelp": "フルの数値、または312Mのような短縮形",
+      "region": "地域",
+      "alliance": "同盟",
+      "accountType": "アカウントの種類",
+      "linkedMain": "リンクされたメインアカウント",
+      "linkedMainHelp": "サブアカウントでは必須です。名簿ではメインへのリンクとして表示されます。",
+      "selectMain": "メインのチーフを選択...",
+      "status": "ステータス",
+      "statusHelp": "このチーフの活動度です。名簿の絞り込みに使います。",
+      "save": "チーフを保存",
+      "addingFarmTitle": "サブアカウントを追加しますか？",
+      "addingFarmBody": "アカウントの種類を「サブ」にして、メインを選んでください。種類が「メイン」のときは、リンクされたメインの欄は非表示になります。",
+      "linkedFarmsTitle": "このチーフにリンクされたサブアカウント",
+      "farmEntry": "{name}（{alliance}）",
+      "noFarms": "リンクされたサブアカウントはまだありません。",
+      "addFarm": "+ サブアカウントを追加"
+    },
+    "pages": {
+      "addTitle": "チーフを追加",
+      "editTitle": "チーフを編集",
+      "formDescription": "同盟とアカウントの種類は別々です。サブアカウントはどちらの同盟にも置けます。",
+      "backToChiefs": "チーフ"
+    },
+    "profile": {
+      "fallbackTitle": "チーフ",
+      "editChief": "チーフを編集",
+      "profile": "プロフィール",
+      "chiefId": "チーフID",
+      "rLevel": "Rレベル",
+      "furnace": "Furnace",
+      "power": "戦力",
+      "region": "地域",
+      "alliance": "同盟",
+      "accountType": "アカウントの種類",
+      "status": "ステータス",
+      "linkedFarms": "リンクされたサブアカウント",
+      "mainAccount": "メインアカウント",
+      "notLinked": "メインアカウントにリンクされていません。このチーフを編集してリンクしてください。",
+      "eventDetails": "イベントの詳細",
+      "noEvents": "まだどのイベントにもリンクされていません。",
+      "formerLeader": "元リーダー"
+    },
+    "remove": {
+      "button": "チーフを削除",
+      "title": "{name}を削除しますか？",
+      "body": "チーフ、そのイベント割り当て、メモが完全に削除されます。",
+      "farmNote": "リンクされたサブアカウント（{names}）は残りますが、このメインからはリンク解除されます。",
+      "irreversible": "この操作は元に戻せません。"
+    },
+    "notes": {
+      "title": "メモ",
+      "adminHint": "あなたはサイト管理者なので、どのメモも編集・削除できます。",
+      "memberHint": "編集・削除できるのは自分が追加したメモだけです。",
+      "addLabel": "メモを追加",
+      "placeholder": "幹部だけに表示されます",
+      "savedWith": "あなたの名前と日付が付いて保存されます。",
+      "addButton": "メモを追加",
+      "editTitle": "メモを編集",
+      "noteLabel": "メモ",
+      "saveNote": "メモを保存",
+      "deleteTitle": "このメモを削除しますか？",
+      "cannotUndo": "この操作は元に戻せません。",
+      "deleteButton": "メモを削除",
+      "empty": "メモはまだありません。",
+      "editAria": "{when}のメモを編集",
+      "deleteAria": "{when}のメモを削除"
+    },
+    "responsibilities": {
+      "title": "担当",
+      "dialogTitle": "{name}の担当",
+      "none": "担当はまだありません。先に<link>追加</link>してください。",
+      "editAssignments": "割り当てを編集",
+      "noneAssigned": "割り当てられた担当はありません。",
+      "leadersOnly": "R5とR4のチーフにのみ表示されます。"
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "この担当はもう存在しません。",
+      "nameExists": "同じ名前の担当がすでにあります",
+      "chiefGone": "このチーフはもう存在しません。",
+      "leadersOnly": "担当を持てるのはR5とR4のチーフだけです。"
+    },
+    "title": "担当",
+    "description": "各リーダーの担当を決めて、R5とR4のチーフを割り当てます。R5とR4なら誰でも編集できます。",
+    "add": "+ 担当を追加",
+    "byResponsibility": "担当別",
+    "byLeader": "リーダー別",
+    "emptyTitle": "担当はまだありません。",
+    "emptyBody": "勧誘や集結の呼びかけなどを追加して、リーダーを割り当てましょう。",
+    "columns": {
+      "responsibility": "担当",
+      "description": "説明",
+      "assignedTo": "割り当て先",
+      "actions": "操作"
+    },
+    "editAria": "{name}を編集",
+    "noLeaders": "R5またはR4のチーフはまだいません。チーフのページで追加してください。",
+    "count": "{count, plural, other {担当{amount}件}}",
+    "dialog": {
+      "addTitle": "担当を追加",
+      "editTitle": "担当を編集",
+      "name": "名前",
+      "namePlaceholder": "例: 勧誘",
+      "description": "説明",
+      "assignedLeaders": "割り当てられたリーダー",
+      "leadersOnly": "割り当てられるのはR5とR4のチーフだけです。"
+    },
+    "delete": {
+      "title": "{name}を削除しますか？",
+      "body": "この担当と、チーフのプロフィールを含むすべてのリーダーへの割り当てが削除されます。この操作は元に戻せません。"
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "このイベントはもう存在しません。",
+      "noFarmAlliance": "サブ同盟が設定されていません",
+      "slotsChanged": "編集中に時間枠が変わりました。閉じてもう一度お試しください。",
+      "somethingChanged": "編集中に変更がありました。ページを再読み込みしてもう一度お試しください。"
+    },
+    "title": "イベント",
+    "description": "同盟が行うイベントと、メンバーが参加できる時間です。ゲームの上位の時間を記録し、各チーフに合う時間にリンクします。時刻は24時間制のUTCです。",
+    "emptyTitle": "イベントはまだありません。",
+    "emptyBody": "最初のイベントを追加して、ゲーム内投票の時間を記録しましょう。",
+    "slotCount": "{count, plural, other {時間枠{amount}件}}",
+    "table": {
+      "event": "イベント",
+      "alliance": "同盟",
+      "logged": "記録した時間 (UTC)",
+      "assigned": "割り当て済みのチーフ",
+      "regular": "常連の参加者"
+    },
+    "new": {
+      "button": "+ 新しいイベント",
+      "title": "新しいイベント",
+      "afterSaving": "保存後、チーフが選んだ時間にリンクしてください。",
+      "create": "イベントを作成"
+    },
+    "edit": {
+      "button": "イベントを編集",
+      "title": "イベントを編集",
+      "note": "時間枠を削除すると、そこにリンクされたチーフの割り当てが外れます。イベントの対象を変更すると、対象外のチーフが削除されます。",
+      "save": "イベントを保存"
+    },
+    "form": {
+      "name": "イベント名",
+      "namePlaceholder": "例: Bear Trap",
+      "appliesTo": "対象"
+    },
+    "slots": {
+      "heading": "ゲームの上位の時間（24時間制 UTC）",
+      "hint": "ゲーム内投票で勝った時間を記録してください。投票数は任意です。",
+      "timeAria": "時間枠{number}の時刻 (UTC)",
+      "timePlaceholder": "24時間制 UTC、例: 20:00",
+      "votesAria": "時間枠{number}のゲーム内投票数",
+      "votesPlaceholder": "投票数",
+      "removeAria": "時間枠{number}を削除",
+      "add": "+ 時間枠を追加"
+    },
+    "chips": {
+      "notRated": "未評価"
+    },
+    "delete": {
+      "button": "イベントを削除",
+      "title": "{name}を削除しますか？",
+      "body": "イベント、その時間枠、すべてのチーフ割り当てが完全に削除されます。この操作は元に戻せません。",
+      "sectionTitle": "このイベントを削除",
+      "sectionBody": "イベント、その時間、すべてのチーフのリンクを削除します。"
+    },
+    "copy": {
+      "button": "未割り当てのリストをコピー",
+      "copied": "{count, plural, other {{amount}件の名前をコピーしました}}",
+      "failed": "コピーできませんでした。ブラウザーがクリップボードへのアクセスをブロックしました。",
+      "everyoneAssigned": "全員が割り当て済みです"
+    },
+    "detail": {
+      "fallbackTitle": "イベント",
+      "back": "イベント",
+      "description": "{scope}。時間はゲーム内投票から記録し、チーフは手動でリンクします。参加状況は、各チーフがこのイベントにどのくらい参加するかを示します。",
+      "assignChiefs": "チーフを割り当て",
+      "bySlot": "時間枠ごとのチーフ",
+      "topTime": "上位の時間",
+      "inGameVotes": "ゲーム内投票{votes}票",
+      "chiefsAssigned": "{count, plural, other {チーフ{amount}人を割り当て済み}}",
+      "noneInSlot": "この時間にリンクされたチーフはまだいません。",
+      "more": "+ ほか{count}人",
+      "allChiefs": "このイベントの全チーフ",
+      "noChiefs": "このイベントの対象となるチーフはまだいません。先に名簿へチーフを追加してください。",
+      "columns": {
+        "chief": "チーフ",
+        "alliance": "同盟",
+        "assignedTime": "割り当てた時間",
+        "takesPart": "参加状況"
+      }
+    },
+    "assign": {
+      "title": "チーフに時間を割り当て",
+      "description": "各チーフを、ゲームで選んだ時間枠にリンクします。このイベントに普段どのくらい参加するかも設定してください。",
+      "back": "{name}の内訳",
+      "howOften": "参加の頻度",
+      "howOftenAria": "{name}の参加の頻度",
+      "show": "表示:",
+      "showGroup": "表示",
+      "all": "全チーフ",
+      "unassignedOnly": "未割り当てのみ",
+      "saveAll": "すべて保存",
+      "noMatch": "この表示に一致するチーフはいません。",
+      "chief": "チーフ",
+      "alliance": "同盟",
+      "timeSlot": "時間枠",
+      "radioAria": "{name}: {slot}"
+    }
+  },
+  "meta": {
+    "description": "Whiteout Survivalの幹部向けの、自分でホストする同盟マネージャーです。",
+    "signIn": "ログイン",
+    "twoFactor": "二段階ログイン",
+    "invite": "幹部チームに参加",
+    "reset": "パスワードをリセット",
+    "chiefs": "チーフ",
+    "editChief": "チーフを編集",
+    "addChief": "チーフを追加",
+    "responsibilities": "担当",
+    "settings": "同盟と設定",
+    "email": "メール",
+    "account": "アカウント設定",
+    "leadership": "幹部のアクセス",
+    "events": "イベント",
+    "assign": "チーフを割り当て"
+  },
+  "login": {
+    "title": "ログイン",
+    "intro": "幹部専用です。アカウントがない場合は、同盟リーダーに招待を頼んでください。",
+    "passwordChanged": "パスワードを変更しました。新しいパスワードでログインしてください。",
+    "identifier": "ユーザー名またはメール",
+    "password": "パスワード",
+    "submit": "ログイン"
+  },
+  "verify": {
+    "title": "二段階認証",
+    "intro": "コードを入力してログインを完了してください。",
+    "code": "コード",
+    "codeHelp": "認証アプリの6桁のコード、またはリカバリーコード。",
+    "submit": "確認",
+    "backToSignIn": "ログインに戻る"
+  },
+  "labels": {
+    "region": {
+      "na_east": "北米東部 (UTC-5)",
+      "na_west": "北米西部 (UTC-8)",
+      "eu": "欧州 (UTC+1)",
+      "asia": "アジア (UTC+8)",
+      "sa": "南米 (UTC-3)",
+      "oceania": "オセアニア (UTC+10)"
+    },
+    "status": {
+      "active": "アクティブ",
+      "casual": "ときどき",
+      "inactive": "非アクティブ",
+      "away": "不在"
+    },
+    "accountType": {
+      "main": "メイン",
+      "farm": "サブ"
+    },
+    "scope": {
+      "both": "両方の同盟",
+      "main": "メイン同盟",
+      "farm": "サブ同盟"
+    },
+    "participation": {
+      "always": "いつも",
+      "usually": "たいてい",
+      "sometimes": "ときどき",
+      "rarely": "まれに"
+    },
+    "scopeShort": {
+      "both": "両方",
+      "main": "メイン",
+      "farm": "サブ"
+    }
+  },
+  "email": {
+    "title": "メール",
+    "description": "招待はSMTP経由で、あなた自身のメールボックスから送信されます。",
+    "formTitle": "メール（あなたのメールボックス）",
+    "saved": "メール設定を保存しました。"
+  }
+}

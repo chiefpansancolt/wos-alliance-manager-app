@@ -1,8 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Field, SelectField } from "@/app/_shared/forms/Field";
 import type { FormState } from "@/app/_shared/forms/formState";
-import { EVENT_SCOPES, SCOPE_LABELS } from "@/lib/events/labels";
+import { EVENT_SCOPES } from "@/lib/events/labels";
 import { SlotEditor, type SlotRowValue } from "./SlotEditor";
 
 export interface EventFormValues {
@@ -20,13 +21,15 @@ export function EventFormBody({
   initial: EventFormValues;
   hasFarmAlliance: boolean;
 }) {
+  const t = useTranslations("events.form");
+  const labels = useTranslations("labels.scope");
   return (
     <>
       <div className="flex flex-col gap-4 sm:flex-row">
         <Field
           name="name"
-          label="Event name"
-          placeholder="e.g. Bear Trap"
+          label={t("name")}
+          placeholder={t("namePlaceholder")}
           initialValue={initial.name}
           state={state}
           required
@@ -34,14 +37,14 @@ export function EventFormBody({
         {hasFarmAlliance ? (
           <SelectField
             name="scope"
-            label="Applies to"
+            label={t("appliesTo")}
             initialValue={initial.scope}
             state={state}
             required
           >
             {EVENT_SCOPES.map((scope) => (
               <option key={scope} value={scope}>
-                {SCOPE_LABELS[scope]}
+                {labels(scope)}
               </option>
             ))}
           </SelectField>

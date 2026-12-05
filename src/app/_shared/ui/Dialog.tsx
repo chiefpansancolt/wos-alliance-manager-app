@@ -82,7 +82,7 @@ export function SideSheet({
   labelledBy,
   className,
   children,
-}: SheetProps & { side: "left" | "right"; className?: string }) {
+}: SheetProps & { side: "start" | "end"; className?: string }) {
   const { ref, isClient } = useModalDialog(open);
   if (!isClient) return null;
 
@@ -94,7 +94,7 @@ export function SideSheet({
       onClick={closeOnBackdropClick(onClose)}
       className={clsx(
         "fixed inset-y-0 m-0 h-dvh max-h-none max-w-none border-0 p-0 text-fg backdrop:bg-black/50",
-        side === "right" ? "right-0 left-auto" : "right-auto left-0",
+        side === "end" ? "start-auto end-0" : "start-0 end-auto",
         className,
       )}
     >

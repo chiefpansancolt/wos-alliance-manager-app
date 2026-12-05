@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useFormStatus } from "react-dom";
 import { Button, LinkButton, type ButtonVariant } from "@/app/_shared/ui/Button";
 
@@ -42,9 +43,10 @@ export function FormFooter({
   backHref?: string;
   children: React.ReactNode;
 }) {
+  const t = useTranslations("common");
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
-      {backHref ? <LinkButton href={backHref}>Back</LinkButton> : <span />}
+      {backHref ? <LinkButton href={backHref}>{t("back")}</LinkButton> : <span />}
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );

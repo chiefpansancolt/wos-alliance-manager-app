@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { SetupFrame } from "../SetupFrame";
 import { AdminForm } from "../AdminForm";
 import { requireSetupStep } from "../guard";
@@ -5,6 +6,7 @@ import { requireSetupStep } from "../guard";
 export const dynamic = "force-dynamic";
 
 export default async function SetupAdminPage() {
+  const t = await getTranslations("setup.admin");
   const { user } = await requireSetupStep("admin");
   const initial = user?.isSiteAdmin
     ? {
@@ -16,11 +18,7 @@ export default async function SetupAdminPage() {
     : null;
 
   return (
-    <SetupFrame
-      active="admin"
-      title="Create the site admin account"
-      description="The admin manages email and leadership access. The admin can be any rank."
-    >
+    <SetupFrame active="admin" title={t("title")} description={t("description")}>
       <AdminForm initial={initial} />
     </SetupFrame>
   );

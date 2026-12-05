@@ -1,9 +1,6 @@
+import { useTranslations } from "next-intl";
 import { Chip } from "@/app/_shared/ui/Chip";
-import {
-  PARTICIPATION_LABELS,
-  type EventScopeValue,
-  type ParticipationValue,
-} from "@/lib/events/labels";
+import type { EventScopeValue, ParticipationValue } from "@/lib/events/labels";
 
 const SCOPE_STYLES: Record<EventScopeValue, string> = {
   both: "border-line bg-subtle text-muted",
@@ -12,7 +9,8 @@ const SCOPE_STYLES: Record<EventScopeValue, string> = {
 };
 
 export function ScopeChip({ scope }: { scope: EventScopeValue }) {
-  return <Chip className={SCOPE_STYLES[scope]}>{scope.toUpperCase()}</Chip>;
+  const t = useTranslations("labels.scopeShort");
+  return <Chip className={`${SCOPE_STYLES[scope]} uppercase`}>{t(scope)}</Chip>;
 }
 
 const PARTICIPATION_STYLES: Record<ParticipationValue, string> = {
@@ -23,6 +21,8 @@ const PARTICIPATION_STYLES: Record<ParticipationValue, string> = {
 };
 
 export function ParticipationChip({ level }: { level: ParticipationValue | null }) {
-  if (!level) return <Chip className="border-line bg-subtle text-muted">Not rated</Chip>;
-  return <Chip className={PARTICIPATION_STYLES[level]}>{PARTICIPATION_LABELS[level]}</Chip>;
+  const t = useTranslations("labels.participation");
+  const events = useTranslations("events.chips");
+  if (!level) return <Chip className="border-line bg-subtle text-muted">{events("notRated")}</Chip>;
+  return <Chip className={PARTICIPATION_STYLES[level]}>{t(level)}</Chip>;
 }

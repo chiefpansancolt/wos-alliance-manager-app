@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useTranslations } from "next-intl";
 import { Field } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
@@ -9,6 +10,7 @@ import { MIN_PASSWORD_LENGTH } from "@/lib/auth/passwordPolicy";
 import { resetPassword } from "./actions";
 
 export function ResetForm({ token }: { token: string }) {
+  const t = useTranslations("reset");
   const [state, formAction] = useActionState(resetPassword, initialFormState);
 
   return (
@@ -17,23 +19,23 @@ export function ResetForm({ token }: { token: string }) {
       <Field
         name="newPassword"
         type="password"
-        label="New password"
+        label={t("newPassword")}
         autoComplete="new-password"
         autoFocus
-        helperText={`At least ${MIN_PASSWORD_LENGTH} characters.`}
+        helperText={t("passwordHelp", { min: MIN_PASSWORD_LENGTH })}
         state={state}
         required
       />
       <Field
         name="confirmPassword"
         type="password"
-        label="Confirm new password"
+        label={t("confirmPassword")}
         autoComplete="new-password"
         state={state}
         required
       />
       {state.error && <Alert severity="error">{state.error}</Alert>}
-      <SubmitButton>Set new password</SubmitButton>
+      <SubmitButton>{t("submit")}</SubmitButton>
     </form>
   );
 }

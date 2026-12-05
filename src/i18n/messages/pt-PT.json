@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "Voltar",
+    "adminOnlyLabel": "Apenas para administradores.",
+    "adminOnlyBody": "Os restantes membros da liderança não podem ver nem abrir esta página.",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "close": "Fechar",
+    "utcTime": "{time} UTC",
+    "unassigned": "Sem atribuição",
+    "done": "Concluído"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "Chefes",
+      "events": "Eventos",
+      "responsibilities": "Responsabilidades",
+      "settings": "Alianças e definições",
+      "leadership": "Acesso da liderança",
+      "email": "E-mail"
+    },
+    "adminOnlyHeading": "APENAS ADMINISTRADORES",
+    "mainNavigation": "Principal",
+    "viewing": "A ver",
+    "viewingHeading": "A VER",
+    "viewingOptions": {
+      "both": "Ambas",
+      "main": "Principal",
+      "farm": "Farm"
+    },
+    "accountSettings": "Definições da conta",
+    "siteAdmin": "Administrador do site",
+    "signOut": "Terminar sessão",
+    "openMenu": "Abrir menu",
+    "menu": "Menu"
+  },
+  "allianceFields": {
+    "name": "Nome da aliança",
+    "tag": "Etiqueta",
+    "tagPlaceholder": "p. ex. ABC",
+    "server": "Estado / servidor",
+    "serverPlaceholder": "Número"
+  },
+  "smtp": {
+    "host": "Anfitrião SMTP",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "Porta",
+    "portPlaceholder": "587",
+    "username": "Nome de utilizador",
+    "usernamePlaceholder": "voce@example.com",
+    "password": "Palavra-passe",
+    "keepPassword": "Deixe em branco para manter a palavra-passe guardada.",
+    "fromName": "Nome do remetente",
+    "fromNamePlaceholder": "Líder da aliança",
+    "fromAddress": "Endereço do remetente",
+    "fromAddressPlaceholder": "voce@example.com",
+    "sending": "A enviar...",
+    "sendTest": "Enviar e-mail de teste"
+  },
+  "validation": {
+    "enterIdentifier": "Introduza o seu nome de utilizador ou e-mail",
+    "enterPassword": "Introduza a sua palavra-passe",
+    "enterCurrentPassword": "Introduza a sua palavra-passe atual",
+    "fieldRequired": "{field} é obrigatório",
+    "fieldTooLong": "{field} deve ter no máximo {max} carateres",
+    "fields": {
+      "displayName": "Nome de apresentação",
+      "allianceName": "Nome da aliança",
+      "tag": "Etiqueta",
+      "smtpHost": "Anfitrião SMTP",
+      "fromName": "Nome do remetente",
+      "chiefName": "Nome do chefe",
+      "eventName": "Nome do evento",
+      "name": "Nome"
+    },
+    "atMost": "No máximo {max} carateres",
+    "atLeast": "No mínimo {min} carateres",
+    "passwordTooLong": "A palavra-passe deve ter no máximo {max} carateres",
+    "passwordsDoNotMatch": "As palavras-passe não coincidem",
+    "usernameFormat": "Utilize de 3 a 32 letras, números, pontos, hífenes ou carateres de sublinhado",
+    "invalidEmail": "Introduza um endereço de e-mail válido",
+    "publicUrl": "Introduza um endereço completo que comece por http ou https",
+    "chooseYourRank": "Escolha o seu cargo",
+    "chooseRank": "Escolha um cargo",
+    "enterStateNumber": "Introduza um número de estado",
+    "wholeNumber": "Introduza um número inteiro",
+    "validStateNumber": "Introduza um número de estado válido",
+    "enterPort": "Introduza uma porta",
+    "portRange": "Introduza uma porta entre 1 e 65535",
+    "enterPower": "Introduza um nível de poder",
+    "powerFormat": "Introduza um número como 312000000 ou 312M",
+    "gameIdFormat": "Utilize o ID numérico do perfil do jogo",
+    "chooseRLevel": "Escolha um nível R",
+    "chooseFurnaceLevel": "Escolha um nível de Furnace",
+    "chooseRegion": "Escolha uma região",
+    "chooseAlliance": "Escolha uma aliança",
+    "chooseAccountType": "Escolha um tipo de conta",
+    "chooseMainChief": "Escolha um chefe principal",
+    "chooseMainForFarm": "Escolha o chefe principal a que esta conta farm pertence",
+    "chooseStatus": "Escolha um estado",
+    "writeNoteFirst": "Escreva primeiro uma nota",
+    "noteTooLong": "As notas podem ter no máximo {max} carateres",
+    "chooseEventScope": "Escolha a quem se aplica este evento",
+    "slotTime": "Horário {number}: utilize uma hora UTC de 24 horas, como 20:00.",
+    "slotDuplicate": "Horário {number}: {time} já está na lista.",
+    "slotVotes": "Horário {number}: os votos têm de ser um número inteiro.",
+    "needSlot": "Adicione pelo menos um horário.",
+    "chooseAlliances": "Escolha pelo menos uma aliança",
+    "chooseExpiry": "Escolha durante quanto tempo a ligação é válida",
+    "enterCode": "Introduza o código de 6 dígitos da sua aplicação",
+    "discordTooLong": "A ligação é demasiado longa",
+    "discordFullLink": "Introduza uma ligação completa, como https://discord.gg/yourcode",
+    "discordHost": "Utilize uma ligação https de discord.gg ou discord.com",
+    "logoChoose": "Escolha primeiro uma imagem.",
+    "logoTooBig": "A imagem é maior do que 1 MB.",
+    "logoType": "Utilize uma imagem PNG, JPG ou SVG.",
+    "logoScripts": "Não são permitidos ficheiros SVG com scripts ou conteúdo incorporado.",
+    "fillEmailFirst": "Preencha as definições de e-mail acima antes de enviar um teste."
+  },
+  "mail": {
+    "notSetUp": "O e-mail ainda não está configurado.",
+    "sendFailed": "Não foi possível enviar o e-mail",
+    "testSubject": "E-mail de teste do Alliance Tracker",
+    "testBody": "Este é um e-mail de teste do Alliance Tracker. As suas definições de e-mail funcionam.",
+    "inviteSubject": "Foi convidado para o Alliance Tracker",
+    "greeting": "Olá, {name},",
+    "inviteIntro": "{invitedBy} convidou-o para a liderança do Alliance Tracker como {rank}.",
+    "inviteCreate": "Crie a sua conta com esta ligação:",
+    "inviteExpiry": "A ligação funciona uma só vez e expira em {date}.",
+    "resetSubject": "Reponha a sua palavra-passe do Alliance Tracker",
+    "resetIntro": "{requestedBy} enviou-lhe uma ligação para definir uma nova palavra-passe do Alliance Tracker:",
+    "resetExpiry": "A ligação funciona uma só vez e expira dentro de {hours, plural, one {{amount} hora} other {{amount} horas}}.",
+    "resetNote": "A sua palavra-passe atual continua a funcionar até usar a ligação. Se não estava à espera deste e-mail, pode ignorá-lo."
+  },
+  "settings": {
+    "farmInUse": "A aliança farm ainda tem {parts}. Mova-os ou remova-os primeiro.",
+    "chiefCount": "{count, plural, one {{amount} chefe} other {{amount} chefes}}",
+    "eventCount": "{count, plural, one {{amount} evento} other {{amount} eventos}}",
+    "testSent": "E-mail de teste enviado para {to}.",
+    "title": "Alianças e definições",
+    "description": "Acompanhe até duas alianças em simultâneo, normalmente uma principal e uma farm.",
+    "logo": {
+      "title": "Logótipo do site",
+      "hint": "Aparece no canto superior esquerdo de todas as páginas. Deixe vazio para usar o símbolo predefinido.",
+      "preview": "PRÉ-VISUALIZAÇÃO",
+      "dropTitle": "Largue uma imagem aqui",
+      "orChoose": "ou escolha um ficheiro",
+      "formats": "PNG, JPG ou SVG. Uma imagem quadrada funciona melhor, até 1 MB.",
+      "inputAria": "Imagem do logótipo",
+      "saved": "Logótipo guardado.",
+      "upload": "Carregar imagem",
+      "save": "Guardar logótipo",
+      "remove": "Remover logótipo",
+      "adminOnly": "Só o administrador do site pode alterar o logótipo."
+    },
+    "discord": {
+      "title": "Ligação de convite do Discord",
+      "body": "Guarde a ligação de convite do Discord da sua aliança para que qualquer líder a possa copiar e partilhar.",
+      "label": "Ligação de convite",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copyFailed": "Não foi possível copiar. Copie à mão.",
+      "saved": "Ligação do Discord guardada.",
+      "adminOnly": "Só o administrador do site pode alterar esta ligação."
+    },
+    "alliances": {
+      "trackFarm": "Acompanhar também uma aliança farm",
+      "saved": "Alianças guardadas.",
+      "save": "Guardar alianças",
+      "adminOnly": "Só o administrador do site pode alterar as alianças."
+    }
+  },
+  "auth": {
+    "invalidCredentials": "Nome de utilizador ou palavra-passe inválidos.",
+    "lockedOut": "Demasiadas tentativas falhadas. Tente novamente dentro de 15 minutos.",
+    "invalidCode": "Esse código não é válido. Tente novamente ou utilize um código de recuperação."
+  },
+  "setup": {
+    "databaseNotReady": "A base de dados não está pronta. Corrija o estado acima e volte a carregar esta página.",
+    "passwordRequired": "A palavra-passe é obrigatória",
+    "headerLabel": "Configuração inicial",
+    "steps": {
+      "database": "Base de dados",
+      "admin": "Conta de administrador",
+      "alliances": "Alianças",
+      "email": "E-mail",
+      "finish": "Concluir"
+    },
+    "database": {
+      "title": "Bem-vindo. Vamos configurar o seu servidor.",
+      "description": "Isto só é executado uma vez, antes de alguém iniciar sessão. Demora alguns minutos.",
+      "connection": "Ligação à base de dados Postgres",
+      "connected": "Ligada",
+      "notConnected": "Não ligada",
+      "tables": "Tabelas criadas",
+      "done": "Concluído",
+      "notReady": "Não está pronta",
+      "unreachable": "O servidor não consegue aceder ao Postgres. Verifique DATABASE_URL nas definições do servidor e volte a carregar esta página.",
+      "needsMigration": "O Postgres está acessível, mas as tabelas ainda não existem. Execute as migrações da base de dados e volte a carregar esta página.",
+      "fromSettings": "A ligação à base de dados vem das definições do servidor, não desta página.",
+      "publicUrl": "Endereço público deste site",
+      "publicUrlPlaceholder": "https://o-seu-dominio",
+      "publicUrlHelp": "Utilizado nas ligações de registo que envia.",
+      "continue": "Continuar"
+    },
+    "admin": {
+      "title": "Crie a conta de administrador do site",
+      "description": "O administrador gere o e-mail e o acesso da liderança. Pode ter qualquer cargo.",
+      "username": "Nome de utilizador",
+      "displayName": "Nome de apresentação",
+      "displayNamePlaceholder": "Nome mostrado ao resto da liderança",
+      "email": "E-mail",
+      "emailPlaceholder": "voce@example.com",
+      "emailHelp": "Utilizado para iniciar sessão e repor a palavra-passe.",
+      "password": "Palavra-passe",
+      "keepPassword": "Deixe em branco para manter a palavra-passe atual.",
+      "passwordHelp": "No mínimo {min} carateres.",
+      "confirmPassword": "Confirmar palavra-passe",
+      "rank": "O seu cargo na aliança",
+      "continue": "Continuar"
+    },
+    "alliances": {
+      "title": "Configure as suas alianças",
+      "description": "Acompanhe até duas alianças em conjunto, normalmente uma principal e uma farm.",
+      "main": "Aliança principal",
+      "farm": "Aliança farm (opcional)",
+      "trackFarm": "Acompanhar também uma aliança farm",
+      "continue": "Continuar"
+    },
+    "email": {
+      "title": "Ligue o seu e-mail (opcional)",
+      "description": "Os convites saem da sua própria caixa de correio. Pode saltar este passo e configurá-lo mais tarde em E-mail, que só o administrador pode abrir.",
+      "skip": "Saltar por agora",
+      "continue": "Continuar"
+    },
+    "finish": {
+      "title": "Rever e concluir",
+      "description": "Pode alterar tudo mais tarde nas definições.",
+      "database": "Base de dados",
+      "databaseValue": "Ligada",
+      "admin": "Administrador do site ({rank})",
+      "alliances": "Alianças",
+      "mainAndFarm": "Principal + Farm",
+      "mainOnly": "Apenas principal",
+      "email": "E-mail",
+      "emailConfigured": "Configurado",
+      "emailSkipped": "Saltado por agora",
+      "next": "A seguir: adicione os seus chefes e depois convide o resto da liderança.",
+      "submit": "Concluir configuração"
+    }
+  },
+  "invite": {
+    "invalidLink": "Esta ligação de convite já não é válida. Peça uma nova ao líder da aliança.",
+    "accountExists": "Já existe uma conta com este e-mail.",
+    "r5Exists": "Já existe um R5. Peça um novo convite ao líder da aliança.",
+    "changed": "Algo mudou enquanto a conta era criada. Tente novamente.",
+    "linkInvalidTitle": "Esta ligação é inválida ou expirou",
+    "linkInvalidBody": "Peça uma nova ligação de convite ao líder da aliança.",
+    "title": "Junte-se à liderança",
+    "introRank": "Foi convidado como <strong>{rank}</strong>.",
+    "introAccess": "Foi convidado como <strong>{rank}</strong> com acesso {alliances, plural, one {à aliança <strong>{names}</strong>} other {às alianças <strong>{names}</strong>}}.",
+    "introNote": "O cargo e o acesso são definidos pelo seu convite.",
+    "email": "E-mail",
+    "emailLocked": "Bloqueado no endereço convidado",
+    "displayName": "Nome de apresentação",
+    "password": "Palavra-passe",
+    "passwordHelp": "No mínimo {min} carateres.",
+    "confirmPassword": "Confirmar palavra-passe",
+    "submit": "Criar conta"
+  },
+  "reset": {
+    "invalidLink": "Esta ligação de reposição já não é válida. Peça ao administrador do site que envie uma nova.",
+    "title": "Defina uma nova palavra-passe",
+    "intro": "Para <strong>{name}</strong>. A sua sessão será terminada em todo o lado e terá de iniciar sessão novamente.",
+    "linkInvalidTitle": "Esta ligação é inválida ou expirou",
+    "linkInvalidBody": "Peça ao administrador do site que lhe envie um novo e-mail de reposição.",
+    "newPassword": "Nova palavra-passe",
+    "passwordHelp": "No mínimo {min} carateres.",
+    "confirmPassword": "Confirmar nova palavra-passe",
+    "submit": "Definir nova palavra-passe"
+  },
+  "account": {
+    "errors": {
+      "locked": "Demasiadas palavras-passe incorretas. Tente novamente dentro de 15 minutos.",
+      "usernameInUse": "Este nome de utilizador já está em uso",
+      "emailInUse": "Este e-mail já está em uso",
+      "currentPasswordWrong": "A palavra-passe atual está incorreta",
+      "passwordWrong": "A palavra-passe está incorreta",
+      "twoFactorAlreadyOn": "A autenticação de dois fatores já está ativa.",
+      "twoFactorNotOn": "A autenticação de dois fatores não está ativa.",
+      "startAgain": "Comece a configuração novamente.",
+      "codeWrong": "Esse código não está certo. Verifique a aplicação e tente novamente."
+    },
+    "title": "Definições da conta",
+    "description": "Estas definições afetam apenas o seu próprio acesso.",
+    "profile": {
+      "title": "Perfil",
+      "username": "Nome de utilizador",
+      "usernameHelp": "Utilizado para iniciar sessão.",
+      "displayName": "Nome de apresentação",
+      "displayNamePlaceholder": "Nome mostrado ao resto da liderança",
+      "displayNameHelp": "Aparece nas notas e nas atribuições.",
+      "email": "E-mail",
+      "emailHelp": "Utilizado para iniciar sessão e repor a palavra-passe.",
+      "saved": "Perfil guardado.",
+      "save": "Guardar perfil"
+    },
+    "password": {
+      "title": "Palavra-passe",
+      "current": "Palavra-passe atual",
+      "new": "Nova palavra-passe",
+      "help": "No mínimo {min} carateres.",
+      "confirm": "Confirmar nova palavra-passe",
+      "saved": "Palavra-passe atualizada. Os seus outros dispositivos terminaram a sessão.",
+      "update": "Atualizar palavra-passe"
+    },
+    "preferences": {
+      "title": "Preferências",
+      "language": "Idioma",
+      "dateFormat": "Formato da data",
+      "numberFormat": "Formato dos números",
+      "numberHelp": "Utilizado para o poder e outros números.",
+      "theme": "Tema",
+      "utcNote": "As horas dos eventos aparecem sempre em UTC de 24 horas.",
+      "saved": "Preferências guardadas.",
+      "save": "Guardar preferências",
+      "themes": {
+        "system": "Igual ao meu dispositivo",
+        "light": "Claro",
+        "dark": "Escuro"
+      },
+      "dates": {
+        "iso": "AAAA-MM-DD (2026-12-04)",
+        "us": "MM/DD/AAAA (12/04/2026)",
+        "eu": "DD/MM/AAAA (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "Autenticação de dois fatores",
+      "enabled": "Ativa",
+      "notEnabled": "Inativa",
+      "intro": "Pede um código de uma aplicação de autenticação sempre que inicia sessão, além da palavra-passe.",
+      "newCodes": "Criar novos códigos de recuperação",
+      "turnOff": "Desativar",
+      "codesLeft": "{count, plural, one {Resta {amount} código de recuperação.} other {Restam {amount} códigos de recuperação.}}",
+      "setUp": "Configurar aplicação de autenticação",
+      "codesAfter": "Os códigos de recuperação aparecem depois de ativar a autenticação de dois fatores.",
+      "codesIntro": "Cada código funciona uma só vez se perder a sua aplicação de autenticação. Guarde-os num local seguro. Não voltam a ser mostrados.",
+      "copyCodes": "Copiar códigos",
+      "copied": "Copiado",
+      "download": "Transferir",
+      "savedCodes": "Guardei os meus códigos",
+      "isOn": "A autenticação de dois fatores está ativa",
+      "setupTitle": "Configurar a autenticação de dois fatores",
+      "step1": "1. Leia o código com a sua aplicação de autenticação",
+      "qrAlt": "Código QR para a sua aplicação de autenticação",
+      "cannotScan": "Não consegue ler o código? Introduza esta chave:",
+      "step2": "2. Introduza o código de 6 dígitos da aplicação",
+      "afterThis": "Depois disto vai receber códigos de recuperação de utilização única. Guarde-os num local seguro.",
+      "verify": "Verificar e ativar",
+      "newCodesTitle": "Novos códigos de recuperação",
+      "regenerateTitle": "Criar novos códigos de recuperação",
+      "disableTitle": "Desativar a autenticação de dois fatores",
+      "regenerateBody": "Os seus códigos de recuperação antigos deixam de funcionar. Introduza a sua palavra-passe para continuar.",
+      "disableBody": "Só vai precisar da palavra-passe para iniciar sessão. Introduza a sua palavra-passe para continuar.",
+      "password": "Palavra-passe",
+      "makeCodes": "Criar novos códigos"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "Escolha entre as alianças configuradas",
+      "emailHasAccount": "Já existe uma conta com este e-mail",
+      "pendingInvite": "Este e-mail já tem um convite pendente. Revogue-o primeiro para enviar um novo",
+      "onlyOneR5": "Só é permitido um R5, e {holder} ocupa essa vaga",
+      "siteNotSetUp": "O site ainda não está configurado.",
+      "cannotRemoveSelf": "Não pode remover o seu próprio acesso.",
+      "needOneAdmin": "Tem de haver pelo menos um administrador do site.",
+      "leaderGone": "Este líder já não existe.",
+      "resetSelf": "Altere a sua própria palavra-passe na página da conta.",
+      "resetEmailFailed": "Não foi possível enviar o e-mail ({error})."
+    },
+    "notices": {
+      "inviteCreated": "Ligação de convite criada.",
+      "inviteSent": "Convite enviado para {email}.",
+      "emailFailedShare": "Não foi possível enviar o e-mail ({error}). Partilhe a ligação você mesmo."
+    },
+    "title": "Acesso da liderança",
+    "description": "Só os R5 e R4 iniciam sessão. Há um único R5; o administrador do site pode ter qualquer cargo. Os chefes são registos e nunca precisam de conta.",
+    "invite": "+ Convidar liderança",
+    "listTitle": "Liderança e convites",
+    "columns": {
+      "person": "Pessoa",
+      "rank": "Cargo",
+      "siteAdmin": "Administrador do site",
+      "manages": "Gere",
+      "expires": "Expira",
+      "status": "Estado",
+      "actions": "Ações"
+    },
+    "you": "(você)",
+    "yes": "Sim",
+    "no": "Não",
+    "status": {
+      "active": "Ativo",
+      "pending": "Pendente",
+      "expired": "Expirado"
+    },
+    "manages": "Gere {alliances}",
+    "expiresLabel": "Expira {when}",
+    "noAlliances": "Nenhuma",
+    "expiry": {
+      "na": "n/d",
+      "expired": "expirado",
+      "days": "{count, plural, one {dentro de {amount} dia} other {dentro de {amount} dias}}",
+      "hours": "{count, plural, one {dentro de {amount} hora} other {dentro de {amount} horas}}"
+    },
+    "resetPassword": "Repor palavra-passe",
+    "setUpEmailFirst": "Configure primeiro o e-mail",
+    "resetAria": "Repor a palavra-passe de {name}",
+    "revoke": "Revogar",
+    "revokeAria": "Revogar {target}",
+    "signUp": {
+      "title": "Registo da liderança",
+      "body": "O registo é só por convite: é preciso uma ligação de convite válida, e cada ligação funciona uma só vez.",
+      "defaultExpiry": "Validade predefinida da ligação",
+      "startLength": "Os novos convites começam com esta duração.",
+      "saved": "Guardado."
+    },
+    "days": "{count, plural, one {{amount} dia} other {{amount} dias}}",
+    "inviteDialog": {
+      "created": "Convite criado",
+      "title": "Convidar liderança",
+      "copyLink": "Copiar ligação",
+      "email": "Endereço de e-mail",
+      "emailPlaceholder": "nome@example.com",
+      "displayName": "Nome de apresentação",
+      "displayNamePlaceholder": "Nome do líder ou oficial",
+      "rank": "Cargo na aliança",
+      "r5Taken": "R5 (ocupado)",
+      "r5TakenNote": "Só é permitido um R5, e {holder} ocupa essa vaga. Liberte-a primeiro para convidar um novo R5.",
+      "siteAdmin": "Administrador do site",
+      "siteAdminBody": "Pode convidar pessoas e editar definições e e-mail. Não depende do cargo, por isso um R4 pode ser administrador.",
+      "manages": "Alianças que podem gerir",
+      "linkExpires": "A ligação expira",
+      "sendByEmail": "Enviar por e-mail",
+      "linkOnly": "Apenas gerar ligação",
+      "emailReadyNote": "Os e-mails saem da sua própria caixa de correio. Só a liderança recebe contas.",
+      "emailNotReady": "O e-mail ainda não está configurado, por isso só pode gerar uma ligação. <link>Configurar e-mail</link>.",
+      "oneUse": "Cada ligação funciona uma só vez, porque o endereço de e-mail fica bloqueado no convite."
+    },
+    "resetDialog": {
+      "sentTitle": "E-mail de reposição enviado",
+      "sentBody": "Foi enviado um e-mail com uma ligação de reposição para {email}.",
+      "title": "Repor a palavra-passe de {name}?",
+      "body": "Isto envia a {email} uma ligação para definir uma nova palavra-passe. A ligação funciona uma só vez e expira dentro de {hours, plural, one {{amount} hora} other {{amount} horas}}. Não verá a ligação. A palavra-passe atual continua a funcionar até a pessoa a usar.",
+      "send": "Enviar e-mail de reposição"
+    },
+    "revokeDialog": {
+      "inviteTitle": "Revogar o convite de {email}?",
+      "userTitle": "Remover o acesso de {name}?",
+      "inviteBody": "A ligação do convite deixa de funcionar de imediato.",
+      "userBody": "A pessoa termina sessão e já não pode iniciar sessão. As notas que escreveu ficam nos perfis dos chefes.",
+      "revokeInvite": "Revogar convite",
+      "removeAccess": "Remover acesso"
+    },
+    "copy": {
+      "copied": "Copiado",
+      "announceCopied": "Ligação copiada",
+      "announceFailed": "Não foi possível copiar a ligação"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "Esta aliança não está configurada",
+      "gameIdExists": "Já existe um chefe com este ID",
+      "chooseMainAccount": "Escolha uma conta principal",
+      "hasLinkedFarms": "Este chefe tem contas farm associadas. Mova-as ou desassocie-as primeiro.",
+      "chiefGone": "Este chefe já não existe.",
+      "noteGone": "Esta nota já não existe.",
+      "editOwnNotes": "Só pode editar as notas que adicionou.",
+      "deleteOwnNotes": "Só pode eliminar as notas que adicionou."
+    },
+    "title": "Chefes",
+    "description": "Uma lista para as duas alianças, identificada por aliança. Só para a liderança: aqui os chefes são registos, não utilizadores.",
+    "add": "+ Adicionar chefe",
+    "emptyFiltered": "Nenhum chefe corresponde a estes filtros.",
+    "emptyNone": "Ainda não há chefes.",
+    "emptyFilteredHint": "Experimente remover um filtro ou pesquisar outra coisa.",
+    "emptyNoneHint": "Adicione o seu primeiro chefe para começar a criar a lista.",
+    "clearFilters": "Limpar filtros",
+    "showing": "A mostrar {from}-{to} de {total}",
+    "prev": "Anterior",
+    "next": "Seguinte",
+    "stats": {
+      "total": "Total de chefes",
+      "main": "Contas principais",
+      "farm": "Contas farm",
+      "active": "Com estado ativo"
+    },
+    "toolbar": {
+      "searchLabel": "Pesquisar chefes",
+      "searchPlaceholder": "Pesquisar por nome ou ID do chefe",
+      "filters": "Filtros",
+      "activeCount": ", {count} ativos"
+    },
+    "table": {
+      "chief": "Chefe",
+      "chiefId": "ID do chefe",
+      "rLevel": "Nível R",
+      "alliance": "Aliança",
+      "account": "Conta",
+      "furnace": "Furnace",
+      "power": "Poder",
+      "region": "Região",
+      "status": "Estado",
+      "actions": "Ações",
+      "edit": "Editar",
+      "editAria": "Editar {name}",
+      "mainLabel": "Principal:",
+      "unlinked": "Sem associação"
+    },
+    "filters": {
+      "title": "Filtros",
+      "close": "Fechar filtros",
+      "alliance": "Aliança",
+      "accountType": "Tipo de conta",
+      "rLevel": "Nível R",
+      "status": "Estado",
+      "region": "Região",
+      "furnaceLevel": "Nível de Furnace",
+      "from": "De",
+      "to": "Até",
+      "any": "Qualquer",
+      "power": "Poder",
+      "min": "Mín.",
+      "max": "Máx.",
+      "minPlaceholder": "p. ex. 100M",
+      "maxPlaceholder": "p. ex. 500M",
+      "apply": "Aplicar filtros",
+      "clearAll": "Limpar tudo"
+    },
+    "form": {
+      "name": "Nome do chefe",
+      "namePlaceholder": "Nome no jogo",
+      "gameId": "ID do chefe",
+      "gameIdPlaceholder": "ID do jogador no jogo",
+      "gameIdHelp": "ID numérico mostrado no perfil do jogo",
+      "rLevel": "Nível R",
+      "rLevelHelp": "Cargo na aliança",
+      "furnace": "Nível de Furnace",
+      "furnaceHelp": "1-30, depois FC1-FC10",
+      "power": "Nível de poder",
+      "powerPlaceholder": "p. ex. 120000000",
+      "powerHelp": "O número completo ou uma forma curta como 312M",
+      "region": "Região",
+      "alliance": "Aliança",
+      "accountType": "Tipo de conta",
+      "linkedMain": "Conta principal associada",
+      "linkedMainHelp": "Obrigatório para uma conta farm. Aparece na lista como uma ligação para a principal.",
+      "selectMain": "Selecione o chefe principal...",
+      "status": "Estado",
+      "statusHelp": "Quão ativo é este chefe. Serve para filtrar a lista.",
+      "save": "Guardar chefe",
+      "addingFarmTitle": "Vai adicionar uma conta farm?",
+      "addingFarmBody": "Defina o tipo de conta como Farm e escolha a respetiva principal. Quando o tipo é Principal, o campo da conta principal associada fica oculto.",
+      "linkedFarmsTitle": "Contas farm associadas a este chefe",
+      "farmEntry": "{name} ({alliance})",
+      "noFarms": "Ainda não há contas farm associadas.",
+      "addFarm": "+ Adicionar conta farm"
+    },
+    "pages": {
+      "addTitle": "Adicionar chefe",
+      "editTitle": "Editar chefe",
+      "formDescription": "A aliança e o tipo de conta são independentes: uma conta farm pode estar em qualquer uma das alianças.",
+      "backToChiefs": "Chefes"
+    },
+    "profile": {
+      "fallbackTitle": "Chefe",
+      "editChief": "Editar chefe",
+      "profile": "Perfil",
+      "chiefId": "ID do chefe",
+      "rLevel": "Nível R",
+      "furnace": "Furnace",
+      "power": "Poder",
+      "region": "Região",
+      "alliance": "Aliança",
+      "accountType": "Tipo de conta",
+      "status": "Estado",
+      "linkedFarms": "CONTAS FARM ASSOCIADAS",
+      "mainAccount": "CONTA PRINCIPAL",
+      "notLinked": "Sem associação a uma conta principal. Edite este chefe para associar uma.",
+      "eventDetails": "Detalhes dos eventos",
+      "noEvents": "Ainda não está associado a nenhum evento.",
+      "formerLeader": "Antigo líder"
+    },
+    "remove": {
+      "button": "Remover chefe",
+      "title": "Remover {name}?",
+      "body": "Isto elimina de forma permanente o chefe, as respetivas atribuições a eventos e as notas.",
+      "farmNote": "As contas farm associadas ({names}) são mantidas, mas desassociadas desta principal.",
+      "irreversible": "Isto não pode ser anulado."
+    },
+    "notes": {
+      "title": "Notas",
+      "adminHint": "É administrador do site, por isso pode editar ou eliminar qualquer nota.",
+      "memberHint": "Só pode editar ou eliminar as notas que adicionou.",
+      "addLabel": "Adicionar uma nota",
+      "placeholder": "Visível apenas para a liderança",
+      "savedWith": "Guardada com o seu nome e a data.",
+      "addButton": "Adicionar nota",
+      "editTitle": "Editar nota",
+      "noteLabel": "Nota",
+      "saveNote": "Guardar nota",
+      "deleteTitle": "Eliminar esta nota?",
+      "cannotUndo": "Isto não pode ser anulado.",
+      "deleteButton": "Eliminar nota",
+      "empty": "Ainda não há notas.",
+      "editAria": "Editar a nota de {when}",
+      "deleteAria": "Eliminar a nota de {when}"
+    },
+    "responsibilities": {
+      "title": "Responsabilidades",
+      "dialogTitle": "Responsabilidades de {name}",
+      "none": "Ainda não há responsabilidades. <link>Adicione uma</link> primeiro.",
+      "editAssignments": "Editar atribuições",
+      "noneAssigned": "Nenhuma responsabilidade atribuída.",
+      "leadersOnly": "Mostrado apenas para chefes R5 e R4."
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "Esta responsabilidade já não existe.",
+      "nameExists": "Já existe uma responsabilidade com este nome",
+      "chiefGone": "Este chefe já não existe.",
+      "leadersOnly": "Só os chefes R5 e R4 podem ter responsabilidades."
+    },
+    "title": "Responsabilidades",
+    "description": "Defina o que cada líder tem a cargo e atribua-lhe chefes R5 e R4. Qualquer R5 ou R4 pode editar.",
+    "add": "+ Adicionar responsabilidade",
+    "byResponsibility": "Por responsabilidade",
+    "byLeader": "Por líder",
+    "emptyTitle": "Ainda não há responsabilidades.",
+    "emptyBody": "Adicione uma, como Recrutamento ou Chamadas de rally, e atribua-lhe líderes.",
+    "columns": {
+      "responsibility": "Responsabilidade",
+      "description": "Descrição",
+      "assignedTo": "Atribuída a",
+      "actions": "Ações"
+    },
+    "editAria": "Editar {name}",
+    "noLeaders": "Ainda não há chefes R5 ou R4. Adicione-os na página Chefes.",
+    "count": "{count, plural, one {{amount} responsabilidade} other {{amount} responsabilidades}}",
+    "dialog": {
+      "addTitle": "Adicionar responsabilidade",
+      "editTitle": "Editar responsabilidade",
+      "name": "Nome",
+      "namePlaceholder": "p. ex. Recrutamento",
+      "description": "Descrição",
+      "assignedLeaders": "Líderes atribuídos",
+      "leadersOnly": "Só se podem atribuir chefes R5 e R4."
+    },
+    "delete": {
+      "title": "Eliminar {name}?",
+      "body": "Isto remove a responsabilidade e as respetivas atribuições de todos os líderes, incluindo dos perfis dos chefes. Isto não pode ser anulado."
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "Este evento já não existe.",
+      "noFarmAlliance": "Não está configurada nenhuma aliança farm",
+      "slotsChanged": "Os horários mudaram enquanto editava. Feche isto e tente novamente.",
+      "somethingChanged": "Algo mudou enquanto editava. Volte a carregar a página e tente novamente."
+    },
+    "title": "Eventos",
+    "description": "Os eventos que a sua aliança organiza e os horários a que os membros podem assistir. Registe os melhores horários do jogo e associe os chefes ao horário que lhes convém. As horas são UTC de 24 horas.",
+    "emptyTitle": "Ainda não há eventos.",
+    "emptyBody": "Adicione o seu primeiro evento e registe os horários da votação do jogo.",
+    "slotCount": "{count, plural, one {{amount} horário} other {{amount} horários}}",
+    "table": {
+      "event": "Evento",
+      "alliance": "Aliança",
+      "logged": "Horários registados (UTC)",
+      "assigned": "Chefes atribuídos",
+      "regular": "Participantes regulares"
+    },
+    "new": {
+      "button": "+ Novo evento",
+      "title": "Novo evento",
+      "afterSaving": "Depois de guardar, associe os chefes ao horário que escolheram.",
+      "create": "Criar evento"
+    },
+    "edit": {
+      "button": "Editar evento",
+      "title": "Editar evento",
+      "note": "Remover um horário retira a atribuição aos chefes associados. Mudar a quem o evento se aplica remove os chefes que ficarem de fora.",
+      "save": "Guardar evento"
+    },
+    "form": {
+      "name": "Nome do evento",
+      "namePlaceholder": "p. ex. Bear Trap",
+      "appliesTo": "Aplica-se a"
+    },
+    "slots": {
+      "heading": "Melhores horários do jogo (24 h UTC)",
+      "hint": "Registe os horários que ganharam a votação do jogo. Os votos são opcionais.",
+      "timeAria": "Hora do horário {number} (UTC)",
+      "timePlaceholder": "24 h UTC, p. ex. 20:00",
+      "votesAria": "Votos do jogo do horário {number}",
+      "votesPlaceholder": "Votos",
+      "removeAria": "Remover o horário {number}",
+      "add": "+ Adicionar horário"
+    },
+    "chips": {
+      "notRated": "Sem avaliação"
+    },
+    "delete": {
+      "button": "Eliminar evento",
+      "title": "Eliminar {name}?",
+      "body": "Isto elimina de forma permanente o evento, os respetivos horários e todas as atribuições de chefes. Isto não pode ser anulado.",
+      "sectionTitle": "Remover este evento",
+      "sectionBody": "Elimina o evento, os respetivos horários e todas as associações a chefes."
+    },
+    "copy": {
+      "button": "Copiar lista de sem atribuição",
+      "copied": "{count, plural, one {{amount} nome copiado} other {{amount} nomes copiados}}",
+      "failed": "Não foi possível copiar. O navegador bloqueou o acesso à área de transferência.",
+      "everyoneAssigned": "Todos estão atribuídos"
+    },
+    "detail": {
+      "fallbackTitle": "Evento",
+      "back": "Eventos",
+      "description": "{scope}. Os horários vêm da votação do jogo; os chefes são associados à mão. A participação mostra com que frequência cada chefe participa neste evento.",
+      "assignChiefs": "Atribuir chefes",
+      "bySlot": "Chefes por horário",
+      "topTime": "Melhor horário",
+      "inGameVotes": "{votes} votos do jogo",
+      "chiefsAssigned": "{count, plural, one {{amount} chefe atribuído} other {{amount} chefes atribuídos}}",
+      "noneInSlot": "Ainda não há chefes associados a este horário.",
+      "more": "+ mais {count}",
+      "allChiefs": "Todos os chefes deste evento",
+      "noChiefs": "Ainda nenhum chefe participa neste evento. Adicione primeiro chefes à lista.",
+      "columns": {
+        "chief": "Chefe",
+        "alliance": "Aliança",
+        "assignedTime": "Horário atribuído",
+        "takesPart": "Participa"
+      }
+    },
+    "assign": {
+      "title": "Atribuir chefes a horários",
+      "description": "Associe cada chefe ao horário que escolheu no jogo. Defina com que frequência costuma participar neste evento.",
+      "back": "Detalhes de {name}",
+      "howOften": "Com que frequência participam",
+      "howOftenAria": "Com que frequência {name} participa",
+      "show": "Mostrar:",
+      "showGroup": "Mostrar",
+      "all": "Todos os chefes",
+      "unassignedOnly": "Só sem atribuição",
+      "saveAll": "Guardar tudo",
+      "noMatch": "Nenhum chefe corresponde a esta vista.",
+      "chief": "Chefe",
+      "alliance": "Aliança",
+      "timeSlot": "Horário",
+      "radioAria": "{name}: {slot}"
+    }
+  },
+  "meta": {
+    "description": "Gestor de alianças alojado por si para a liderança de Whiteout Survival.",
+    "signIn": "Iniciar sessão",
+    "twoFactor": "Início de sessão em dois passos",
+    "invite": "Junte-se à liderança",
+    "reset": "Reponha a sua palavra-passe",
+    "chiefs": "Chefes",
+    "editChief": "Editar chefe",
+    "addChief": "Adicionar chefe",
+    "responsibilities": "Responsabilidades",
+    "settings": "Alianças e definições",
+    "email": "E-mail",
+    "account": "Definições da conta",
+    "leadership": "Acesso da liderança",
+    "events": "Eventos",
+    "assign": "Atribuir chefes"
+  },
+  "login": {
+    "title": "Iniciar sessão",
+    "intro": "Só para a liderança. Peça um convite ao líder da sua aliança se não tiver conta.",
+    "passwordChanged": "A sua palavra-passe foi alterada. Inicie sessão com a nova.",
+    "identifier": "Nome de utilizador ou e-mail",
+    "password": "Palavra-passe",
+    "submit": "Iniciar sessão"
+  },
+  "verify": {
+    "title": "Autenticação de dois fatores",
+    "intro": "Introduza o código para concluir o início de sessão.",
+    "code": "Código",
+    "codeHelp": "O código de 6 dígitos da sua aplicação de autenticação ou um código de recuperação.",
+    "submit": "Verificar",
+    "backToSignIn": "Voltar ao início de sessão"
+  },
+  "labels": {
+    "region": {
+      "na_east": "NA Este (UTC-5)",
+      "na_west": "NA Oeste (UTC-8)",
+      "eu": "UE (UTC+1)",
+      "asia": "Ásia (UTC+8)",
+      "sa": "AS (UTC-3)",
+      "oceania": "Oceânia (UTC+10)"
+    },
+    "status": {
+      "active": "Ativo",
+      "casual": "Ocasional",
+      "inactive": "Inativo",
+      "away": "Ausente"
+    },
+    "accountType": {
+      "main": "Principal",
+      "farm": "Farm"
+    },
+    "scope": {
+      "both": "Ambas as alianças",
+      "main": "Aliança principal",
+      "farm": "Aliança farm"
+    },
+    "participation": {
+      "always": "Sempre",
+      "usually": "Normalmente",
+      "sometimes": "Às vezes",
+      "rarely": "Raramente"
+    },
+    "scopeShort": {
+      "both": "Ambas",
+      "main": "Principal",
+      "farm": "Farm"
+    }
+  },
+  "email": {
+    "title": "E-mail",
+    "description": "Os convites saem da sua própria caixa de correio por SMTP.",
+    "formTitle": "E-mail (a sua caixa de correio)",
+    "saved": "Definições de e-mail guardadas."
+  }
+}

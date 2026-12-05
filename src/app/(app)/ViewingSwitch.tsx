@@ -2,23 +2,21 @@
 
 import { useTransition } from "react";
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 import type { Viewing } from "@/lib/viewing";
 import { setViewing } from "./actions";
 
-const OPTIONS: { value: Viewing; label: string }[] = [
-  { value: "both", label: "Both" },
-  { value: "main", label: "Main" },
-  { value: "farm", label: "Farm" },
-];
+const OPTIONS: Viewing[] = ["both", "main", "farm"];
 
 export function ViewingSwitch({ viewing }: { viewing: Viewing }) {
+  const t = useTranslations("shell");
   const [isPending, startTransition] = useTransition();
 
   return (
-    <div role="group" aria-label="Viewing" className="flex flex-col gap-2">
-      <span className="text-xs font-semibold text-navy-muted">VIEWING</span>
+    <div role="group" aria-label={t("viewing")} className="flex flex-col gap-2">
+      <span className="text-xs font-semibold text-navy-muted">{t("viewingHeading")}</span>
       <div className="flex flex-wrap gap-1.5">
-        {OPTIONS.map(({ value, label }) => {
+        {OPTIONS.map((value) => {
           const selected = value === viewing;
           return (
             <button
@@ -34,7 +32,7 @@ export function ViewingSwitch({ viewing }: { viewing: Viewing }) {
                   : "border-navy-line text-navy-fg hover:bg-accent/10",
               )}
             >
-              {label}
+              {t(`viewingOptions.${value}`)}
             </button>
           );
         })}

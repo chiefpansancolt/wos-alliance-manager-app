@@ -1,12 +1,14 @@
 import "server-only";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Validation } from "@/i18n/validation";
 import { prisma } from "@/lib/prisma";
-import { allianceSchema, firstFieldErrors } from "@/lib/setup/schemas";
+import { createAllianceSchema, firstFieldErrors } from "@/lib/setup/schemas";
 
 type AllianceFields = { name: string; tag: string; serverNumber: number };
 type Prefix = "main" | "farm";
 
-function parseOne(formData: FormData, prefix: Prefix) {
-  const result = allianceSchema.safeParse({
+function parseOne(formData: FormData, prefix: Prefix, v: Validation) {
+  const result = createAllianceSchema(v).safeParse({
     name: formData.get(`${prefix}Name`),
     tag: formData.get(`${prefix}Tag`),
     serverNumber: formData.get(`${prefix}ServerNumber`),
@@ -25,9 +27,10 @@ export type AlliancesParse =
   | { ok: false; fieldErrors: Record<string, string> };
 
 /** Reads the main alliance and, when "trackFarm" is on, the farm alliance from a form. */
-export function parseAlliancesForm(formData: FormData): AlliancesParse {
-  const main = parseOne(formData, "main");
-  const farm = formData.get("trackFarm") === "on" ? parseOne(formData, "farm") : null;
+export async function parseAlliancesForm(formData: FormData): Promise<AlliancesParse> {
+  const v = await getTranslations("validation");
+  const main = parseOne(formData, "main", v);
+  const farm = formData.get("trackFarm") === "on" ? parseOne(formData, "farm", v) : null;
   const fieldErrors = { ...main.errors, ...farm?.errors };
   if (Object.keys(fieldErrors).length > 0 || !main.data) return { ok: false, fieldErrors };
   return { ok: true, main: main.data, farm: farm?.data ?? null };
@@ -49,14 +52,13 @@ export async function saveAlliances(
       prisma.event.count({ where: { scope: "farm" } }),
     ]);
     if (chiefs > 0 || events > 0) {
+      const t = await getTranslations("settings");
       const parts = [
-        chiefs > 0 ? `${chiefs} chief${chiefs === 1 ? "" : "s"}` : null,
-        events > 0 ? `${events} event${events === 1 ? "" : "s"}` : null,
-      ].filter(Boolean);
-      return {
-        ok: false,
-        error: `The farm alliance still has ${parts.join(" and ")}. Move or remove them first.`,
-      };
+        chiefs > 0 ? t("chiefCount", { count: chiefs, amount: String(chiefs) }) : null,
+        events > 0 ? t("eventCount", { count: events, amount: String(events) }) : null,
+      ].filter((part) => part !== null);
+      const list = new Intl.ListFormat(await getLocale(), { type: "conjunction" }).format(parts);
+      return { ok: false, error: t("farmInUse", { parts: list }) };
     }
   }
 

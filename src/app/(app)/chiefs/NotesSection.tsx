@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { TextAreaField } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { didSucceed, initialFormState } from "@/app/_shared/forms/formState";
@@ -21,6 +22,7 @@ export interface NoteView {
 }
 
 function AddNoteForm({ chiefId }: { chiefId: string }) {
+  const t = useTranslations("chiefs.notes");
   const [state, formAction] = useActionState(addNote, initialFormState);
   return (
     <form
@@ -30,20 +32,22 @@ function AddNoteForm({ chiefId }: { chiefId: string }) {
       <input type="hidden" name="chiefId" value={chiefId} />
       <TextAreaField
         name="text"
-        label="Add a note"
-        placeholder="Visible to leadership only"
+        label={t("addLabel")}
+        placeholder={t("placeholder")}
         state={state}
       />
       {state.error && <Alert severity="error">{state.error}</Alert>}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs text-muted">Saved with your name and the date.</span>
-        <SubmitButton>Add note</SubmitButton>
+        <span className="text-xs text-muted">{t("savedWith")}</span>
+        <SubmitButton>{t("addButton")}</SubmitButton>
       </div>
     </form>
   );
 }
 
 function EditNoteDialog({ note, onClose }: { note: NoteView; onClose: () => void }) {
+  const t = useTranslations("chiefs.notes");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState(updateNote, initialFormState);
   useEffect(() => {
     if (didSucceed(state)) onClose();
@@ -54,13 +58,13 @@ function EditNoteDialog({ note, onClose }: { note: NoteView; onClose: () => void
       <form action={formAction} className="flex flex-col gap-4 p-6">
         <input type="hidden" name="noteId" value={note.id} />
         <h2 id="edit-note-title" className="text-xl font-semibold">
-          Edit note
+          {t("editTitle")}
         </h2>
-        <TextAreaField name="text" label="Note" initialValue={note.text} state={state} />
+        <TextAreaField name="text" label={t("noteLabel")} initialValue={note.text} state={state} />
         {state.error && <Alert severity="error">{state.error}</Alert>}
         <div className="flex justify-end gap-2">
-          <Button onClick={onClose}>Cancel</Button>
-          <SubmitButton>Save note</SubmitButton>
+          <Button onClick={onClose}>{common("cancel")}</Button>
+          <SubmitButton>{t("saveNote")}</SubmitButton>
         </div>
       </form>
     </Dialog>
@@ -68,6 +72,8 @@ function EditNoteDialog({ note, onClose }: { note: NoteView; onClose: () => void
 }
 
 function DeleteNoteDialog({ note, onClose }: { note: NoteView; onClose: () => void }) {
+  const t = useTranslations("chiefs.notes");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState(deleteNote, initialFormState);
   useEffect(() => {
     if (didSucceed(state)) onClose();
@@ -78,13 +84,13 @@ function DeleteNoteDialog({ note, onClose }: { note: NoteView; onClose: () => vo
       <form action={formAction} className="flex flex-col gap-4 p-6">
         <input type="hidden" name="noteId" value={note.id} />
         <h2 id="delete-note-title" className="text-xl font-semibold">
-          Delete this note?
+          {t("deleteTitle")}
         </h2>
-        <p className="text-sm text-muted">This cannot be undone.</p>
+        <p className="text-sm text-muted">{t("cannotUndo")}</p>
         {state.error && <Alert severity="error">{state.error}</Alert>}
         <div className="flex justify-end gap-2">
-          <Button onClick={onClose}>Cancel</Button>
-          <SubmitButton variant="danger">Delete note</SubmitButton>
+          <Button onClick={onClose}>{common("cancel")}</Button>
+          <SubmitButton variant="danger">{t("deleteButton")}</SubmitButton>
         </div>
       </form>
     </Dialog>
@@ -100,20 +106,18 @@ export function NotesSection({
   notes: NoteView[];
   isSiteAdmin: boolean;
 }) {
+  const t = useTranslations("chiefs.notes");
+  const common = useTranslations("common");
   const [editing, setEditing] = useState<NoteView | null>(null);
   const [deleting, setDeleting] = useState<NoteView | null>(null);
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">Notes</h2>
-      <p className="-mt-1 text-sm text-muted">
-        {isSiteAdmin
-          ? "You are a site admin, so you can edit or delete any note."
-          : "You can edit or delete only the notes you added."}
-      </p>
+      <h2 className="text-lg font-semibold">{t("title")}</h2>
+      <p className="-mt-1 text-sm text-muted">{isSiteAdmin ? t("adminHint") : t("memberHint")}</p>
       <AddNoteForm chiefId={chiefId} />
       {notes.length === 0 ? (
-        <p className="text-muted">No notes yet.</p>
+        <p className="text-muted">{t("empty")}</p>
       ) : (
         <Panel as="ul" className="m-0 list-none p-0">
           {notes.map((note) => (
@@ -125,20 +129,20 @@ export function NotesSection({
               </div>
               <p className="mt-1.5 [overflow-wrap:anywhere] whitespace-pre-wrap">{note.text}</p>
               {note.canEdit && (
-                <div className="mt-1 -ml-3 flex gap-1">
+                <div className="-ms-3 mt-1 flex gap-1">
                   <Button
                     variant="text"
                     onClick={() => setEditing(note)}
-                    aria-label={`Edit note from ${note.when}`}
+                    aria-label={t("editAria", { when: note.when })}
                   >
-                    Edit
+                    {common("edit")}
                   </Button>
                   <Button
                     variant="textDanger"
                     onClick={() => setDeleting(note)}
-                    aria-label={`Delete note from ${note.when}`}
+                    aria-label={t("deleteAria", { when: note.when })}
                   >
-                    Delete
+                    {common("delete")}
                   </Button>
                 </div>
               )}

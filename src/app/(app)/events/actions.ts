@@ -2,13 +2,14 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { requireUser } from "@/lib/auth/guards";
 import { chiefsInScope } from "@/lib/events/queries";
 import {
-  eventNameSchema,
-  eventScopeSchema,
+  createEventNameSchema,
+  createEventScopeSchema,
   parseSlotRows,
   participationSchema,
 } from "@/lib/events/schemas";
@@ -24,9 +25,13 @@ function slotRowsFrom(formData: FormData) {
 }
 
 async function validateEvent(formData: FormData) {
-  const name = eventNameSchema.safeParse(formData.get("name") ?? "");
-  const scope = eventScopeSchema.safeParse(formData.get("scope") ?? "");
-  const slots = parseSlotRows(slotRowsFrom(formData));
+  const [t, v] = await Promise.all([
+    getTranslations("events.errors"),
+    getTranslations("validation"),
+  ]);
+  const name = createEventNameSchema(v).safeParse(formData.get("name") ?? "");
+  const scope = createEventScopeSchema(v).safeParse(formData.get("scope") ?? "");
+  const slots = parseSlotRows(slotRowsFrom(formData), v);
 
   const fieldErrors: Record<string, string> = {};
   if (!name.success) fieldErrors.name = name.error.issues[0].message;
@@ -43,7 +48,7 @@ async function validateEvent(formData: FormData) {
   const hasFarmAlliance = (await prisma.alliance.count({ where: { kind: "farm" } })) > 0;
   if (scope.data !== "main" && !hasFarmAlliance) {
     return {
-      failure: { fieldErrors: { scope: "No farm alliance is set up" } } satisfies FormState,
+      failure: { fieldErrors: { scope: t("noFarmAlliance") } } satisfies FormState,
     };
   }
   return { data: { name: name.data, scope: scope.data, slots: slots.slots } };
@@ -73,11 +78,12 @@ export async function createEvent(_prev: FormState, formData: FormData): Promise
 
 export async function updateEvent(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireUser();
+  const t = await getTranslations("events.errors");
   const id = uuid.safeParse(formData.get("id"));
   const existing = id.success
     ? await prisma.event.findUnique({ where: { id: id.data }, include: { slots: true } })
     : null;
-  if (!existing) return { error: "This event no longer exists." };
+  if (!existing) return { error: t("gone") };
 
   const result = await validateEvent(formData);
   if (result.failure) return result.failure;
@@ -85,7 +91,7 @@ export async function updateEvent(_prev: FormState, formData: FormData): Promise
 
   const existingIds = new Set(existing.slots.map((slot) => slot.id));
   if (slots.some((slot) => slot.id && !existingIds.has(slot.id))) {
-    return { error: "The time slots changed while you were editing. Close this and try again." };
+    return { error: t("slotsChanged") };
   }
   const keptIds = slots.flatMap((slot) => (slot.id ? [slot.id] : []));
 
@@ -128,11 +134,12 @@ export async function deleteEvent(formData: FormData): Promise<void> {
 
 export async function saveAssignments(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireUser();
+  const t = await getTranslations("events.errors");
   const id = uuid.safeParse(formData.get("eventId"));
   const event = id.success
     ? await prisma.event.findUnique({ where: { id: id.data }, include: { slots: true } })
     : null;
-  if (!event) return { error: "This event no longer exists." };
+  if (!event) return { error: t("gone") };
 
   const chiefs = await prisma.chief.findMany({
     where: chiefsInScope(event.scope),
@@ -149,7 +156,7 @@ export async function saveAssignments(_prev: FormState, formData: FormData): Pro
       (slotValue !== "" && !slotIds.has(slotValue)) ||
       (participation && !participation.success)
     ) {
-      return { error: "Something changed while you were editing. Reload the page and try again." };
+      return { error: t("somethingChanged") };
     }
     if (slotValue !== "" || participation) {
       rows.push({

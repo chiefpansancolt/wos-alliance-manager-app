@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { clearFailedSignIns, isLockedOut, recordFailedSignIn } from "@/lib/auth/loginLimiter";
 import { clearPendingTwoFactor, getPendingTwoFactor } from "@/lib/auth/pendingTwoFactor";
@@ -10,8 +11,6 @@ import { createSession } from "@/lib/auth/session";
 import { verifyTotpToken } from "@/lib/auth/totp";
 import { decrypt } from "@/lib/crypto";
 import { prisma } from "@/lib/prisma";
-
-const INVALID_CODE = "That code is not valid. Try again, or use a recovery code.";
 
 async function claimRecoveryCode(userId: string, code: string): Promise<boolean> {
   const claimed = await prisma.recoveryCode.updateMany({
@@ -47,10 +46,11 @@ async function claimAuthenticatorCode(
 export async function verifyTwoFactor(_prev: FormState, formData: FormData): Promise<FormState> {
   const pending = await getPendingTwoFactor();
   if (!pending) redirect("/login");
+  const t = await getTranslations("auth");
 
   const limiterKey = `2fa:${pending.userId}`;
   if (await isLockedOut(limiterKey)) {
-    return { error: "Too many failed attempts. Try again in 15 minutes." };
+    return { error: t("lockedOut") };
   }
 
   const code = String(formData.get("code") ?? "").trim();
@@ -64,7 +64,7 @@ export async function verifyTwoFactor(_prev: FormState, formData: FormData): Pro
       : await claimAuthenticatorCode(user, code));
   if (!valid) {
     await recordFailedSignIn(limiterKey);
-    return { error: INVALID_CODE };
+    return { error: t("invalidCode") };
   }
 
   await clearFailedSignIns(limiterKey);

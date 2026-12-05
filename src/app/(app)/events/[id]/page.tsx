@@ -1,10 +1,13 @@
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { LinkButton, TextLink } from "@/app/_shared/ui/Button";
 import { Chip } from "@/app/_shared/ui/Chip";
+import { BackArrowIcon } from "@/app/_shared/ui/icons";
 import { Panel } from "@/app/_shared/ui/Panel";
+import { titleWithProductName } from "@/lib/brand";
 import { listAllianceKinds } from "@/lib/chiefs/queries";
 import { AllianceChip } from "../../chiefs/chips";
-import { PARTICIPATION_LABELS, PARTICIPATION_LEVELS, SCOPE_LABELS } from "@/lib/events/labels";
+import { PARTICIPATION_LEVELS } from "@/lib/events/labels";
 import { getEventWithChiefs } from "@/lib/events/queries";
 import { rankSlots, topSlot } from "@/lib/events/slots";
 import { formatTimeOfDay } from "@/lib/events/time";
@@ -14,17 +17,26 @@ import { DeleteEventButton } from "./DeleteEventButton";
 import { EditEventButton } from "./EditEventButton";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  const data = await getEventWithChiefs((await params).id);
-  return { title: `${data?.event.name ?? "Event"} | Alliance Tracker` };
+  const [t, data] = await Promise.all([
+    getTranslations("events.detail"),
+    getEventWithChiefs((await params).id),
+  ]);
+  return { title: titleWithProductName(data?.event.name ?? t("fallbackTitle")) };
 }
 
 const PREVIEW_COUNT = 8;
 
 export default async function EventBreakdownPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+  const [t, common, labels, { id }] = await Promise.all([
+    getTranslations("events.detail"),
+    getTranslations("common"),
+    getTranslations("labels"),
+    params,
+  ]);
   const data = await getEventWithChiefs(id);
   if (!data) notFound();
   const { event, chiefs } = data;
+  const deleteText = await getTranslations("events.delete");
   const hasFarmAlliance = (await listAllianceKinds()).includes("farm");
 
   const slotLabel = new Map(event.slots.map((slot) => [slot.id, formatTimeOfDay(slot.minutes)]));
@@ -36,17 +48,20 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
   const countOf = (level: string) => chiefs.filter((chief) => chief.participation === level).length;
 
   const stats = [
-    { label: "Chiefs assigned", value: `${assigned.length} / ${chiefs.length}` },
+    {
+      label: (await getTranslations("events.table"))("assigned"),
+      value: `${assigned.length} / ${chiefs.length}`,
+    },
     ...PARTICIPATION_LEVELS.map((level) => ({
-      label: PARTICIPATION_LABELS[level],
+      label: labels(`participation.${level}`),
       value: String(countOf(level)),
     })),
   ];
 
   return (
     <div className="flex flex-col gap-5">
-      <TextLink href="/events" className="self-start text-sm">
-        &larr; Events
+      <TextLink href="/events" className="inline-flex items-center gap-1.5 self-start text-sm">
+        <BackArrowIcon className="size-4" /> {t("back")}
       </TextLink>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -55,8 +70,7 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
             <ScopeChip scope={event.scope} />
           </div>
           <p className="mt-1 max-w-3xl text-muted">
-            {SCOPE_LABELS[event.scope]}. Times logged from the in-game vote; chiefs are linked by
-            hand. Participation shows how often each chief takes part in this event.
+            {t("description", { scope: labels(`scope.${event.scope}`) })}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -75,7 +89,7 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
           />
           <CopyUnassignedButton names={unassignedNames} />
           <LinkButton href={`/events/${event.id}/assign`} variant="primary">
-            Assign chiefs
+            {t("assignChiefs")}
           </LinkButton>
         </div>
       </div>
@@ -90,7 +104,7 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
       </div>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">Chiefs by time slot</h2>
+        <h2 className="text-lg font-semibold">{t("bySlot")}</h2>
         <div className="grid gap-3 lg:grid-cols-2 xl:grid-cols-3">
           {ranked.map((slot) => {
             const inSlot = assigned.filter((chief) => chief.slotId === slot.id);
@@ -100,9 +114,13 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
             return (
               <Panel key={slot.id} className="flex flex-col gap-3 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-base font-semibold">{formatTimeOfDay(slot.minutes)} UTC</h3>
+                  <h3 className="text-base font-semibold">
+                    {common("utcTime", { time: formatTimeOfDay(slot.minutes) })}
+                  </h3>
                   {top?.id === slot.id && (
-                    <Chip className="border-primary bg-primary text-on-primary">Top time</Chip>
+                    <Chip className="border-primary bg-primary text-on-primary">
+                      {t("topTime")}
+                    </Chip>
                   )}
                 </div>
                 {slot.votes !== null && (
@@ -111,11 +129,15 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
                   </div>
                 )}
                 <p className="text-[13px] text-muted">
-                  {slot.votes !== null && `${slot.votes} in-game votes · `}
-                  {inSlot.length} chief{inSlot.length === 1 ? "" : "s"} assigned
+                  {[
+                    slot.votes !== null ? t("inGameVotes", { votes: slot.votes }) : null,
+                    t("chiefsAssigned", { count: inSlot.length, amount: String(inSlot.length) }),
+                  ]
+                    .filter((part) => part !== null)
+                    .join(" · ")}
                 </p>
                 {inSlot.length === 0 ? (
-                  <p className="text-sm text-muted">No chiefs linked to this time yet.</p>
+                  <p className="text-sm text-muted">{t("noneInSlot")}</p>
                 ) : (
                   <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                     {shown.map((chief) => (
@@ -129,7 +151,7 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
                 {rest.length > 0 && (
                   <details className="text-sm">
                     <summary className="min-h-11 cursor-pointer py-3 text-link">
-                      + {rest.length} more
+                      {t("more", { count: rest.length })}
                     </summary>
                     <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                       {rest.map((chief) => (
@@ -148,24 +170,22 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">All chiefs for this event</h2>
+        <h2 className="text-lg font-semibold">{t("allChiefs")}</h2>
         {chiefs.length === 0 ? (
-          <p className="text-muted">
-            No chiefs apply to this event yet. Add chiefs to the roster first.
-          </p>
+          <p className="text-muted">{t("noChiefs")}</p>
         ) : (
           <>
-            <Panel className="hidden overflow-x-auto md:block">
+            <Panel className="relative hidden overflow-x-auto md:block">
               <table className="w-full min-w-[760px] border-collapse text-sm">
                 <thead>
                   <tr className="bg-subtle">
-                    {["Chief", "Alliance", "Assigned time", "Takes part"].map((header) => (
+                    {(["chief", "alliance", "assignedTime", "takesPart"] as const).map((header) => (
                       <th
                         key={header}
                         scope="col"
                         className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
                       >
-                        {header}
+                        {t(`columns.${header}`)}
                       </th>
                     ))}
                   </tr>
@@ -182,7 +202,7 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
                         <AllianceChip kind={chief.alliance} />
                       </td>
                       <td className="border-b border-line px-3 py-3">
-                        {chief.slotId ? slotLabel.get(chief.slotId) : "Unassigned"}
+                        {chief.slotId ? slotLabel.get(chief.slotId) : common("unassigned")}
                       </td>
                       <td className="border-b border-line px-3 py-3">
                         <ParticipationChip level={chief.participation} />
@@ -205,7 +225,7 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
                     </TextLink>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
-                    {chief.slotId ? slotLabel.get(chief.slotId) : "Unassigned"}
+                    {chief.slotId ? slotLabel.get(chief.slotId) : common("unassigned")}
                     <ParticipationChip level={chief.participation} />
                   </div>
                 </Panel>
@@ -217,8 +237,8 @@ export default async function EventBreakdownPage({ params }: { params: Promise<{
 
       <Panel as="section" className="flex flex-wrap items-center justify-between gap-3 p-4">
         <div>
-          <h2 className="text-base font-semibold">Remove this event</h2>
-          <p className="text-sm text-muted">Deletes the event, its times, and every chief link.</p>
+          <h2 className="text-base font-semibold">{deleteText("sectionTitle")}</h2>
+          <p className="text-sm text-muted">{deleteText("sectionBody")}</p>
         </div>
         <DeleteEventButton eventId={event.id} name={event.name} />
       </Panel>

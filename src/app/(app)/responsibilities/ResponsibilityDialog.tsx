@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { Field, TextAreaField } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { didSucceed, initialFormState } from "@/app/_shared/forms/formState";
@@ -34,6 +35,8 @@ interface DialogProps {
 }
 
 function ResponsibilityForm({ item, leaders, onClose, onDelete }: DialogProps) {
+  const t = useTranslations("responsibilities");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState(saveResponsibility, initialFormState);
   useEffect(() => {
     if (didSucceed(state)) onClose();
@@ -45,11 +48,11 @@ function ResponsibilityForm({ item, leaders, onClose, onDelete }: DialogProps) {
       {item && <input type="hidden" name="id" value={item.id} />}
       <div className="flex items-center justify-between">
         <h2 id="responsibility-title" className="text-xl font-semibold">
-          {item ? "Edit responsibility" : "Add responsibility"}
+          {item ? t("dialog.editTitle") : t("dialog.addTitle")}
         </h2>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={common("close")}
           onClick={onClose}
           className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-line hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"
         >
@@ -58,23 +61,23 @@ function ResponsibilityForm({ item, leaders, onClose, onDelete }: DialogProps) {
       </div>
       <Field
         name="name"
-        label="Name"
-        placeholder="e.g. Recruitment"
+        label={t("dialog.name")}
+        placeholder={t("dialog.namePlaceholder")}
         initialValue={item?.name}
         state={state}
         required
       />
       <TextAreaField
         name="description"
-        label="Description"
+        label={t("dialog.description")}
         initialValue={item?.description}
         state={state}
       />
       <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className={`${LABEL_CLASS} mb-0.5 p-0`}>Assigned leaders</legend>
-        <p className="mb-1 text-xs text-muted">Only R5 and R4 chiefs can be assigned.</p>
+        <legend className={`${LABEL_CLASS} mb-0.5 p-0`}>{t("dialog.assignedLeaders")}</legend>
+        <p className="mb-1 text-xs text-muted">{t("dialog.leadersOnly")}</p>
         {leaders.length === 0 ? (
-          <p className="text-sm text-muted">No R5 or R4 chiefs yet. Add them on the Chiefs page.</p>
+          <p className="text-sm text-muted">{t("noLeaders")}</p>
         ) : (
           <div className="max-h-64 overflow-y-auto">
             {leaders.map((leader) => (
@@ -98,12 +101,12 @@ function ResponsibilityForm({ item, leaders, onClose, onDelete }: DialogProps) {
       <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3.5">
         {item && (
           <Button variant="danger" onClick={() => onDelete(item)}>
-            Delete
+            {common("delete")}
           </Button>
         )}
         <span className="flex-1" />
-        <Button onClick={onClose}>Cancel</Button>
-        <SubmitButton>Save</SubmitButton>
+        <Button onClick={onClose}>{common("cancel")}</Button>
+        <SubmitButton>{common("save")}</SubmitButton>
       </div>
     </form>
   );

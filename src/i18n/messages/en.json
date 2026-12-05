@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "Back",
+    "adminOnlyLabel": "Admin only.",
+    "adminOnlyBody": "Other leadership cannot see or open this page.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "utcTime": "{time} UTC",
+    "unassigned": "Unassigned",
+    "done": "Done"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "Chiefs",
+      "events": "Events",
+      "responsibilities": "Responsibilities",
+      "settings": "Alliances & settings",
+      "leadership": "Leadership access",
+      "email": "Email"
+    },
+    "adminOnlyHeading": "ADMIN ONLY",
+    "mainNavigation": "Main",
+    "viewing": "Viewing",
+    "viewingHeading": "VIEWING",
+    "viewingOptions": {
+      "both": "Both",
+      "main": "Main",
+      "farm": "Farm"
+    },
+    "accountSettings": "Account settings",
+    "siteAdmin": "Site admin",
+    "signOut": "Sign out",
+    "openMenu": "Open menu",
+    "menu": "Menu"
+  },
+  "allianceFields": {
+    "name": "Alliance name",
+    "tag": "Tag",
+    "tagPlaceholder": "e.g. ABC",
+    "server": "State / server",
+    "serverPlaceholder": "Number"
+  },
+  "smtp": {
+    "host": "SMTP host",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "Port",
+    "portPlaceholder": "587",
+    "username": "Username",
+    "usernamePlaceholder": "you@example.com",
+    "password": "Password",
+    "keepPassword": "Leave blank to keep the saved password.",
+    "fromName": "From name",
+    "fromNamePlaceholder": "Alliance Leader",
+    "fromAddress": "From address",
+    "fromAddressPlaceholder": "you@example.com",
+    "sending": "Sending...",
+    "sendTest": "Send test email"
+  },
+  "validation": {
+    "enterIdentifier": "Enter your username or email",
+    "enterPassword": "Enter your password",
+    "enterCurrentPassword": "Enter your current password",
+    "fieldRequired": "{field} is required",
+    "fieldTooLong": "{field} must be at most {max} characters",
+    "fields": {
+      "displayName": "Display name",
+      "allianceName": "Alliance name",
+      "tag": "Tag",
+      "smtpHost": "SMTP host",
+      "fromName": "From name",
+      "chiefName": "Chief name",
+      "eventName": "Event name",
+      "name": "Name"
+    },
+    "atMost": "At most {max} characters",
+    "atLeast": "At least {min} characters",
+    "passwordTooLong": "Password must be at most {max} characters",
+    "passwordsDoNotMatch": "Passwords do not match",
+    "usernameFormat": "Use 3 to 32 letters, numbers, dots, dashes, or underscores",
+    "invalidEmail": "Enter a valid email address",
+    "publicUrl": "Enter a full address starting with http or https",
+    "chooseYourRank": "Choose your rank",
+    "chooseRank": "Choose a rank",
+    "enterStateNumber": "Enter a state number",
+    "wholeNumber": "Enter a whole number",
+    "validStateNumber": "Enter a valid state number",
+    "enterPort": "Enter a port",
+    "portRange": "Enter a port between 1 and 65535",
+    "enterPower": "Enter a power level",
+    "powerFormat": "Enter a number such as 312000000 or 312M",
+    "gameIdFormat": "Use the numeric ID from the game profile",
+    "chooseRLevel": "Choose an R level",
+    "chooseFurnaceLevel": "Choose a furnace level",
+    "chooseRegion": "Choose a region",
+    "chooseAlliance": "Choose an alliance",
+    "chooseAccountType": "Choose an account type",
+    "chooseMainChief": "Choose a main chief",
+    "chooseMainForFarm": "Choose the main chief this farm account belongs to",
+    "chooseStatus": "Choose a status",
+    "writeNoteFirst": "Write a note first",
+    "noteTooLong": "Notes can be at most {max} characters",
+    "chooseEventScope": "Choose who this event applies to",
+    "slotTime": "Time slot {number}: use a 24-hour UTC time such as 20:00.",
+    "slotDuplicate": "Time slot {number}: {time} is already listed.",
+    "slotVotes": "Time slot {number}: votes must be a whole number.",
+    "needSlot": "Add at least one time slot.",
+    "chooseAlliances": "Choose at least one alliance",
+    "chooseExpiry": "Choose how long the link lasts",
+    "enterCode": "Enter the 6-digit code from your app",
+    "discordTooLong": "The link is too long",
+    "discordFullLink": "Enter a full link, such as https://discord.gg/yourcode",
+    "discordHost": "Use an https link from discord.gg or discord.com",
+    "logoChoose": "Choose an image first.",
+    "logoTooBig": "The image is larger than 1 MB.",
+    "logoType": "Use a PNG, JPG, or SVG image.",
+    "logoScripts": "SVG files with scripts or embedded content are not allowed.",
+    "fillEmailFirst": "Fill in the email settings above before sending a test."
+  },
+  "mail": {
+    "notSetUp": "Email is not set up yet.",
+    "sendFailed": "Could not send the email",
+    "testSubject": "Alliance Tracker test email",
+    "testBody": "This is a test email from Alliance Tracker. Your email settings work.",
+    "inviteSubject": "You are invited to join Alliance Tracker",
+    "greeting": "Hi {name},",
+    "inviteIntro": "{invitedBy} invited you to join the Alliance Tracker leadership team as {rank}.",
+    "inviteCreate": "Create your account with this link:",
+    "inviteExpiry": "The link works once and expires on {date}.",
+    "resetSubject": "Reset your Alliance Tracker password",
+    "resetIntro": "{requestedBy} sent you a link to set a new Alliance Tracker password:",
+    "resetExpiry": "The link works once and expires in {hours, plural, one {{amount} hour} other {{amount} hours}}.",
+    "resetNote": "Your current password keeps working until you use the link. If you did not expect this email, you can ignore it."
+  },
+  "settings": {
+    "farmInUse": "The farm alliance still has {parts}. Move or remove them first.",
+    "chiefCount": "{count, plural, one {{amount} chief} other {{amount} chiefs}}",
+    "eventCount": "{count, plural, one {{amount} event} other {{amount} events}}",
+    "testSent": "Test email sent to {to}.",
+    "title": "Alliances & settings",
+    "description": "Track up to two alliances at once, usually a main and a farm alliance.",
+    "logo": {
+      "title": "Site logo",
+      "hint": "Shown in the top left of every page. Leave it empty to use the default mark.",
+      "preview": "PREVIEW",
+      "dropTitle": "Drop an image here",
+      "orChoose": "or choose a file",
+      "formats": "PNG, JPG or SVG. Square works best, up to 1 MB.",
+      "inputAria": "Logo image",
+      "saved": "Logo saved.",
+      "upload": "Upload image",
+      "save": "Save logo",
+      "remove": "Remove logo",
+      "adminOnly": "Only the site admin can change the logo."
+    },
+    "discord": {
+      "title": "Discord invite link",
+      "body": "Store the invite link for your alliance Discord so any leader can copy it and share it.",
+      "label": "Invite link",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Could not copy. Copy it by hand.",
+      "saved": "Discord link saved.",
+      "adminOnly": "Only the site admin can change this link."
+    },
+    "alliances": {
+      "trackFarm": "Also track a farm alliance",
+      "saved": "Alliances saved.",
+      "save": "Save alliances",
+      "adminOnly": "Only the site admin can change the alliances."
+    }
+  },
+  "auth": {
+    "invalidCredentials": "Invalid username or password.",
+    "lockedOut": "Too many failed attempts. Try again in 15 minutes.",
+    "invalidCode": "That code is not valid. Try again, or use a recovery code."
+  },
+  "setup": {
+    "databaseNotReady": "The database is not ready. Fix the status above, then reload this page.",
+    "passwordRequired": "Password is required",
+    "headerLabel": "First-time setup",
+    "steps": {
+      "database": "Database",
+      "admin": "Admin account",
+      "alliances": "Alliances",
+      "email": "Email",
+      "finish": "Finish"
+    },
+    "database": {
+      "title": "Welcome. Let us set up your server.",
+      "description": "This runs once, before anyone has signed in. It takes a few minutes.",
+      "connection": "Postgres database connection",
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "tables": "Tables created",
+      "done": "Done",
+      "notReady": "Not ready",
+      "unreachable": "The server cannot reach Postgres. Check DATABASE_URL in the server settings, then reload this page.",
+      "needsMigration": "Postgres is reachable but the tables do not exist yet. Run the database migrations, then reload this page.",
+      "fromSettings": "The database connection comes from the server settings, not from this page.",
+      "publicUrl": "Public address of this site",
+      "publicUrlPlaceholder": "https://your-domain",
+      "publicUrlHelp": "Used for the sign-up links you send out.",
+      "continue": "Continue"
+    },
+    "admin": {
+      "title": "Create the site admin account",
+      "description": "The admin manages email and leadership access. The admin can be any rank.",
+      "username": "Username",
+      "displayName": "Display name",
+      "displayNamePlaceholder": "Name shown to other leadership",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "emailHelp": "Used to sign in and reset your password.",
+      "password": "Password",
+      "keepPassword": "Leave blank to keep the current password.",
+      "passwordHelp": "At least {min} characters.",
+      "confirmPassword": "Confirm password",
+      "rank": "Your alliance rank",
+      "continue": "Continue"
+    },
+    "alliances": {
+      "title": "Set up your alliances",
+      "description": "Track up to two alliances together, usually a main and a farm alliance.",
+      "main": "Main alliance",
+      "farm": "Farm alliance (optional)",
+      "trackFarm": "Also track a farm alliance",
+      "continue": "Continue"
+    },
+    "email": {
+      "title": "Connect your email (optional)",
+      "description": "Invites are sent from your own mailbox. You can skip this and set it up later under Email, which only the admin can open.",
+      "skip": "Skip for now",
+      "continue": "Continue"
+    },
+    "finish": {
+      "title": "Review and finish",
+      "description": "You can change everything here later from settings.",
+      "database": "Database",
+      "databaseValue": "Connected",
+      "admin": "Site admin ({rank})",
+      "alliances": "Alliances",
+      "mainAndFarm": "Main + Farm",
+      "mainOnly": "Main only",
+      "email": "Email",
+      "emailConfigured": "Configured",
+      "emailSkipped": "Skipped for now",
+      "next": "Next: add your chiefs, then invite other leadership.",
+      "submit": "Finish setup"
+    }
+  },
+  "invite": {
+    "invalidLink": "This invite link is no longer valid. Ask the alliance leader for a new one.",
+    "accountExists": "An account with this email already exists.",
+    "r5Exists": "There is already an R5. Ask the alliance leader for a new invite.",
+    "changed": "Something changed while creating your account. Please try again.",
+    "linkInvalidTitle": "This link is invalid or has expired",
+    "linkInvalidBody": "Ask the alliance leader for a new invite link.",
+    "title": "Join the leadership team",
+    "introRank": "You were invited as <strong>{rank}</strong>.",
+    "introAccess": "You were invited as <strong>{rank}</strong> with access to {alliances, plural, one {the <strong>{names}</strong> alliance} other {the <strong>{names}</strong> alliances}}.",
+    "introNote": "Rank and access are set by your invite.",
+    "email": "Email",
+    "emailLocked": "Locked to the invited address",
+    "displayName": "Display name",
+    "password": "Password",
+    "passwordHelp": "At least {min} characters.",
+    "confirmPassword": "Confirm password",
+    "submit": "Create account"
+  },
+  "reset": {
+    "invalidLink": "This reset link is no longer valid. Ask the site admin to send a new one.",
+    "title": "Set a new password",
+    "intro": "For <strong>{name}</strong>. You will be signed out everywhere and asked to sign in again.",
+    "linkInvalidTitle": "This link is invalid or has expired",
+    "linkInvalidBody": "Ask the site admin to send you a new reset email.",
+    "newPassword": "New password",
+    "passwordHelp": "At least {min} characters.",
+    "confirmPassword": "Confirm new password",
+    "submit": "Set new password"
+  },
+  "account": {
+    "errors": {
+      "locked": "Too many wrong passwords. Try again in 15 minutes.",
+      "usernameInUse": "This username is already in use",
+      "emailInUse": "This email is already in use",
+      "currentPasswordWrong": "Current password is incorrect",
+      "passwordWrong": "Password is incorrect",
+      "twoFactorAlreadyOn": "Two-factor authentication is already on.",
+      "twoFactorNotOn": "Two-factor authentication is not on.",
+      "startAgain": "Start the setup again.",
+      "codeWrong": "That code is not right. Check the app and try again."
+    },
+    "title": "Account settings",
+    "description": "These settings only affect your own login.",
+    "profile": {
+      "title": "Profile",
+      "username": "Username",
+      "usernameHelp": "Used to sign in.",
+      "displayName": "Display name",
+      "displayNamePlaceholder": "Name shown to other leadership",
+      "displayNameHelp": "Shown on notes and assignments.",
+      "email": "Email",
+      "emailHelp": "Used for sign-in and password reset.",
+      "saved": "Profile saved.",
+      "save": "Save profile"
+    },
+    "password": {
+      "title": "Password",
+      "current": "Current password",
+      "new": "New password",
+      "help": "At least {min} characters.",
+      "confirm": "Confirm new password",
+      "saved": "Password updated. Your other devices were signed out.",
+      "update": "Update password"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "language": "Language",
+      "dateFormat": "Date format",
+      "numberFormat": "Number format",
+      "numberHelp": "Used for power and other numbers.",
+      "theme": "Theme",
+      "utcNote": "Event times always show as 24-hour UTC.",
+      "saved": "Preferences saved.",
+      "save": "Save preferences",
+      "themes": {
+        "system": "Match my device",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "dates": {
+        "iso": "YYYY-MM-DD (2026-12-04)",
+        "us": "MM/DD/YYYY (12/04/2026)",
+        "eu": "DD/MM/YYYY (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "enabled": "Enabled",
+      "notEnabled": "Not enabled",
+      "intro": "Ask for a code from an authenticator app each time you sign in, on top of your password.",
+      "newCodes": "Make new recovery codes",
+      "turnOff": "Turn off",
+      "codesLeft": "{count, plural, one {{amount} recovery code left.} other {{amount} recovery codes left.}}",
+      "setUp": "Set up authenticator app",
+      "codesAfter": "Recovery codes appear after you turn two-factor on.",
+      "codesIntro": "Each code works once if you lose your authenticator app. Save them somewhere safe. They are not shown again.",
+      "copyCodes": "Copy codes",
+      "copied": "Copied",
+      "download": "Download",
+      "savedCodes": "I have saved my codes",
+      "isOn": "Two-factor authentication is on",
+      "setupTitle": "Set up two-factor authentication",
+      "step1": "1. Scan with your authenticator app",
+      "qrAlt": "QR code for your authenticator app",
+      "cannotScan": "Cannot scan? Enter this key instead:",
+      "step2": "2. Enter the 6-digit code from the app",
+      "afterThis": "After this you will get one-time recovery codes. Save them somewhere safe.",
+      "verify": "Verify and enable",
+      "newCodesTitle": "New recovery codes",
+      "regenerateTitle": "Make new recovery codes",
+      "disableTitle": "Turn off two-factor authentication",
+      "regenerateBody": "Your old recovery codes stop working. Enter your password to continue.",
+      "disableBody": "You will only need your password to sign in. Enter your password to continue.",
+      "password": "Password",
+      "makeCodes": "Make new codes"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "Choose from the alliances that are set up",
+      "emailHasAccount": "Someone with this email already has an account",
+      "pendingInvite": "This email already has a pending invite. Revoke it first to send a new one",
+      "onlyOneR5": "Only one R5 is allowed, and {holder} holds it",
+      "siteNotSetUp": "The site is not set up yet.",
+      "cannotRemoveSelf": "You cannot remove your own access.",
+      "needOneAdmin": "There must be at least one site admin.",
+      "leaderGone": "This leader no longer exists.",
+      "resetSelf": "Change your own password on the Account page.",
+      "resetEmailFailed": "The email could not be sent ({error})."
+    },
+    "notices": {
+      "inviteCreated": "Invite link created.",
+      "inviteSent": "Invite sent to {email}.",
+      "emailFailedShare": "The email could not be sent ({error}). Share the link yourself."
+    },
+    "title": "Leadership access",
+    "description": "Only R5 and R4 sign in. There is one R5; the site admin can be any rank. Chiefs are tracked as records and never need an account.",
+    "invite": "+ Invite leadership",
+    "listTitle": "Leadership and invites",
+    "columns": {
+      "person": "Person",
+      "rank": "Rank",
+      "siteAdmin": "Site admin",
+      "manages": "Manages",
+      "expires": "Expires",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "you": "(you)",
+    "yes": "Yes",
+    "no": "No",
+    "status": {
+      "active": "Active",
+      "pending": "Pending",
+      "expired": "Expired"
+    },
+    "manages": "Manages {alliances}",
+    "expiresLabel": "Expires {when}",
+    "noAlliances": "None",
+    "expiry": {
+      "na": "n/a",
+      "expired": "expired",
+      "days": "{count, plural, one {in {amount} day} other {in {amount} days}}",
+      "hours": "{count, plural, one {in {amount} hour} other {in {amount} hours}}"
+    },
+    "resetPassword": "Reset password",
+    "setUpEmailFirst": "Set up email first",
+    "resetAria": "Reset password for {name}",
+    "revoke": "Revoke",
+    "revokeAria": "Revoke {target}",
+    "signUp": {
+      "title": "Leadership sign-up",
+      "body": "Sign-up is invite-only: a valid invite link is required, and each link works once.",
+      "defaultExpiry": "Default link expiry",
+      "startLength": "New invites start with this length.",
+      "saved": "Saved."
+    },
+    "days": "{count, plural, one {{amount} day} other {{amount} days}}",
+    "inviteDialog": {
+      "created": "Invite created",
+      "title": "Invite leadership",
+      "copyLink": "Copy link",
+      "email": "Email address",
+      "emailPlaceholder": "name@example.com",
+      "displayName": "Display name",
+      "displayNamePlaceholder": "Leader or officer name",
+      "rank": "Alliance rank",
+      "r5Taken": "R5 (taken)",
+      "r5TakenNote": "Only one R5 is allowed, and {holder} holds it. Free it up first to invite a new R5.",
+      "siteAdmin": "Site admin",
+      "siteAdminBody": "Can invite people and edit settings and email. Not tied to rank, so an R4 can be admin.",
+      "manages": "Alliances they can manage",
+      "linkExpires": "Link expires",
+      "sendByEmail": "Send by email",
+      "linkOnly": "Generate link only",
+      "emailReadyNote": "Emails go out through your own mailbox. Only leadership gets accounts.",
+      "emailNotReady": "Email is not set up yet, so you can only generate a link. <link>Set up email</link>.",
+      "oneUse": "Each link works once, because the email address is locked to the invite."
+    },
+    "resetDialog": {
+      "sentTitle": "Reset email sent",
+      "sentBody": "An email with a reset link was sent to {email}.",
+      "title": "Reset {name}'s password?",
+      "body": "This emails {email} a link to set a new password. The link works once and expires in {hours, plural, one {{amount} hour} other {{amount} hours}}. You will not see the link. Their current password keeps working until they use it.",
+      "send": "Send reset email"
+    },
+    "revokeDialog": {
+      "inviteTitle": "Revoke the invite for {email}?",
+      "userTitle": "Remove {name}'s access?",
+      "inviteBody": "The invite link stops working right away.",
+      "userBody": "They are signed out and can no longer sign in. Notes they wrote stay on the chief profiles.",
+      "revokeInvite": "Revoke invite",
+      "removeAccess": "Remove access"
+    },
+    "copy": {
+      "copied": "Copied",
+      "announceCopied": "Link copied",
+      "announceFailed": "Could not copy the link"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "This alliance is not set up",
+      "gameIdExists": "A chief with this ID already exists",
+      "chooseMainAccount": "Choose a main account",
+      "hasLinkedFarms": "This chief has linked farm accounts. Move or unlink them first.",
+      "chiefGone": "This chief no longer exists.",
+      "noteGone": "This note no longer exists.",
+      "editOwnNotes": "You can only edit notes you added.",
+      "deleteOwnNotes": "You can only delete notes you added."
+    },
+    "title": "Chiefs",
+    "description": "One list across both alliances, tagged by alliance. Leadership only: chiefs are records here, not users.",
+    "add": "+ Add chief",
+    "emptyFiltered": "No chiefs match these filters.",
+    "emptyNone": "No chiefs yet.",
+    "emptyFilteredHint": "Try removing a filter or searching for something else.",
+    "emptyNoneHint": "Add your first chief to start building the roster.",
+    "clearFilters": "Clear filters",
+    "showing": "Showing {from}-{to} of {total}",
+    "prev": "Prev",
+    "next": "Next",
+    "stats": {
+      "total": "Total chiefs",
+      "main": "Main accounts",
+      "farm": "Farm accounts",
+      "active": "Active status"
+    },
+    "toolbar": {
+      "searchLabel": "Search chiefs",
+      "searchPlaceholder": "Search by chief name or ID",
+      "filters": "Filters",
+      "activeCount": ", {count} active"
+    },
+    "table": {
+      "chief": "Chief",
+      "chiefId": "Chief ID",
+      "rLevel": "R level",
+      "alliance": "Alliance",
+      "account": "Account",
+      "furnace": "Furnace",
+      "power": "Power",
+      "region": "Region",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit",
+      "editAria": "Edit {name}",
+      "mainLabel": "Main:",
+      "unlinked": "Unlinked"
+    },
+    "filters": {
+      "title": "Filters",
+      "close": "Close filters",
+      "alliance": "Alliance",
+      "accountType": "Account type",
+      "rLevel": "R level",
+      "status": "Status",
+      "region": "Region",
+      "furnaceLevel": "Furnace level",
+      "from": "From",
+      "to": "To",
+      "any": "Any",
+      "power": "Power",
+      "min": "Min",
+      "max": "Max",
+      "minPlaceholder": "e.g. 100M",
+      "maxPlaceholder": "e.g. 500M",
+      "apply": "Apply filters",
+      "clearAll": "Clear all"
+    },
+    "form": {
+      "name": "Chief name",
+      "namePlaceholder": "In-game name",
+      "gameId": "Chief ID",
+      "gameIdPlaceholder": "In-game player ID",
+      "gameIdHelp": "Numeric ID shown in the game profile",
+      "rLevel": "R level",
+      "rLevelHelp": "Alliance rank",
+      "furnace": "Furnace level",
+      "furnaceHelp": "1-30, then FC1-FC10",
+      "power": "Power level",
+      "powerPlaceholder": "e.g. 120000000",
+      "powerHelp": "The full number, or a short form such as 312M",
+      "region": "Region",
+      "alliance": "Alliance",
+      "accountType": "Account type",
+      "linkedMain": "Linked main account",
+      "linkedMainHelp": "Required for a farm account. Shows on the roster as a link to the main.",
+      "selectMain": "Select main chief...",
+      "status": "Status",
+      "statusHelp": "How active this chief is. Used to filter the roster.",
+      "save": "Save chief",
+      "addingFarmTitle": "Adding a farm account?",
+      "addingFarmBody": "Set account type to Farm and pick its main. When type is Main, the linked main field is hidden.",
+      "linkedFarmsTitle": "Farm accounts linked to this chief",
+      "farmEntry": "{name} ({alliance})",
+      "noFarms": "No farm accounts linked yet.",
+      "addFarm": "+ Add farm account"
+    },
+    "pages": {
+      "addTitle": "Add chief",
+      "editTitle": "Edit chief",
+      "formDescription": "Alliance and account type are separate: a farm account can sit in either alliance.",
+      "backToChiefs": "Chiefs"
+    },
+    "profile": {
+      "fallbackTitle": "Chief",
+      "editChief": "Edit chief",
+      "profile": "Profile",
+      "chiefId": "Chief ID",
+      "rLevel": "R level",
+      "furnace": "Furnace",
+      "power": "Power",
+      "region": "Region",
+      "alliance": "Alliance",
+      "accountType": "Account type",
+      "status": "Status",
+      "linkedFarms": "LINKED FARM ACCOUNTS",
+      "mainAccount": "MAIN ACCOUNT",
+      "notLinked": "Not linked to a main account. Edit this chief to link one.",
+      "eventDetails": "Event details",
+      "noEvents": "Not linked to any events yet.",
+      "formerLeader": "Former leader"
+    },
+    "remove": {
+      "button": "Remove chief",
+      "title": "Remove {name}?",
+      "body": "This permanently deletes the chief, their event assignments and their notes.",
+      "farmNote": "Linked farm accounts ({names}) are kept but unlinked from this main.",
+      "irreversible": "This cannot be undone."
+    },
+    "notes": {
+      "title": "Notes",
+      "adminHint": "You are a site admin, so you can edit or delete any note.",
+      "memberHint": "You can edit or delete only the notes you added.",
+      "addLabel": "Add a note",
+      "placeholder": "Visible to leadership only",
+      "savedWith": "Saved with your name and the date.",
+      "addButton": "Add note",
+      "editTitle": "Edit note",
+      "noteLabel": "Note",
+      "saveNote": "Save note",
+      "deleteTitle": "Delete this note?",
+      "cannotUndo": "This cannot be undone.",
+      "deleteButton": "Delete note",
+      "empty": "No notes yet.",
+      "editAria": "Edit note from {when}",
+      "deleteAria": "Delete note from {when}"
+    },
+    "responsibilities": {
+      "title": "Responsibilities",
+      "dialogTitle": "Responsibilities for {name}",
+      "none": "There are no responsibilities yet. <link>Add one</link> first.",
+      "editAssignments": "Edit assignments",
+      "noneAssigned": "No responsibilities assigned.",
+      "leadersOnly": "Shown for R5 and R4 chiefs only."
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "This responsibility no longer exists.",
+      "nameExists": "A responsibility with this name already exists",
+      "chiefGone": "This chief no longer exists.",
+      "leadersOnly": "Only R5 and R4 chiefs can hold responsibilities."
+    },
+    "title": "Responsibilities",
+    "description": "Define what each leader owns, then assign R5 and R4 chiefs to it. Any R5 or R4 can edit.",
+    "add": "+ Add responsibility",
+    "byResponsibility": "By responsibility",
+    "byLeader": "By leader",
+    "emptyTitle": "No responsibilities yet.",
+    "emptyBody": "Add one, such as Recruitment or Rally calls, then assign leaders to it.",
+    "columns": {
+      "responsibility": "Responsibility",
+      "description": "Description",
+      "assignedTo": "Assigned to",
+      "actions": "Actions"
+    },
+    "editAria": "Edit {name}",
+    "noLeaders": "No R5 or R4 chiefs yet. Add them on the Chiefs page.",
+    "count": "{count, plural, one {{amount} responsibility} other {{amount} responsibilities}}",
+    "dialog": {
+      "addTitle": "Add responsibility",
+      "editTitle": "Edit responsibility",
+      "name": "Name",
+      "namePlaceholder": "e.g. Recruitment",
+      "description": "Description",
+      "assignedLeaders": "Assigned leaders",
+      "leadersOnly": "Only R5 and R4 chiefs can be assigned."
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "body": "This removes the responsibility and its assignments from every leader, including their chief profiles. This cannot be undone."
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "This event no longer exists.",
+      "noFarmAlliance": "No farm alliance is set up",
+      "slotsChanged": "The time slots changed while you were editing. Close this and try again.",
+      "somethingChanged": "Something changed while you were editing. Reload the page and try again."
+    },
+    "title": "Events",
+    "description": "The events your alliance runs and the times members can attend them. Log the top times from the game, then link chiefs to the time that works for them. Times are 24-hour UTC.",
+    "emptyTitle": "No events yet.",
+    "emptyBody": "Add your first event, then log the times from the in-game vote.",
+    "slotCount": "{count, plural, one {{amount} time slot} other {{amount} time slots}}",
+    "table": {
+      "event": "Event",
+      "alliance": "Alliance",
+      "logged": "Logged times (UTC)",
+      "assigned": "Chiefs assigned",
+      "regular": "Regular participants"
+    },
+    "new": {
+      "button": "+ New event",
+      "title": "New event",
+      "afterSaving": "After saving, link chiefs to the time they picked.",
+      "create": "Create event"
+    },
+    "edit": {
+      "button": "Edit event",
+      "title": "Edit event",
+      "note": "Removing a time slot unassigns the chiefs linked to it. Changing who the event applies to removes chiefs outside it.",
+      "save": "Save event"
+    },
+    "form": {
+      "name": "Event name",
+      "namePlaceholder": "e.g. Bear Trap",
+      "appliesTo": "Applies to"
+    },
+    "slots": {
+      "heading": "Top times from the game (24h UTC)",
+      "hint": "Log the times that won the in-game vote. Votes are optional.",
+      "timeAria": "Time slot {number} time (UTC)",
+      "timePlaceholder": "24h UTC, e.g. 20:00",
+      "votesAria": "Time slot {number} in-game votes",
+      "votesPlaceholder": "Votes",
+      "removeAria": "Remove slot {number}",
+      "add": "+ Add time slot"
+    },
+    "chips": {
+      "notRated": "Not rated"
+    },
+    "delete": {
+      "button": "Delete event",
+      "title": "Delete {name}?",
+      "body": "This permanently deletes the event, its time slots and every chief assignment. This cannot be undone.",
+      "sectionTitle": "Remove this event",
+      "sectionBody": "Deletes the event, its times, and every chief link."
+    },
+    "copy": {
+      "button": "Copy unassigned list",
+      "copied": "Copied {count, plural, one {{amount} name} other {{amount} names}}",
+      "failed": "Could not copy. Your browser blocked clipboard access.",
+      "everyoneAssigned": "Everyone is assigned"
+    },
+    "detail": {
+      "fallbackTitle": "Event",
+      "back": "Events",
+      "description": "{scope}. Times logged from the in-game vote; chiefs are linked by hand. Participation shows how often each chief takes part in this event.",
+      "assignChiefs": "Assign chiefs",
+      "bySlot": "Chiefs by time slot",
+      "topTime": "Top time",
+      "inGameVotes": "{votes} in-game votes",
+      "chiefsAssigned": "{count, plural, one {{amount} chief assigned} other {{amount} chiefs assigned}}",
+      "noneInSlot": "No chiefs linked to this time yet.",
+      "more": "+ {count} more",
+      "allChiefs": "All chiefs for this event",
+      "noChiefs": "No chiefs apply to this event yet. Add chiefs to the roster first.",
+      "columns": {
+        "chief": "Chief",
+        "alliance": "Alliance",
+        "assignedTime": "Assigned time",
+        "takesPart": "Takes part"
+      }
+    },
+    "assign": {
+      "title": "Assign chiefs to times",
+      "description": "Link each chief to the time slot they picked in the game. Set how often they take part in this event on a regular basis.",
+      "back": "{name} breakdown",
+      "howOften": "How often they take part",
+      "howOftenAria": "How often {name} takes part",
+      "show": "Show:",
+      "showGroup": "Show",
+      "all": "All chiefs",
+      "unassignedOnly": "Unassigned only",
+      "saveAll": "Save all",
+      "noMatch": "No chiefs match this view.",
+      "chief": "Chief",
+      "alliance": "Alliance",
+      "timeSlot": "Time slot",
+      "radioAria": "{name}: {slot}"
+    }
+  },
+  "meta": {
+    "description": "Self-hosted alliance manager for Whiteout Survival leadership.",
+    "signIn": "Sign in",
+    "twoFactor": "Two-factor sign in",
+    "invite": "Join the leadership team",
+    "reset": "Reset your password",
+    "chiefs": "Chiefs",
+    "editChief": "Edit chief",
+    "addChief": "Add chief",
+    "responsibilities": "Responsibilities",
+    "settings": "Alliances & settings",
+    "email": "Email",
+    "account": "Account settings",
+    "leadership": "Leadership access",
+    "events": "Events",
+    "assign": "Assign chiefs"
+  },
+  "login": {
+    "title": "Sign in",
+    "intro": "Leadership only. Ask your alliance leader for an invite if you do not have an account.",
+    "passwordChanged": "Your password was changed. Sign in with the new one.",
+    "identifier": "Username or email",
+    "password": "Password",
+    "submit": "Sign in"
+  },
+  "verify": {
+    "title": "Two-factor authentication",
+    "intro": "Enter the code to finish signing in.",
+    "code": "Code",
+    "codeHelp": "The 6-digit code from your authenticator app, or a recovery code.",
+    "submit": "Verify",
+    "backToSignIn": "Back to sign in"
+  },
+  "labels": {
+    "region": {
+      "na_east": "NA East (UTC-5)",
+      "na_west": "NA West (UTC-8)",
+      "eu": "EU (UTC+1)",
+      "asia": "Asia (UTC+8)",
+      "sa": "SA (UTC-3)",
+      "oceania": "Oceania (UTC+10)"
+    },
+    "status": {
+      "active": "Active",
+      "casual": "Casual",
+      "inactive": "Inactive",
+      "away": "Away"
+    },
+    "accountType": {
+      "main": "Main",
+      "farm": "Farm"
+    },
+    "scope": {
+      "both": "Both alliances",
+      "main": "Main alliance",
+      "farm": "Farm alliance"
+    },
+    "participation": {
+      "always": "Always",
+      "usually": "Usually",
+      "sometimes": "Sometimes",
+      "rarely": "Rarely"
+    },
+    "scopeShort": {
+      "both": "Both",
+      "main": "Main",
+      "farm": "Farm"
+    }
+  },
+  "email": {
+    "title": "Email",
+    "description": "Invites go out from your own mailbox over SMTP.",
+    "formTitle": "Email (your mailbox)",
+    "saved": "Email settings saved."
+  }
+}

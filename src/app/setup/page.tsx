@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { getDatabaseStatus, getSetupProgress } from "@/lib/setup/state";
 import { DatabaseForm } from "./DatabaseForm";
@@ -7,7 +8,7 @@ import { SetupFrame } from "./SetupFrame";
 export const dynamic = "force-dynamic";
 
 export default async function SetupDatabasePage() {
-  const status = await getDatabaseStatus();
+  const [t, status] = await Promise.all([getTranslations("setup.database"), getDatabaseStatus()]);
 
   let publicUrl = process.env.APP_URL ?? "";
   if (status === "ready") {
@@ -17,11 +18,7 @@ export default async function SetupDatabasePage() {
   }
 
   return (
-    <SetupFrame
-      active="database"
-      title="Welcome. Let us set up your server."
-      description="This runs once, before anyone has signed in. It takes a few minutes."
-    >
+    <SetupFrame active="database" title={t("title")} description={t("description")}>
       <DatabaseForm status={status} publicUrl={publicUrl} />
     </SetupFrame>
   );

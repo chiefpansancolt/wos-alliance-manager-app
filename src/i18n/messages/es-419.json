@@ -1,0 +1,42 @@
+{
+  "validation": {
+    "enterIdentifier": "Ingresa tu usuario o correo",
+    "enterPassword": "Ingresa tu contraseña",
+    "enterCurrentPassword": "Ingresa tu contraseña actual",
+    "invalidEmail": "Ingresa un correo electrónico válido",
+    "publicUrl": "Ingresa una dirección completa que empiece por http o https",
+    "enterStateNumber": "Ingresa un número de estado",
+    "wholeNumber": "Ingresa un número entero",
+    "validStateNumber": "Ingresa un número de estado válido",
+    "enterPort": "Ingresa un puerto",
+    "portRange": "Ingresa un puerto entre 1 y 65535",
+    "enterPower": "Ingresa un nivel de poder",
+    "powerFormat": "Ingresa un número como 312000000 o 312M",
+    "enterCode": "Ingresa el código de 6 dígitos de tu app",
+    "discordFullLink": "Ingresa un enlace completo, como https://discord.gg/yourcode"
+  },
+  "invite": {
+    "invalidLink": "Este enlace de invitación ya no es válido. Solicita uno nuevo al líder de la alianza.",
+    "r5Exists": "Ya hay un R5. Solicita una nueva invitación al líder de la alianza.",
+    "linkInvalidBody": "Solicita un nuevo enlace de invitación al líder de la alianza."
+  },
+  "reset": {
+    "invalidLink": "Este enlace de restablecimiento ya no es válido. Solicita al administrador del sitio que te envíe uno nuevo.",
+    "linkInvalidBody": "Solicita al administrador del sitio que te envíe un nuevo correo de restablecimiento."
+  },
+  "account": {
+    "twoFactor": {
+      "intro": "Solicita un código de una app de autenticación cada vez que inicias sesión, además de tu contraseña.",
+      "cannotScan": "¿No puedes escanear? Ingresa esta clave:",
+      "step2": "2. Ingresa el código de 6 dígitos de la app",
+      "regenerateBody": "Tus códigos de recuperación anteriores dejarán de funcionar. Ingresa tu contraseña para continuar.",
+      "disableBody": "Solo necesitarás tu contraseña para iniciar sesión. Ingresa tu contraseña para continuar."
+    }
+  },
+  "login": {
+    "intro": "Solo para la directiva. Solicita una invitación al líder de tu alianza si no tienes cuenta."
+  },
+  "verify": {
+    "intro": "Ingresa el código para terminar de iniciar sesión."
+  }
+}

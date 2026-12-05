@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useTranslations } from "next-intl";
 import { Field } from "@/app/_shared/forms/Field";
 import { FormFooter, SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
@@ -14,17 +15,18 @@ interface AdminFormProps {
 }
 
 export function AdminForm({ initial }: AdminFormProps) {
+  const t = useTranslations("setup.admin");
   const [state, formAction] = useActionState(saveAdmin, initialFormState);
   const rank = state.values?.rank ?? initial?.rank ?? "R5";
   const passwordHelp = initial
-    ? "Leave blank to keep the current password."
-    : `At least ${MIN_PASSWORD_LENGTH} characters.`;
+    ? t("keepPassword")
+    : t("passwordHelp", { min: MIN_PASSWORD_LENGTH });
 
   return (
     <form action={formAction} className="flex flex-col gap-5">
       <Field
         name="username"
-        label="Username"
+        label={t("username")}
         autoComplete="username"
         initialValue={initial?.username}
         state={state}
@@ -32,8 +34,8 @@ export function AdminForm({ initial }: AdminFormProps) {
       />
       <Field
         name="displayName"
-        label="Display name"
-        placeholder="Name shown to other leadership"
+        label={t("displayName")}
+        placeholder={t("displayNamePlaceholder")}
         initialValue={initial?.displayName}
         state={state}
         required
@@ -41,19 +43,19 @@ export function AdminForm({ initial }: AdminFormProps) {
       <Field
         name="email"
         type="email"
-        label="Email"
-        placeholder="you@example.com"
+        label={t("email")}
+        placeholder={t("emailPlaceholder")}
         autoComplete="email"
         initialValue={initial?.email}
         state={state}
-        helperText="Used to sign in and reset your password."
+        helperText={t("emailHelp")}
         required
       />
       <div className="flex flex-col gap-4 sm:flex-row">
         <Field
           name="password"
           type="password"
-          label="Password"
+          label={t("password")}
           autoComplete="new-password"
           state={state}
           helperText={passwordHelp}
@@ -62,13 +64,13 @@ export function AdminForm({ initial }: AdminFormProps) {
         <Field
           name="confirmPassword"
           type="password"
-          label="Confirm password"
+          label={t("confirmPassword")}
           autoComplete="new-password"
           state={state}
           required={!initial}
         />
       </div>
-      <ChoiceGroup legend="Your alliance rank" row error={state.fieldErrors?.rank}>
+      <ChoiceGroup legend={t("rank")} row error={state.fieldErrors?.rank}>
         <Choice
           type="radio"
           name="rank"
@@ -88,7 +90,7 @@ export function AdminForm({ initial }: AdminFormProps) {
       </ChoiceGroup>
       {state.error && <Alert severity="error">{state.error}</Alert>}
       <FormFooter backHref="/setup">
-        <SubmitButton>Continue</SubmitButton>
+        <SubmitButton>{t("continue")}</SubmitButton>
       </FormFooter>
     </form>
   );

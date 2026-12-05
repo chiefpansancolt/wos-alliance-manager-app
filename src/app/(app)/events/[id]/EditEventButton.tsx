@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { didSucceed, initialFormState } from "@/app/_shared/forms/formState";
 import { Alert } from "@/app/_shared/ui/Alert";
@@ -21,6 +22,8 @@ function EditEventForm({
   hasFarmAlliance: boolean;
   onClose: () => void;
 }) {
+  const t = useTranslations("events.edit");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState(updateEvent, initialFormState);
   useEffect(() => {
     if (didSucceed(state)) onClose();
@@ -31,11 +34,11 @@ function EditEventForm({
       <input type="hidden" name="id" value={eventId} />
       <div className="flex items-center justify-between">
         <h2 id="edit-event-title" className="text-xl font-semibold">
-          Edit event
+          {t("title")}
         </h2>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={common("close")}
           onClick={onClose}
           className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-line hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"
         >
@@ -43,14 +46,11 @@ function EditEventForm({
         </button>
       </div>
       <EventFormBody state={state} initial={initial} hasFarmAlliance={hasFarmAlliance} />
-      <p className="text-xs text-muted">
-        Removing a time slot unassigns the chiefs linked to it. Changing who the event applies to
-        removes chiefs outside it.
-      </p>
+      <p className="text-xs text-muted">{t("note")}</p>
       {state.error && <Alert severity="error">{state.error}</Alert>}
       <div className="flex justify-end gap-2 border-t border-line pt-3.5">
-        <Button onClick={onClose}>Cancel</Button>
-        <SubmitButton>Save event</SubmitButton>
+        <Button onClick={onClose}>{common("cancel")}</Button>
+        <SubmitButton>{t("save")}</SubmitButton>
       </div>
     </form>
   );
@@ -65,10 +65,11 @@ export function EditEventButton({
   initial: EventFormValues;
   hasFarmAlliance: boolean;
 }) {
+  const t = useTranslations("events.edit");
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Edit event</Button>
+      <Button onClick={() => setOpen(true)}>{t("button")}</Button>
       <Dialog open={open} onClose={() => setOpen(false)} labelledBy="edit-event-title" size="xl">
         <EditEventForm
           eventId={eventId}

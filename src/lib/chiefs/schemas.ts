@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Validation } from "@/i18n/validation";
 import {
   ACCOUNT_TYPES,
   CHIEF_STATUSES,
@@ -11,51 +12,58 @@ import {
 
 const MAX_POWER = 1_000_000_000_000;
 
-const power = z
-  .string()
-  .trim()
-  .min(1, "Enter a power level")
-  .transform((value, ctx) => {
-    const parsed = parsePower(value);
-    if (parsed === null || parsed > MAX_POWER) {
-      ctx.addIssue({ code: "custom", message: "Enter a number such as 312000000 or 312M" });
-      return z.NEVER;
-    }
-    return parsed;
-  });
+const createPowerSchema = (v: Validation) =>
+  z
+    .string()
+    .trim()
+    .min(1, v("enterPower"))
+    .transform((value, ctx) => {
+      const parsed = parsePower(value);
+      if (parsed === null || parsed > MAX_POWER) {
+        ctx.addIssue({ code: "custom", message: v("powerFormat") });
+        return z.NEVER;
+      }
+      return parsed;
+    });
 
-export const chiefSchema = z
-  .object({
-    name: z.string().trim().min(1, "Chief name is required").max(40, "At most 40 characters"),
-    gameId: z
-      .string()
-      .trim()
-      .regex(/^\d{1,12}$/, "Use the numeric ID from the game profile"),
-    rLevel: z.enum(R_LEVELS, { message: "Choose an R level" }),
-    furnaceLevel: z.coerce
-      .number({ message: "Choose a furnace level" })
-      .int()
-      .min(MIN_FURNACE_LEVEL, "Choose a furnace level")
-      .max(MAX_FURNACE_LEVEL, "Choose a furnace level"),
-    power,
-    region: z.enum(REGIONS, { message: "Choose a region" }),
-    alliance: z.enum(["main", "farm"], { message: "Choose an alliance" }),
-    accountType: z.enum(ACCOUNT_TYPES, { message: "Choose an account type" }),
-    mainChiefId: z
-      .string()
-      .trim()
-      .optional()
-      .transform((value) => (value ? value : undefined))
-      .pipe(z.uuid("Choose a main chief").optional()),
-    status: z.enum(CHIEF_STATUSES, { message: "Choose a status" }),
-  })
-  .refine((chief) => chief.accountType === "main" || chief.mainChiefId !== undefined, {
-    path: ["mainChiefId"],
-    message: "Choose the main chief this farm account belongs to",
-  });
+export const createChiefSchema = (v: Validation) =>
+  z
+    .object({
+      name: z
+        .string()
+        .trim()
+        .min(1, v("fieldRequired", { field: v("fields.chiefName") }))
+        .max(40, v("atMost", { max: 40 })),
+      gameId: z
+        .string()
+        .trim()
+        .regex(/^\d{1,12}$/, v("gameIdFormat")),
+      rLevel: z.enum(R_LEVELS, { message: v("chooseRLevel") }),
+      furnaceLevel: z.coerce
+        .number({ message: v("chooseFurnaceLevel") })
+        .int()
+        .min(MIN_FURNACE_LEVEL, v("chooseFurnaceLevel"))
+        .max(MAX_FURNACE_LEVEL, v("chooseFurnaceLevel")),
+      power: createPowerSchema(v),
+      region: z.enum(REGIONS, { message: v("chooseRegion") }),
+      alliance: z.enum(["main", "farm"], { message: v("chooseAlliance") }),
+      accountType: z.enum(ACCOUNT_TYPES, { message: v("chooseAccountType") }),
+      mainChiefId: z
+        .string()
+        .trim()
+        .optional()
+        .transform((value) => (value ? value : undefined))
+        .pipe(z.uuid(v("chooseMainChief")).optional()),
+      status: z.enum(CHIEF_STATUSES, { message: v("chooseStatus") }),
+    })
+    .refine((chief) => chief.accountType === "main" || chief.mainChiefId !== undefined, {
+      path: ["mainChiefId"],
+      message: v("chooseMainForFarm"),
+    });
 
-export const noteTextSchema = z
-  .string()
-  .trim()
-  .min(1, "Write a note first")
-  .max(2000, "Notes can be at most 2000 characters");
+export const createNoteTextSchema = (v: Validation) =>
+  z
+    .string()
+    .trim()
+    .min(1, v("writeNoteFirst"))
+    .max(2000, v("noteTooLong", { max: 2000 }));

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { Alert } from "@/app/_shared/ui/Alert";
 import { Button } from "@/app/_shared/ui/Button";
 import type { TestEmailResult } from "@/lib/email/settings";
@@ -26,6 +27,7 @@ export function SmtpFields({
   initial: SmtpDefaults | null;
   testAction: (formData: FormData) => Promise<TestEmailResult>;
 }) {
+  const t = useTranslations("smtp");
   const [testResult, setTestResult] = useState<TestEmailResult | null>(null);
   const [isTesting, startTest] = useTransition();
 
@@ -39,16 +41,16 @@ export function SmtpFields({
       <div className="flex flex-col gap-4 sm:flex-row">
         <Field
           name="host"
-          label="SMTP host"
-          placeholder="smtp.example.com"
+          label={t("host")}
+          placeholder={t("hostPlaceholder")}
           initialValue={initial?.host}
           state={state}
         />
         <Field
           name="port"
           numeric
-          label="Port"
-          placeholder="587"
+          label={t("port")}
+          placeholder={t("portPlaceholder")}
           initialValue={initial?.port}
           state={state}
           className="sm:max-w-36"
@@ -57,8 +59,8 @@ export function SmtpFields({
       <div className="flex flex-col gap-4 sm:flex-row">
         <Field
           name="username"
-          label="Username"
-          placeholder="you@example.com"
+          label={t("username")}
+          placeholder={t("usernamePlaceholder")}
           autoComplete="off"
           initialValue={initial?.username}
           state={state}
@@ -66,32 +68,32 @@ export function SmtpFields({
         <Field
           name="password"
           type="password"
-          label="Password"
+          label={t("password")}
           autoComplete="new-password"
           state={state}
-          helperText={initial?.hasPassword ? "Leave blank to keep the saved password." : undefined}
+          helperText={initial?.hasPassword ? t("keepPassword") : undefined}
         />
       </div>
       <div className="flex flex-col gap-4 sm:flex-row">
         <Field
           name="fromName"
-          label="From name"
-          placeholder="Alliance Leader"
+          label={t("fromName")}
+          placeholder={t("fromNamePlaceholder")}
           initialValue={initial?.fromName}
           state={state}
         />
         <Field
           name="fromAddress"
           type="email"
-          label="From address"
-          placeholder="you@example.com"
+          label={t("fromAddress")}
+          placeholder={t("fromAddressPlaceholder")}
           initialValue={initial?.fromAddress}
           state={state}
         />
       </div>
       <div>
         <Button onClick={sendTest} disabled={isTesting}>
-          {isTesting ? "Sending..." : "Send test email"}
+          {isTesting ? t("sending") : t("sendTest")}
         </Button>
       </div>
       {testResult && <Alert severity={testResult.status}>{testResult.message}</Alert>}

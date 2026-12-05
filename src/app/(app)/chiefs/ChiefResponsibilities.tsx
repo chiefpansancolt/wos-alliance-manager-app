@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { didSucceed, initialFormState } from "@/app/_shared/forms/formState";
 import { Alert } from "@/app/_shared/ui/Alert";
@@ -28,6 +29,8 @@ function AssignmentsForm({
   items: ChiefResponsibility[];
   onClose: () => void;
 }) {
+  const t = useTranslations("chiefs.responsibilities");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState(setChiefResponsibilities, initialFormState);
   useEffect(() => {
     if (didSucceed(state)) onClose();
@@ -37,12 +40,13 @@ function AssignmentsForm({
     <form action={formAction} className="flex flex-col gap-4 p-6">
       <input type="hidden" name="chiefId" value={chiefId} />
       <h2 id="chief-responsibilities-title" className="text-xl font-semibold">
-        Responsibilities for {chiefName}
+        {t("dialogTitle", { name: chiefName })}
       </h2>
       {items.length === 0 ? (
         <p className="text-sm text-muted">
-          There are no responsibilities yet. <TextLink href="/responsibilities">Add one</TextLink>{" "}
-          first.
+          {t.rich("none", {
+            link: (chunks) => <TextLink href="/responsibilities">{chunks}</TextLink>,
+          })}
         </p>
       ) : (
         <div className="max-h-72 overflow-y-auto">
@@ -60,8 +64,8 @@ function AssignmentsForm({
       )}
       {state.error && <Alert severity="error">{state.error}</Alert>}
       <div className="flex justify-end gap-2 border-t border-line pt-3.5">
-        <Button onClick={onClose}>Cancel</Button>
-        <SubmitButton disabled={items.length === 0}>Save</SubmitButton>
+        <Button onClick={onClose}>{common("cancel")}</Button>
+        <SubmitButton disabled={items.length === 0}>{common("save")}</SubmitButton>
       </div>
     </form>
   );
@@ -76,17 +80,18 @@ export function ChiefResponsibilities({
   chiefName: string;
   items: ChiefResponsibility[];
 }) {
+  const t = useTranslations("chiefs.responsibilities");
   const [open, setOpen] = useState(false);
   const assigned = items.filter((item) => item.assigned);
 
   return (
     <section className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Responsibilities</h2>
-        <Button onClick={() => setOpen(true)}>Edit assignments</Button>
+        <h2 className="text-lg font-semibold">{t("title")}</h2>
+        <Button onClick={() => setOpen(true)}>{t("editAssignments")}</Button>
       </div>
       {assigned.length === 0 ? (
-        <p className="text-muted">No responsibilities assigned.</p>
+        <p className="text-muted">{t("noneAssigned")}</p>
       ) : (
         <Panel as="ul" className="m-0 list-none p-0">
           {assigned.map((item) => (
@@ -100,7 +105,7 @@ export function ChiefResponsibilities({
           ))}
         </Panel>
       )}
-      <p className="text-xs text-muted">Shown for R5 and R4 chiefs only.</p>
+      <p className="text-xs text-muted">{t("leadersOnly")}</p>
       <Dialog open={open} onClose={() => setOpen(false)} labelledBy="chief-responsibilities-title">
         <AssignmentsForm
           chiefId={chiefId}

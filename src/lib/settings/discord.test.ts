@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { parseDiscordInvite } from "./discord";
+import { englishValidation } from "@/i18n/testing";
+import { parseDiscordInvite as parseDiscordInviteWith } from "./discord";
+
+const parseDiscordInvite = (input: string) => parseDiscordInviteWith(input, englishValidation);
 
 describe("parseDiscordInvite", () => {
   it("treats an empty value as clearing the link", () => {

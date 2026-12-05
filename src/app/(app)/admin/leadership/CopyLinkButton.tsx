@@ -1,17 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/app/_shared/ui/Button";
 
 export function CopyLinkButton({
   link,
-  label = "Copy link",
+  label,
   variant = "text",
 }: {
   link: string;
   label?: string;
   variant?: "text" | "outline";
 }) {
+  const t = useTranslations("leadership");
+  const inviteDialog = useTranslations("leadership.inviteDialog");
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
 
   async function copy() {
@@ -27,10 +30,14 @@ export function CopyLinkButton({
   return (
     <>
       <Button variant={variant} onClick={copy}>
-        {copied === "yes" ? "Copied" : label}
+        {copied === "yes" ? t("copy.copied") : (label ?? inviteDialog("copyLink"))}
       </Button>
       <span role="status" className="sr-only">
-        {copied === "yes" ? "Link copied" : copied === "failed" ? "Could not copy the link" : ""}
+        {copied === "yes"
+          ? t("copy.announceCopied")
+          : copied === "failed"
+            ? t("copy.announceFailed")
+            : ""}
       </span>
     </>
   );

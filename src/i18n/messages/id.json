@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "Kembali",
+    "adminOnlyLabel": "Khusus admin.",
+    "adminOnlyBody": "Pimpinan lain tidak dapat melihat atau membuka halaman ini.",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "close": "Tutup",
+    "utcTime": "{time} UTC",
+    "unassigned": "Belum ditugaskan",
+    "done": "Selesai"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "Chief",
+      "events": "Event",
+      "responsibilities": "Tanggung jawab",
+      "settings": "Aliansi & pengaturan",
+      "leadership": "Akses pimpinan",
+      "email": "Email"
+    },
+    "adminOnlyHeading": "KHUSUS ADMIN",
+    "mainNavigation": "Utama",
+    "viewing": "Tampilan",
+    "viewingHeading": "TAMPILAN",
+    "viewingOptions": {
+      "both": "Keduanya",
+      "main": "Utama",
+      "farm": "Farm"
+    },
+    "accountSettings": "Pengaturan akun",
+    "siteAdmin": "Admin situs",
+    "signOut": "Keluar",
+    "openMenu": "Buka menu",
+    "menu": "Menu"
+  },
+  "allianceFields": {
+    "name": "Nama aliansi",
+    "tag": "Tag",
+    "tagPlaceholder": "mis. ABC",
+    "server": "State / server",
+    "serverPlaceholder": "Nomor"
+  },
+  "smtp": {
+    "host": "Host SMTP",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "Port",
+    "portPlaceholder": "587",
+    "username": "Nama pengguna",
+    "usernamePlaceholder": "anda@example.com",
+    "password": "Kata sandi",
+    "keepPassword": "Biarkan kosong untuk mempertahankan kata sandi yang tersimpan.",
+    "fromName": "Nama pengirim",
+    "fromNamePlaceholder": "Pemimpin aliansi",
+    "fromAddress": "Alamat pengirim",
+    "fromAddressPlaceholder": "anda@example.com",
+    "sending": "Mengirim...",
+    "sendTest": "Kirim email uji"
+  },
+  "validation": {
+    "enterIdentifier": "Masukkan nama pengguna atau email Anda",
+    "enterPassword": "Masukkan kata sandi Anda",
+    "enterCurrentPassword": "Masukkan kata sandi Anda saat ini",
+    "fieldRequired": "{field} wajib diisi",
+    "fieldTooLong": "{field} maksimal {max} karakter",
+    "fields": {
+      "displayName": "Nama tampilan",
+      "allianceName": "Nama aliansi",
+      "tag": "Tag",
+      "smtpHost": "Host SMTP",
+      "fromName": "Nama pengirim",
+      "chiefName": "Nama chief",
+      "eventName": "Nama event",
+      "name": "Nama"
+    },
+    "atMost": "Maksimal {max} karakter",
+    "atLeast": "Minimal {min} karakter",
+    "passwordTooLong": "Kata sandi maksimal {max} karakter",
+    "passwordsDoNotMatch": "Kata sandi tidak cocok",
+    "usernameFormat": "Gunakan 3 hingga 32 huruf, angka, titik, tanda hubung, atau garis bawah",
+    "invalidEmail": "Masukkan alamat email yang valid",
+    "publicUrl": "Masukkan alamat lengkap yang diawali http atau https",
+    "chooseYourRank": "Pilih pangkat Anda",
+    "chooseRank": "Pilih pangkat",
+    "enterStateNumber": "Masukkan nomor State",
+    "wholeNumber": "Masukkan bilangan bulat",
+    "validStateNumber": "Masukkan nomor State yang valid",
+    "enterPort": "Masukkan port",
+    "portRange": "Masukkan port antara 1 dan 65535",
+    "enterPower": "Masukkan level kekuatan",
+    "powerFormat": "Masukkan angka seperti 312000000 atau 312M",
+    "gameIdFormat": "Gunakan ID numerik dari profil game",
+    "chooseRLevel": "Pilih level R",
+    "chooseFurnaceLevel": "Pilih level Furnace",
+    "chooseRegion": "Pilih wilayah",
+    "chooseAlliance": "Pilih aliansi",
+    "chooseAccountType": "Pilih jenis akun",
+    "chooseMainChief": "Pilih chief utama",
+    "chooseMainForFarm": "Pilih chief utama tempat akun farm ini bernaung",
+    "chooseStatus": "Pilih status",
+    "writeNoteFirst": "Tulis catatan terlebih dahulu",
+    "noteTooLong": "Catatan maksimal {max} karakter",
+    "chooseEventScope": "Pilih siapa yang dikenai event ini",
+    "slotTime": "Slot waktu {number}: gunakan waktu UTC 24 jam seperti 20:00.",
+    "slotDuplicate": "Slot waktu {number}: {time} sudah ada di daftar.",
+    "slotVotes": "Slot waktu {number}: jumlah suara harus bilangan bulat.",
+    "needSlot": "Tambahkan setidaknya satu slot waktu.",
+    "chooseAlliances": "Pilih setidaknya satu aliansi",
+    "chooseExpiry": "Pilih berapa lama tautan berlaku",
+    "enterCode": "Masukkan kode 6 digit dari aplikasi Anda",
+    "discordTooLong": "Tautan terlalu panjang",
+    "discordFullLink": "Masukkan tautan lengkap, seperti https://discord.gg/yourcode",
+    "discordHost": "Gunakan tautan https dari discord.gg atau discord.com",
+    "logoChoose": "Pilih gambar terlebih dahulu.",
+    "logoTooBig": "Gambar lebih besar dari 1 MB.",
+    "logoType": "Gunakan gambar PNG, JPG, atau SVG.",
+    "logoScripts": "File SVG dengan skrip atau konten tersemat tidak diizinkan.",
+    "fillEmailFirst": "Isi pengaturan email di atas sebelum mengirim uji coba."
+  },
+  "mail": {
+    "notSetUp": "Email belum disiapkan.",
+    "sendFailed": "Tidak dapat mengirim email",
+    "testSubject": "Email uji Alliance Tracker",
+    "testBody": "Ini adalah email uji dari Alliance Tracker. Pengaturan email Anda berfungsi.",
+    "inviteSubject": "Anda diundang bergabung dengan Alliance Tracker",
+    "greeting": "Halo {name},",
+    "inviteIntro": "{invitedBy} mengundang Anda bergabung dengan tim pimpinan Alliance Tracker sebagai {rank}.",
+    "inviteCreate": "Buat akun Anda dengan tautan ini:",
+    "inviteExpiry": "Tautan hanya berlaku sekali dan kedaluwarsa pada {date}.",
+    "resetSubject": "Setel ulang kata sandi Alliance Tracker Anda",
+    "resetIntro": "{requestedBy} mengirimi Anda tautan untuk menetapkan kata sandi Alliance Tracker baru:",
+    "resetExpiry": "Tautan hanya berlaku sekali dan kedaluwarsa dalam {hours, plural, other {{amount} jam}}.",
+    "resetNote": "Kata sandi Anda saat ini tetap berfungsi sampai Anda memakai tautan. Jika Anda tidak mengharapkan email ini, abaikan saja."
+  },
+  "settings": {
+    "farmInUse": "Aliansi farm masih memiliki {parts}. Pindahkan atau hapus terlebih dahulu.",
+    "chiefCount": "{count, plural, other {{amount} chief}}",
+    "eventCount": "{count, plural, other {{amount} event}}",
+    "testSent": "Email uji terkirim ke {to}.",
+    "title": "Aliansi & pengaturan",
+    "description": "Pantau hingga dua aliansi sekaligus, biasanya aliansi utama dan aliansi farm.",
+    "logo": {
+      "title": "Logo situs",
+      "hint": "Ditampilkan di kiri atas setiap halaman. Biarkan kosong untuk memakai tanda bawaan.",
+      "preview": "PRATINJAU",
+      "dropTitle": "Letakkan gambar di sini",
+      "orChoose": "atau pilih file",
+      "formats": "PNG, JPG, atau SVG. Persegi paling cocok, hingga 1 MB.",
+      "inputAria": "Gambar logo",
+      "saved": "Logo tersimpan.",
+      "upload": "Unggah gambar",
+      "save": "Simpan logo",
+      "remove": "Hapus logo",
+      "adminOnly": "Hanya admin situs yang dapat mengubah logo."
+    },
+    "discord": {
+      "title": "Tautan undangan Discord",
+      "body": "Simpan tautan undangan Discord aliansi Anda agar setiap pemimpin dapat menyalin dan membagikannya.",
+      "label": "Tautan undangan",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "Salin",
+      "copied": "Tersalin",
+      "copyFailed": "Tidak dapat menyalin. Salin secara manual.",
+      "saved": "Tautan Discord tersimpan.",
+      "adminOnly": "Hanya admin situs yang dapat mengubah tautan ini."
+    },
+    "alliances": {
+      "trackFarm": "Pantau juga aliansi farm",
+      "saved": "Aliansi tersimpan.",
+      "save": "Simpan aliansi",
+      "adminOnly": "Hanya admin situs yang dapat mengubah aliansi."
+    }
+  },
+  "auth": {
+    "invalidCredentials": "Nama pengguna atau kata sandi tidak valid.",
+    "lockedOut": "Terlalu banyak percobaan gagal. Coba lagi dalam 15 menit.",
+    "invalidCode": "Kode itu tidak valid. Coba lagi, atau gunakan kode pemulihan."
+  },
+  "setup": {
+    "databaseNotReady": "Database belum siap. Perbaiki status di atas, lalu muat ulang halaman ini.",
+    "passwordRequired": "Kata sandi wajib diisi",
+    "headerLabel": "Penyiapan awal",
+    "steps": {
+      "database": "Database",
+      "admin": "Akun admin",
+      "alliances": "Aliansi",
+      "email": "Email",
+      "finish": "Selesai"
+    },
+    "database": {
+      "title": "Selamat datang. Mari siapkan server Anda.",
+      "description": "Langkah ini hanya berjalan sekali, sebelum ada yang masuk. Butuh beberapa menit.",
+      "connection": "Koneksi database Postgres",
+      "connected": "Terhubung",
+      "notConnected": "Tidak terhubung",
+      "tables": "Tabel dibuat",
+      "done": "Selesai",
+      "notReady": "Belum siap",
+      "unreachable": "Server tidak dapat menjangkau Postgres. Periksa DATABASE_URL di pengaturan server, lalu muat ulang halaman ini.",
+      "needsMigration": "Postgres dapat dijangkau tetapi tabelnya belum ada. Jalankan migrasi database, lalu muat ulang halaman ini.",
+      "fromSettings": "Koneksi database berasal dari pengaturan server, bukan dari halaman ini.",
+      "publicUrl": "Alamat publik situs ini",
+      "publicUrlPlaceholder": "https://domain-anda",
+      "publicUrlHelp": "Dipakai untuk tautan pendaftaran yang Anda kirim.",
+      "continue": "Lanjut"
+    },
+    "admin": {
+      "title": "Buat akun admin situs",
+      "description": "Admin mengelola email dan akses pimpinan. Admin boleh memiliki pangkat apa pun.",
+      "username": "Nama pengguna",
+      "displayName": "Nama tampilan",
+      "displayNamePlaceholder": "Nama yang ditampilkan kepada pimpinan lain",
+      "email": "Email",
+      "emailPlaceholder": "anda@example.com",
+      "emailHelp": "Dipakai untuk masuk dan menyetel ulang kata sandi Anda.",
+      "password": "Kata sandi",
+      "keepPassword": "Biarkan kosong untuk mempertahankan kata sandi saat ini.",
+      "passwordHelp": "Minimal {min} karakter.",
+      "confirmPassword": "Konfirmasi kata sandi",
+      "rank": "Pangkat Anda di aliansi",
+      "continue": "Lanjut"
+    },
+    "alliances": {
+      "title": "Siapkan aliansi Anda",
+      "description": "Pantau hingga dua aliansi bersama, biasanya aliansi utama dan aliansi farm.",
+      "main": "Aliansi utama",
+      "farm": "Aliansi farm (opsional)",
+      "trackFarm": "Pantau juga aliansi farm",
+      "continue": "Lanjut"
+    },
+    "email": {
+      "title": "Hubungkan email Anda (opsional)",
+      "description": "Undangan dikirim dari kotak surat Anda sendiri. Anda dapat melewati ini dan menyiapkannya nanti di Email, yang hanya dapat dibuka admin.",
+      "skip": "Lewati dulu",
+      "continue": "Lanjut"
+    },
+    "finish": {
+      "title": "Tinjau dan selesaikan",
+      "description": "Anda dapat mengubah semuanya nanti dari pengaturan.",
+      "database": "Database",
+      "databaseValue": "Terhubung",
+      "admin": "Admin situs ({rank})",
+      "alliances": "Aliansi",
+      "mainAndFarm": "Utama + Farm",
+      "mainOnly": "Utama saja",
+      "email": "Email",
+      "emailConfigured": "Sudah dikonfigurasi",
+      "emailSkipped": "Dilewati dulu",
+      "next": "Berikutnya: tambahkan chief Anda, lalu undang pimpinan lain.",
+      "submit": "Selesaikan penyiapan"
+    }
+  },
+  "invite": {
+    "invalidLink": "Tautan undangan ini tidak berlaku lagi. Minta yang baru kepada pemimpin aliansi.",
+    "accountExists": "Akun dengan email ini sudah ada.",
+    "r5Exists": "Sudah ada R5. Minta undangan baru kepada pemimpin aliansi.",
+    "changed": "Ada yang berubah saat akun Anda dibuat. Silakan coba lagi.",
+    "linkInvalidTitle": "Tautan ini tidak valid atau sudah kedaluwarsa",
+    "linkInvalidBody": "Minta tautan undangan baru kepada pemimpin aliansi.",
+    "title": "Bergabung dengan tim pimpinan",
+    "introRank": "Anda diundang sebagai <strong>{rank}</strong>.",
+    "introAccess": "Anda diundang sebagai <strong>{rank}</strong> dengan akses ke aliansi <strong>{names}</strong>{alliances, plural, other {}}.",
+    "introNote": "Pangkat dan akses ditentukan oleh undangan Anda.",
+    "email": "Email",
+    "emailLocked": "Dikunci ke alamat yang diundang",
+    "displayName": "Nama tampilan",
+    "password": "Kata sandi",
+    "passwordHelp": "Minimal {min} karakter.",
+    "confirmPassword": "Konfirmasi kata sandi",
+    "submit": "Buat akun"
+  },
+  "reset": {
+    "invalidLink": "Tautan penyetelan ulang ini tidak berlaku lagi. Minta admin situs mengirim yang baru.",
+    "title": "Tetapkan kata sandi baru",
+    "intro": "Untuk <strong>{name}</strong>. Anda akan dikeluarkan di mana-mana dan diminta masuk lagi.",
+    "linkInvalidTitle": "Tautan ini tidak valid atau sudah kedaluwarsa",
+    "linkInvalidBody": "Minta admin situs mengirimi Anda email penyetelan ulang baru.",
+    "newPassword": "Kata sandi baru",
+    "passwordHelp": "Minimal {min} karakter.",
+    "confirmPassword": "Konfirmasi kata sandi baru",
+    "submit": "Tetapkan kata sandi baru"
+  },
+  "account": {
+    "errors": {
+      "locked": "Terlalu banyak kata sandi salah. Coba lagi dalam 15 menit.",
+      "usernameInUse": "Nama pengguna ini sudah dipakai",
+      "emailInUse": "Email ini sudah dipakai",
+      "currentPasswordWrong": "Kata sandi saat ini salah",
+      "passwordWrong": "Kata sandi salah",
+      "twoFactorAlreadyOn": "Autentikasi dua faktor sudah aktif.",
+      "twoFactorNotOn": "Autentikasi dua faktor tidak aktif.",
+      "startAgain": "Mulai penyiapan dari awal.",
+      "codeWrong": "Kode itu tidak benar. Periksa aplikasi dan coba lagi."
+    },
+    "title": "Pengaturan akun",
+    "description": "Pengaturan ini hanya memengaruhi login Anda sendiri.",
+    "profile": {
+      "title": "Profil",
+      "username": "Nama pengguna",
+      "usernameHelp": "Dipakai untuk masuk.",
+      "displayName": "Nama tampilan",
+      "displayNamePlaceholder": "Nama yang ditampilkan kepada pimpinan lain",
+      "displayNameHelp": "Ditampilkan pada catatan dan penugasan.",
+      "email": "Email",
+      "emailHelp": "Dipakai untuk masuk dan menyetel ulang kata sandi.",
+      "saved": "Profil tersimpan.",
+      "save": "Simpan profil"
+    },
+    "password": {
+      "title": "Kata sandi",
+      "current": "Kata sandi saat ini",
+      "new": "Kata sandi baru",
+      "help": "Minimal {min} karakter.",
+      "confirm": "Konfirmasi kata sandi baru",
+      "saved": "Kata sandi diperbarui. Perangkat Anda yang lain telah dikeluarkan.",
+      "update": "Perbarui kata sandi"
+    },
+    "preferences": {
+      "title": "Preferensi",
+      "language": "Bahasa",
+      "dateFormat": "Format tanggal",
+      "numberFormat": "Format angka",
+      "numberHelp": "Dipakai untuk kekuatan dan angka lainnya.",
+      "theme": "Tema",
+      "utcNote": "Waktu event selalu ditampilkan dalam UTC 24 jam.",
+      "saved": "Preferensi tersimpan.",
+      "save": "Simpan preferensi",
+      "themes": {
+        "system": "Ikuti perangkat saya",
+        "light": "Terang",
+        "dark": "Gelap"
+      },
+      "dates": {
+        "iso": "YYYY-MM-DD (2026-12-04)",
+        "us": "MM/DD/YYYY (12/04/2026)",
+        "eu": "DD/MM/YYYY (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "Autentikasi dua faktor",
+      "enabled": "Aktif",
+      "notEnabled": "Tidak aktif",
+      "intro": "Meminta kode dari aplikasi autentikator setiap kali Anda masuk, selain kata sandi.",
+      "newCodes": "Buat kode pemulihan baru",
+      "turnOff": "Matikan",
+      "codesLeft": "{count, plural, other {Tersisa {amount} kode pemulihan.}}",
+      "setUp": "Siapkan aplikasi autentikator",
+      "codesAfter": "Kode pemulihan muncul setelah Anda mengaktifkan autentikasi dua faktor.",
+      "codesIntro": "Setiap kode hanya berlaku sekali jika Anda kehilangan aplikasi autentikator. Simpan di tempat aman. Kode tidak ditampilkan lagi.",
+      "copyCodes": "Salin kode",
+      "copied": "Tersalin",
+      "download": "Unduh",
+      "savedCodes": "Saya sudah menyimpan kode saya",
+      "isOn": "Autentikasi dua faktor aktif",
+      "setupTitle": "Siapkan autentikasi dua faktor",
+      "step1": "1. Pindai dengan aplikasi autentikator Anda",
+      "qrAlt": "Kode QR untuk aplikasi autentikator Anda",
+      "cannotScan": "Tidak bisa memindai? Masukkan kunci ini:",
+      "step2": "2. Masukkan kode 6 digit dari aplikasi",
+      "afterThis": "Setelah ini Anda akan mendapat kode pemulihan sekali pakai. Simpan di tempat aman.",
+      "verify": "Verifikasi dan aktifkan",
+      "newCodesTitle": "Kode pemulihan baru",
+      "regenerateTitle": "Buat kode pemulihan baru",
+      "disableTitle": "Matikan autentikasi dua faktor",
+      "regenerateBody": "Kode pemulihan lama berhenti berfungsi. Masukkan kata sandi Anda untuk melanjutkan.",
+      "disableBody": "Anda hanya memerlukan kata sandi untuk masuk. Masukkan kata sandi Anda untuk melanjutkan.",
+      "password": "Kata sandi",
+      "makeCodes": "Buat kode baru"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "Pilih dari aliansi yang sudah disiapkan",
+      "emailHasAccount": "Seseorang dengan email ini sudah memiliki akun",
+      "pendingInvite": "Email ini sudah memiliki undangan tertunda. Cabut dulu untuk mengirim yang baru",
+      "onlyOneR5": "Hanya satu R5 yang diizinkan, dan {holder} memegangnya",
+      "siteNotSetUp": "Situs belum disiapkan.",
+      "cannotRemoveSelf": "Anda tidak dapat menghapus akses Anda sendiri.",
+      "needOneAdmin": "Harus ada setidaknya satu admin situs.",
+      "leaderGone": "Pemimpin ini sudah tidak ada.",
+      "resetSelf": "Ubah kata sandi Anda sendiri di halaman Akun.",
+      "resetEmailFailed": "Email tidak dapat dikirim ({error})."
+    },
+    "notices": {
+      "inviteCreated": "Tautan undangan dibuat.",
+      "inviteSent": "Undangan dikirim ke {email}.",
+      "emailFailedShare": "Email tidak dapat dikirim ({error}). Bagikan tautannya sendiri."
+    },
+    "title": "Akses pimpinan",
+    "description": "Hanya R5 dan R4 yang masuk. Hanya ada satu R5; admin situs boleh berpangkat apa pun. Chief dicatat sebagai data dan tidak pernah memerlukan akun.",
+    "invite": "+ Undang pimpinan",
+    "listTitle": "Pimpinan dan undangan",
+    "columns": {
+      "person": "Orang",
+      "rank": "Pangkat",
+      "siteAdmin": "Admin situs",
+      "manages": "Mengelola",
+      "expires": "Kedaluwarsa",
+      "status": "Status",
+      "actions": "Tindakan"
+    },
+    "you": "(Anda)",
+    "yes": "Ya",
+    "no": "Tidak",
+    "status": {
+      "active": "Aktif",
+      "pending": "Tertunda",
+      "expired": "Kedaluwarsa"
+    },
+    "manages": "Mengelola {alliances}",
+    "expiresLabel": "Kedaluwarsa {when}",
+    "noAlliances": "Tidak ada",
+    "expiry": {
+      "na": "tidak ada",
+      "expired": "kedaluwarsa",
+      "days": "{count, plural, other {dalam {amount} hari}}",
+      "hours": "{count, plural, other {dalam {amount} jam}}"
+    },
+    "resetPassword": "Setel ulang kata sandi",
+    "setUpEmailFirst": "Siapkan email terlebih dahulu",
+    "resetAria": "Setel ulang kata sandi untuk {name}",
+    "revoke": "Cabut",
+    "revokeAria": "Cabut {target}",
+    "signUp": {
+      "title": "Pendaftaran pimpinan",
+      "body": "Pendaftaran hanya lewat undangan: tautan undangan yang valid diperlukan, dan setiap tautan hanya berlaku sekali.",
+      "defaultExpiry": "Masa berlaku tautan bawaan",
+      "startLength": "Undangan baru dimulai dengan durasi ini.",
+      "saved": "Tersimpan."
+    },
+    "days": "{count, plural, other {{amount} hari}}",
+    "inviteDialog": {
+      "created": "Undangan dibuat",
+      "title": "Undang pimpinan",
+      "copyLink": "Salin tautan",
+      "email": "Alamat email",
+      "emailPlaceholder": "nama@example.com",
+      "displayName": "Nama tampilan",
+      "displayNamePlaceholder": "Nama pemimpin atau perwira",
+      "rank": "Pangkat aliansi",
+      "r5Taken": "R5 (sudah terisi)",
+      "r5TakenNote": "Hanya satu R5 yang diizinkan, dan {holder} memegangnya. Kosongkan dulu untuk mengundang R5 baru.",
+      "siteAdmin": "Admin situs",
+      "siteAdminBody": "Dapat mengundang orang serta mengubah pengaturan dan email. Tidak terkait pangkat, jadi R4 pun bisa menjadi admin.",
+      "manages": "Aliansi yang dapat mereka kelola",
+      "linkExpires": "Tautan kedaluwarsa",
+      "sendByEmail": "Kirim lewat email",
+      "linkOnly": "Buat tautan saja",
+      "emailReadyNote": "Email dikirim melalui kotak surat Anda sendiri. Hanya pimpinan yang mendapat akun.",
+      "emailNotReady": "Email belum disiapkan, jadi Anda hanya dapat membuat tautan. <link>Siapkan email</link>.",
+      "oneUse": "Setiap tautan hanya berlaku sekali, karena alamat email dikunci pada undangan."
+    },
+    "resetDialog": {
+      "sentTitle": "Email penyetelan ulang terkirim",
+      "sentBody": "Email berisi tautan penyetelan ulang dikirim ke {email}.",
+      "title": "Setel ulang kata sandi {name}?",
+      "body": "Ini mengirim tautan untuk menetapkan kata sandi baru ke {email}. Tautan hanya berlaku sekali dan kedaluwarsa dalam {hours, plural, other {{amount} jam}}. Anda tidak akan melihat tautannya. Kata sandi mereka saat ini tetap berfungsi sampai mereka memakainya.",
+      "send": "Kirim email penyetelan ulang"
+    },
+    "revokeDialog": {
+      "inviteTitle": "Cabut undangan untuk {email}?",
+      "userTitle": "Hapus akses {name}?",
+      "inviteBody": "Tautan undangan langsung berhenti berfungsi.",
+      "userBody": "Mereka dikeluarkan dan tidak dapat masuk lagi. Catatan yang mereka tulis tetap ada di profil chief.",
+      "revokeInvite": "Cabut undangan",
+      "removeAccess": "Hapus akses"
+    },
+    "copy": {
+      "copied": "Tersalin",
+      "announceCopied": "Tautan tersalin",
+      "announceFailed": "Tidak dapat menyalin tautan"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "Aliansi ini belum disiapkan",
+      "gameIdExists": "Chief dengan ID ini sudah ada",
+      "chooseMainAccount": "Pilih akun utama",
+      "hasLinkedFarms": "Chief ini memiliki akun farm yang tertaut. Pindahkan atau lepaskan tautannya terlebih dahulu.",
+      "chiefGone": "Chief ini sudah tidak ada.",
+      "noteGone": "Catatan ini sudah tidak ada.",
+      "editOwnNotes": "Anda hanya dapat mengubah catatan yang Anda tambahkan.",
+      "deleteOwnNotes": "Anda hanya dapat menghapus catatan yang Anda tambahkan."
+    },
+    "title": "Chief",
+    "description": "Satu daftar untuk kedua aliansi, diberi tag per aliansi. Khusus pimpinan: di sini chief adalah data, bukan pengguna.",
+    "add": "+ Tambah chief",
+    "emptyFiltered": "Tidak ada chief yang cocok dengan filter ini.",
+    "emptyNone": "Belum ada chief.",
+    "emptyFilteredHint": "Coba hapus filter atau cari hal lain.",
+    "emptyNoneHint": "Tambahkan chief pertama Anda untuk mulai menyusun daftar.",
+    "clearFilters": "Hapus filter",
+    "showing": "Menampilkan {from}-{to} dari {total}",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "stats": {
+      "total": "Total chief",
+      "main": "Akun utama",
+      "farm": "Akun farm",
+      "active": "Status aktif"
+    },
+    "toolbar": {
+      "searchLabel": "Cari chief",
+      "searchPlaceholder": "Cari berdasarkan nama atau ID chief",
+      "filters": "Filter",
+      "activeCount": ", {count} aktif"
+    },
+    "table": {
+      "chief": "Chief",
+      "chiefId": "ID chief",
+      "rLevel": "Level R",
+      "alliance": "Aliansi",
+      "account": "Akun",
+      "furnace": "Furnace",
+      "power": "Kekuatan",
+      "region": "Wilayah",
+      "status": "Status",
+      "actions": "Tindakan",
+      "edit": "Ubah",
+      "editAria": "Ubah {name}",
+      "mainLabel": "Utama:",
+      "unlinked": "Belum tertaut"
+    },
+    "filters": {
+      "title": "Filter",
+      "close": "Tutup filter",
+      "alliance": "Aliansi",
+      "accountType": "Jenis akun",
+      "rLevel": "Level R",
+      "status": "Status",
+      "region": "Wilayah",
+      "furnaceLevel": "Level Furnace",
+      "from": "Dari",
+      "to": "Sampai",
+      "any": "Apa saja",
+      "power": "Kekuatan",
+      "min": "Min",
+      "max": "Maks",
+      "minPlaceholder": "mis. 100M",
+      "maxPlaceholder": "mis. 500M",
+      "apply": "Terapkan filter",
+      "clearAll": "Hapus semua"
+    },
+    "form": {
+      "name": "Nama chief",
+      "namePlaceholder": "Nama dalam game",
+      "gameId": "ID chief",
+      "gameIdPlaceholder": "ID pemain dalam game",
+      "gameIdHelp": "ID numerik yang ditampilkan di profil game",
+      "rLevel": "Level R",
+      "rLevelHelp": "Pangkat aliansi",
+      "furnace": "Level Furnace",
+      "furnaceHelp": "1-30, lalu FC1-FC10",
+      "power": "Level kekuatan",
+      "powerPlaceholder": "mis. 120000000",
+      "powerHelp": "Angka lengkap, atau bentuk singkat seperti 312M",
+      "region": "Wilayah",
+      "alliance": "Aliansi",
+      "accountType": "Jenis akun",
+      "linkedMain": "Akun utama yang tertaut",
+      "linkedMainHelp": "Wajib untuk akun farm. Tampil di daftar sebagai tautan ke akun utama.",
+      "selectMain": "Pilih chief utama...",
+      "status": "Status",
+      "statusHelp": "Seberapa aktif chief ini. Dipakai untuk memfilter daftar.",
+      "save": "Simpan chief",
+      "addingFarmTitle": "Menambah akun farm?",
+      "addingFarmBody": "Atur jenis akun ke Farm dan pilih akun utamanya. Saat jenis adalah Utama, kolom akun utama yang tertaut disembunyikan.",
+      "linkedFarmsTitle": "Akun farm yang tertaut ke chief ini",
+      "farmEntry": "{name} ({alliance})",
+      "noFarms": "Belum ada akun farm yang tertaut.",
+      "addFarm": "+ Tambah akun farm"
+    },
+    "pages": {
+      "addTitle": "Tambah chief",
+      "editTitle": "Ubah chief",
+      "formDescription": "Aliansi dan jenis akun adalah hal terpisah: akun farm bisa berada di aliansi mana pun.",
+      "backToChiefs": "Chief"
+    },
+    "profile": {
+      "fallbackTitle": "Chief",
+      "editChief": "Ubah chief",
+      "profile": "Profil",
+      "chiefId": "ID chief",
+      "rLevel": "Level R",
+      "furnace": "Furnace",
+      "power": "Kekuatan",
+      "region": "Wilayah",
+      "alliance": "Aliansi",
+      "accountType": "Jenis akun",
+      "status": "Status",
+      "linkedFarms": "AKUN FARM YANG TERTAUT",
+      "mainAccount": "AKUN UTAMA",
+      "notLinked": "Belum tertaut ke akun utama. Ubah chief ini untuk menautkannya.",
+      "eventDetails": "Detail event",
+      "noEvents": "Belum tertaut ke event mana pun.",
+      "formerLeader": "Mantan pemimpin"
+    },
+    "remove": {
+      "button": "Hapus chief",
+      "title": "Hapus {name}?",
+      "body": "Ini menghapus permanen chief, penugasan event, dan catatannya.",
+      "farmNote": "Akun farm yang tertaut ({names}) tetap disimpan tetapi tautannya ke akun utama ini dilepas.",
+      "irreversible": "Tindakan ini tidak dapat dibatalkan."
+    },
+    "notes": {
+      "title": "Catatan",
+      "adminHint": "Anda admin situs, jadi Anda dapat mengubah atau menghapus catatan apa pun.",
+      "memberHint": "Anda hanya dapat mengubah atau menghapus catatan yang Anda tambahkan.",
+      "addLabel": "Tambah catatan",
+      "placeholder": "Hanya terlihat oleh pimpinan",
+      "savedWith": "Disimpan dengan nama dan tanggal Anda.",
+      "addButton": "Tambah catatan",
+      "editTitle": "Ubah catatan",
+      "noteLabel": "Catatan",
+      "saveNote": "Simpan catatan",
+      "deleteTitle": "Hapus catatan ini?",
+      "cannotUndo": "Tindakan ini tidak dapat dibatalkan.",
+      "deleteButton": "Hapus catatan",
+      "empty": "Belum ada catatan.",
+      "editAria": "Ubah catatan tanggal {when}",
+      "deleteAria": "Hapus catatan tanggal {when}"
+    },
+    "responsibilities": {
+      "title": "Tanggung jawab",
+      "dialogTitle": "Tanggung jawab untuk {name}",
+      "none": "Belum ada tanggung jawab. <link>Tambahkan satu</link> terlebih dahulu.",
+      "editAssignments": "Ubah penugasan",
+      "noneAssigned": "Belum ada tanggung jawab yang ditugaskan.",
+      "leadersOnly": "Hanya ditampilkan untuk chief R5 dan R4."
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "Tanggung jawab ini sudah tidak ada.",
+      "nameExists": "Tanggung jawab dengan nama ini sudah ada",
+      "chiefGone": "Chief ini sudah tidak ada.",
+      "leadersOnly": "Hanya chief R5 dan R4 yang dapat memegang tanggung jawab."
+    },
+    "title": "Tanggung jawab",
+    "description": "Tentukan apa yang dipegang tiap pemimpin, lalu tugaskan chief R5 dan R4 padanya. R5 atau R4 mana pun dapat mengubah.",
+    "add": "+ Tambah tanggung jawab",
+    "byResponsibility": "Menurut tanggung jawab",
+    "byLeader": "Menurut pemimpin",
+    "emptyTitle": "Belum ada tanggung jawab.",
+    "emptyBody": "Tambahkan satu, seperti Perekrutan atau Panggilan rally, lalu tugaskan pemimpin.",
+    "columns": {
+      "responsibility": "Tanggung jawab",
+      "description": "Deskripsi",
+      "assignedTo": "Ditugaskan kepada",
+      "actions": "Tindakan"
+    },
+    "editAria": "Ubah {name}",
+    "noLeaders": "Belum ada chief R5 atau R4. Tambahkan di halaman Chief.",
+    "count": "{count, plural, other {{amount} tanggung jawab}}",
+    "dialog": {
+      "addTitle": "Tambah tanggung jawab",
+      "editTitle": "Ubah tanggung jawab",
+      "name": "Nama",
+      "namePlaceholder": "mis. Perekrutan",
+      "description": "Deskripsi",
+      "assignedLeaders": "Pemimpin yang ditugaskan",
+      "leadersOnly": "Hanya chief R5 dan R4 yang dapat ditugaskan."
+    },
+    "delete": {
+      "title": "Hapus {name}?",
+      "body": "Ini menghapus tanggung jawab beserta penugasannya dari setiap pemimpin, termasuk profil chief mereka. Tindakan ini tidak dapat dibatalkan."
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "Event ini sudah tidak ada.",
+      "noFarmAlliance": "Belum ada aliansi farm yang disiapkan",
+      "slotsChanged": "Slot waktu berubah saat Anda mengedit. Tutup ini dan coba lagi.",
+      "somethingChanged": "Ada yang berubah saat Anda mengedit. Muat ulang halaman dan coba lagi."
+    },
+    "title": "Event",
+    "description": "Event yang dijalankan aliansi Anda dan waktu anggota dapat mengikutinya. Catat waktu teratas dari game, lalu tautkan chief ke waktu yang cocok untuk mereka. Waktu dalam UTC 24 jam.",
+    "emptyTitle": "Belum ada event.",
+    "emptyBody": "Tambahkan event pertama Anda, lalu catat waktu dari voting dalam game.",
+    "slotCount": "{count, plural, other {{amount} slot waktu}}",
+    "table": {
+      "event": "Event",
+      "alliance": "Aliansi",
+      "logged": "Waktu tercatat (UTC)",
+      "assigned": "Chief yang ditugaskan",
+      "regular": "Peserta tetap"
+    },
+    "new": {
+      "button": "+ Event baru",
+      "title": "Event baru",
+      "afterSaving": "Setelah menyimpan, tautkan chief ke waktu yang mereka pilih.",
+      "create": "Buat event"
+    },
+    "edit": {
+      "button": "Ubah event",
+      "title": "Ubah event",
+      "note": "Menghapus slot waktu membatalkan penugasan chief yang tertaut padanya. Mengubah siapa yang dikenai event menghapus chief di luar cakupan.",
+      "save": "Simpan event"
+    },
+    "form": {
+      "name": "Nama event",
+      "namePlaceholder": "mis. Bear Trap",
+      "appliesTo": "Berlaku untuk"
+    },
+    "slots": {
+      "heading": "Waktu teratas dari game (UTC 24 jam)",
+      "hint": "Catat waktu yang menang dalam voting dalam game. Jumlah suara bersifat opsional.",
+      "timeAria": "Waktu slot {number} (UTC)",
+      "timePlaceholder": "UTC 24 jam, mis. 20:00",
+      "votesAria": "Suara dalam game untuk slot {number}",
+      "votesPlaceholder": "Suara",
+      "removeAria": "Hapus slot {number}",
+      "add": "+ Tambah slot waktu"
+    },
+    "chips": {
+      "notRated": "Belum dinilai"
+    },
+    "delete": {
+      "button": "Hapus event",
+      "title": "Hapus {name}?",
+      "body": "Ini menghapus permanen event, slot waktunya, dan setiap penugasan chief. Tindakan ini tidak dapat dibatalkan.",
+      "sectionTitle": "Hapus event ini",
+      "sectionBody": "Menghapus event, waktunya, dan setiap tautan chief."
+    },
+    "copy": {
+      "button": "Salin daftar yang belum ditugaskan",
+      "copied": "{count, plural, other {{amount} nama disalin}}",
+      "failed": "Tidak dapat menyalin. Peramban Anda memblokir akses papan klip.",
+      "everyoneAssigned": "Semua sudah ditugaskan"
+    },
+    "detail": {
+      "fallbackTitle": "Event",
+      "back": "Event",
+      "description": "{scope}. Waktu dicatat dari voting dalam game; chief ditautkan secara manual. Partisipasi menunjukkan seberapa sering tiap chief ikut serta dalam event ini.",
+      "assignChiefs": "Tugaskan chief",
+      "bySlot": "Chief per slot waktu",
+      "topTime": "Waktu teratas",
+      "inGameVotes": "{votes} suara dalam game",
+      "chiefsAssigned": "{count, plural, other {{amount} chief ditugaskan}}",
+      "noneInSlot": "Belum ada chief yang tertaut ke waktu ini.",
+      "more": "+ {count} lagi",
+      "allChiefs": "Semua chief untuk event ini",
+      "noChiefs": "Belum ada chief yang berlaku untuk event ini. Tambahkan chief ke daftar terlebih dahulu.",
+      "columns": {
+        "chief": "Chief",
+        "alliance": "Aliansi",
+        "assignedTime": "Waktu yang ditugaskan",
+        "takesPart": "Ikut serta"
+      }
+    },
+    "assign": {
+      "title": "Tugaskan chief ke waktu",
+      "description": "Tautkan setiap chief ke slot waktu yang mereka pilih di game. Atur seberapa sering mereka biasanya ikut event ini.",
+      "back": "Rincian {name}",
+      "howOften": "Seberapa sering mereka ikut",
+      "howOftenAria": "Seberapa sering {name} ikut",
+      "show": "Tampilkan:",
+      "showGroup": "Tampilkan",
+      "all": "Semua chief",
+      "unassignedOnly": "Hanya yang belum ditugaskan",
+      "saveAll": "Simpan semua",
+      "noMatch": "Tidak ada chief yang cocok dengan tampilan ini.",
+      "chief": "Chief",
+      "alliance": "Aliansi",
+      "timeSlot": "Slot waktu",
+      "radioAria": "{name}: {slot}"
+    }
+  },
+  "meta": {
+    "description": "Pengelola aliansi yang di-host sendiri untuk pimpinan Whiteout Survival.",
+    "signIn": "Masuk",
+    "twoFactor": "Masuk dua langkah",
+    "invite": "Bergabung dengan tim pimpinan",
+    "reset": "Setel ulang kata sandi Anda",
+    "chiefs": "Chief",
+    "editChief": "Ubah chief",
+    "addChief": "Tambah chief",
+    "responsibilities": "Tanggung jawab",
+    "settings": "Aliansi & pengaturan",
+    "email": "Email",
+    "account": "Pengaturan akun",
+    "leadership": "Akses pimpinan",
+    "events": "Event",
+    "assign": "Tugaskan chief"
+  },
+  "login": {
+    "title": "Masuk",
+    "intro": "Khusus pimpinan. Minta undangan kepada pemimpin aliansi Anda jika belum punya akun.",
+    "passwordChanged": "Kata sandi Anda telah diubah. Masuk dengan yang baru.",
+    "identifier": "Nama pengguna atau email",
+    "password": "Kata sandi",
+    "submit": "Masuk"
+  },
+  "verify": {
+    "title": "Autentikasi dua faktor",
+    "intro": "Masukkan kode untuk menyelesaikan proses masuk.",
+    "code": "Kode",
+    "codeHelp": "Kode 6 digit dari aplikasi autentikator Anda, atau kode pemulihan.",
+    "submit": "Verifikasi",
+    "backToSignIn": "Kembali ke halaman masuk"
+  },
+  "labels": {
+    "region": {
+      "na_east": "NA Timur (UTC-5)",
+      "na_west": "NA Barat (UTC-8)",
+      "eu": "Eropa (UTC+1)",
+      "asia": "Asia (UTC+8)",
+      "sa": "Amerika Selatan (UTC-3)",
+      "oceania": "Oseania (UTC+10)"
+    },
+    "status": {
+      "active": "Aktif",
+      "casual": "Kadang-kadang",
+      "inactive": "Tidak aktif",
+      "away": "Pergi"
+    },
+    "accountType": {
+      "main": "Utama",
+      "farm": "Farm"
+    },
+    "scope": {
+      "both": "Kedua aliansi",
+      "main": "Aliansi utama",
+      "farm": "Aliansi farm"
+    },
+    "participation": {
+      "always": "Selalu",
+      "usually": "Biasanya",
+      "sometimes": "Kadang",
+      "rarely": "Jarang"
+    },
+    "scopeShort": {
+      "both": "Keduanya",
+      "main": "Utama",
+      "farm": "Farm"
+    }
+  },
+  "email": {
+    "title": "Email",
+    "description": "Undangan dikirim lewat SMTP dari kotak surat Anda sendiri.",
+    "formTitle": "Email (kotak surat Anda)",
+    "saved": "Pengaturan email tersimpan."
+  }
+}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Validation } from "@/i18n/validation";
 import { EVENT_SCOPES, PARTICIPATION_LEVELS } from "./labels";
 import { formatTimeOfDay, parseTimeOfDay } from "./time";
 
@@ -10,15 +11,15 @@ interface SlotInput {
   votes: number | null;
 }
 
-export const eventNameSchema = z
-  .string()
-  .trim()
-  .min(1, "Event name is required")
-  .max(60, "At most 60 characters");
+export const createEventNameSchema = (v: Validation) =>
+  z
+    .string()
+    .trim()
+    .min(1, v("fieldRequired", { field: v("fields.eventName") }))
+    .max(60, v("atMost", { max: 60 }));
 
-export const eventScopeSchema = z.enum(EVENT_SCOPES, {
-  message: "Choose who this event applies to",
-});
+export const createEventScopeSchema = (v: Validation) =>
+  z.enum(EVENT_SCOPES, { message: v("chooseEventScope") });
 
 interface RawSlotRow {
   id: string;
@@ -29,7 +30,7 @@ interface RawSlotRow {
 type SlotParseResult = { slots: SlotInput[]; error?: never } | { slots?: never; error: string };
 
 /** Rows with no time and no votes are blank and ignored. Slot ids come only from existing slots. */
-export function parseSlotRows(rows: RawSlotRow[]): SlotParseResult {
+export function parseSlotRows(rows: RawSlotRow[], v: Validation): SlotParseResult {
   const slots: SlotInput[] = [];
   const seen = new Set<number>();
 
@@ -38,13 +39,13 @@ export function parseSlotRows(rows: RawSlotRow[]): SlotParseResult {
     const votes = row.votes.trim();
     if (time === "" && votes === "") continue;
 
-    const label = `Time slot ${index + 1}`;
+    const number = index + 1;
     const minutes = parseTimeOfDay(time);
     if (minutes === null) {
-      return { error: `${label}: use a 24-hour UTC time such as 20:00.` };
+      return { error: v("slotTime", { number }) };
     }
     if (seen.has(minutes)) {
-      return { error: `${label}: ${formatTimeOfDay(minutes)} is already listed.` };
+      return { error: v("slotDuplicate", { number, time: formatTimeOfDay(minutes) }) };
     }
     seen.add(minutes);
 
@@ -52,13 +53,13 @@ export function parseSlotRows(rows: RawSlotRow[]): SlotParseResult {
     if (votes !== "") {
       voteCount = Number(votes);
       if (!/^\d+$/.test(votes) || voteCount > MAX_VOTES) {
-        return { error: `${label}: votes must be a whole number.` };
+        return { error: v("slotVotes", { number }) };
       }
     }
     slots.push({ id: row.id || undefined, minutes, votes: voteCount });
   }
 
-  if (slots.length === 0) return { error: "Add at least one time slot." };
+  if (slots.length === 0) return { error: v("needSlot") };
   return { slots };
 }
 

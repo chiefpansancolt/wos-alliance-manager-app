@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, Lilita_One } from "next/font/google";
+import { getLocale, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { directionOf } from "@/i18n/locales";
+import { PRODUCT_NAME } from "@/lib/brand";
 import { readPreferences } from "@/lib/preferencesServer";
 import "./globals.css";
 
@@ -15,21 +19,24 @@ const lilita = Lilita_One({
   variable: "--font-lilita",
 });
 
-export const metadata: Metadata = {
-  title: "Alliance Tracker",
-  description: "Self-hosted alliance manager for Whiteout Survival leadership.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("meta");
+  return { title: PRODUCT_NAME, description: t("description") };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { theme } = await readPreferences();
+  const [{ theme }, locale] = await Promise.all([readPreferences(), getLocale()]);
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={directionOf(locale)}
       data-theme={theme === "system" ? undefined : theme}
       className={`${plexSans.variable} ${lilita.variable}`}
       suppressHydrationWarning
     >
-      <body>{children}</body>
+      <body>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      </body>
     </html>
   );
 }

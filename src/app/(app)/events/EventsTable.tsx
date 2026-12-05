@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Panel } from "@/app/_shared/ui/Panel";
 import { TextLink } from "@/app/_shared/ui/Button";
 import type { EventScopeValue } from "@/lib/events/labels";
@@ -14,31 +15,28 @@ export interface EventRow {
   regular: number;
 }
 
-const slotCount = (row: EventRow) =>
-  `${row.slots.length} time slot${row.slots.length === 1 ? "" : "s"}`;
 const loggedTimes = (row: EventRow) =>
   row.slots.map((slot) => formatTimeOfDay(slot.minutes)).join(", ");
 
+const HEADERS = ["event", "alliance", "logged", "assigned", "regular"] as const;
+
 export function EventsTable({ rows }: { rows: EventRow[] }) {
+  const t = useTranslations("events");
+  const slotCount = (row: EventRow) =>
+    t("slotCount", { count: row.slots.length, amount: String(row.slots.length) });
   return (
     <>
-      <Panel className="hidden overflow-x-auto md:block">
+      <Panel className="relative hidden overflow-x-auto md:block">
         <table className="w-full min-w-[760px] border-collapse text-sm">
           <thead>
             <tr className="bg-subtle">
-              {[
-                "Event",
-                "Alliance",
-                "Logged times (UTC)",
-                "Chiefs assigned",
-                "Regular participants",
-              ].map((header) => (
+              {HEADERS.map((header) => (
                 <th
                   key={header}
                   scope="col"
                   className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
                 >
-                  {header}
+                  {t(`table.${header}`)}
                 </th>
               ))}
             </tr>
@@ -77,15 +75,15 @@ export function EventsTable({ rows }: { rows: EventRow[] }) {
             </div>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>
-                <div className="text-xs font-semibold text-muted">Logged times (UTC)</div>
+                <div className="text-xs font-semibold text-muted">{t("table.logged")}</div>
                 {loggedTimes(row)}
               </div>
               <div>
-                <div className="text-xs font-semibold text-muted">Chiefs assigned</div>
+                <div className="text-xs font-semibold text-muted">{t("table.assigned")}</div>
                 {row.assigned} / {row.eligible}
               </div>
               <div>
-                <div className="text-xs font-semibold text-muted">Regular participants</div>
+                <div className="text-xs font-semibold text-muted">{t("table.regular")}</div>
                 {row.regular}
               </div>
             </div>

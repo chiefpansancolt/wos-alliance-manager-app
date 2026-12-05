@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useTranslations } from "next-intl";
 import { Field } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
@@ -18,6 +19,7 @@ export function SignupForm({
   email: string;
   displayName: string;
 }) {
+  const t = useTranslations("invite");
   const [state, formAction] = useActionState(acceptInvite, initialFormState);
 
   return (
@@ -25,7 +27,7 @@ export function SignupForm({
       <input type="hidden" name="token" value={token} />
       <div className="flex flex-col gap-1.5">
         <label htmlFor="invite-email" className={LABEL_CLASS}>
-          Email
+          {t("email")}
         </label>
         <input
           id="invite-email"
@@ -36,12 +38,12 @@ export function SignupForm({
           className={`${INPUT_CLASS} bg-subtle`}
         />
         <p id="invite-email-note" className="text-xs text-muted">
-          Locked to the invited address
+          {t("emailLocked")}
         </p>
       </div>
       <Field
         name="displayName"
-        label="Display name"
+        label={t("displayName")}
         initialValue={displayName}
         autoComplete="name"
         state={state}
@@ -50,22 +52,22 @@ export function SignupForm({
       <Field
         name="password"
         type="password"
-        label="Password"
+        label={t("password")}
         autoComplete="new-password"
         state={state}
-        helperText={`At least ${MIN_PASSWORD_LENGTH} characters.`}
+        helperText={t("passwordHelp", { min: MIN_PASSWORD_LENGTH })}
         required
       />
       <Field
         name="confirmPassword"
         type="password"
-        label="Confirm password"
+        label={t("confirmPassword")}
         autoComplete="new-password"
         state={state}
         required
       />
       {state.error && <Alert severity="error">{state.error}</Alert>}
-      <SubmitButton>Create account</SubmitButton>
+      <SubmitButton>{t("submit")}</SubmitButton>
     </form>
   );
 }

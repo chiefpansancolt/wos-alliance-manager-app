@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useTranslations } from "next-intl";
 import { useFormStatus } from "react-dom";
 import { Field, SelectField } from "@/app/_shared/forms/Field";
 import { initialFormState } from "@/app/_shared/forms/formState";
@@ -44,10 +45,11 @@ function IntentButton({
 }
 
 function CloseButton({ onClose }: { onClose: () => void }) {
+  const common = useTranslations("common");
   return (
     <button
       type="button"
-      aria-label="Close"
+      aria-label={common("close")}
       onClick={onClose}
       className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-line hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"
     >
@@ -57,6 +59,10 @@ function CloseButton({ onClose }: { onClose: () => void }) {
 }
 
 function InviteForm({ options, onClose }: { options: InviteOptions; onClose: () => void }) {
+  const common = useTranslations("common");
+  const t = useTranslations("leadership.inviteDialog");
+  const labels = useTranslations("labels.scope");
+  const leadership = useTranslations("leadership");
   const [state, formAction] = useActionState<InviteState, FormData>(createInvite, initialFormState);
   const r5Taken = options.rankHolder !== null;
   const selectedRank = state.values?.rank ?? "R4";
@@ -67,7 +73,7 @@ function InviteForm({ options, onClose }: { options: InviteOptions; onClose: () 
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-center justify-between">
           <h2 id="invite-title" className="text-xl font-semibold">
-            Invite created
+            {t("created")}
           </h2>
           <CloseButton onClose={onClose} />
         </div>
@@ -80,9 +86,9 @@ function InviteForm({ options, onClose }: { options: InviteOptions; onClose: () 
           {state.link}
         </div>
         <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-3.5">
-          <CopyLinkButton link={state.link} label="Copy link" variant="outline" />
+          <CopyLinkButton link={state.link} label={t("copyLink")} variant="outline" />
           <Button variant="primary" onClick={onClose}>
-            Done
+            {common("done")}
           </Button>
         </div>
       </div>
@@ -93,31 +99,31 @@ function InviteForm({ options, onClose }: { options: InviteOptions; onClose: () 
     <form action={formAction} noValidate className="flex flex-col gap-4 p-5">
       <div className="flex items-center justify-between">
         <h2 id="invite-title" className="text-xl font-semibold">
-          Invite leadership
+          {t("title")}
         </h2>
         <CloseButton onClose={onClose} />
       </div>
       <Field
         name="email"
         type="email"
-        label="Email address"
-        placeholder="name@example.com"
+        label={t("email")}
+        placeholder={t("emailPlaceholder")}
         state={state}
         required
       />
       <Field
         name="displayName"
-        label="Display name"
-        placeholder="Leader or officer name"
+        label={t("displayName")}
+        placeholder={t("displayNamePlaceholder")}
         state={state}
         required
       />
-      <ChoiceGroup legend="Alliance rank" row error={state.fieldErrors?.rank}>
+      <ChoiceGroup legend={t("rank")} row error={state.fieldErrors?.rank}>
         <Choice
           type="radio"
           name="rank"
           value="R5"
-          label={r5Taken ? "R5 (taken)" : "R5"}
+          label={r5Taken ? t("r5Taken") : "R5"}
           disabled={r5Taken}
           defaultChecked={selectedRank === "R5" && !r5Taken}
         />
@@ -129,10 +135,9 @@ function InviteForm({ options, onClose }: { options: InviteOptions; onClose: () 
           defaultChecked={selectedRank !== "R5" || r5Taken}
         />
       </ChoiceGroup>
-      {r5Taken && (
+      {options.rankHolder !== null && (
         <p className="-mt-2 text-xs text-muted">
-          Only one R5 is allowed, and {options.rankHolder} holds it. Free it up first to invite a
-          new R5.
+          {t("r5TakenNote", { holder: options.rankHolder })}
         </p>
       )}
       <Choice
@@ -142,56 +147,50 @@ function InviteForm({ options, onClose }: { options: InviteOptions; onClose: () 
         className="items-start"
         label={
           <span>
-            <strong>Site admin</strong>
+            <strong>{t("siteAdmin")}</strong>
             <br />
-            <span className="text-xs text-muted">
-              Can invite people and edit settings and email. Not tied to rank, so an R4 can be
-              admin.
-            </span>
+            <span className="text-xs text-muted">{t("siteAdminBody")}</span>
           </span>
         }
       />
-      <ChoiceGroup legend="Alliances they can manage" row error={state.fieldErrors?.manages}>
+      <ChoiceGroup legend={t("manages")} row error={state.fieldErrors?.manages}>
         {options.alliances.map((alliance) => (
           <Choice
             key={alliance.kind}
             type="checkbox"
             name="manages"
             value={alliance.kind}
-            label={`${alliance.kind === "main" ? "Main" : "Farm"} alliance`}
+            label={labels(alliance.kind)}
             defaultChecked={echoedManages ? echoedManages.includes(alliance.kind) : true}
           />
         ))}
       </ChoiceGroup>
       <SelectField
         name="expiryDays"
-        label="Link expires"
+        label={t("linkExpires")}
         initialValue={String(options.defaultExpiryDays)}
         state={state}
       >
         {EXPIRY_DAY_OPTIONS.map((days) => (
           <option key={days} value={days}>
-            {days} days
+            {leadership("days", { count: days, amount: String(days) })}
           </option>
         ))}
       </SelectField>
       {state.error && <Alert severity="error">{state.error}</Alert>}
       <div className="flex flex-wrap gap-2">
         <IntentButton intent="email" disabled={!options.emailReady}>
-          Send by email
+          {t("sendByEmail")}
         </IntentButton>
-        <IntentButton intent="link">Generate link only</IntentButton>
+        <IntentButton intent="link">{t("linkOnly")}</IntentButton>
       </div>
       <p className="text-xs text-muted">
-        {options.emailReady ? (
-          "Emails go out through your own mailbox. Only leadership gets accounts."
-        ) : (
-          <>
-            Email is not set up yet, so you can only generate a link.{" "}
-            <TextLink href="/admin/email">Set up email</TextLink>.
-          </>
-        )}{" "}
-        Each link works once, because the email address is locked to the invite.
+        {options.emailReady
+          ? t("emailReadyNote")
+          : t.rich("emailNotReady", {
+              link: (chunks) => <TextLink href="/admin/email">{chunks}</TextLink>,
+            })}{" "}
+        {t("oneUse")}
       </p>
     </form>
   );

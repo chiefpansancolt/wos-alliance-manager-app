@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "返回",
+    "adminOnlyLabel": "僅限管理員。",
+    "adminOnlyBody": "其他管理層成員無法查看或開啟此頁面。",
+    "cancel": "取消",
+    "save": "儲存",
+    "edit": "編輯",
+    "delete": "刪除",
+    "close": "關閉",
+    "utcTime": "{time} UTC",
+    "unassigned": "未指派",
+    "done": "完成"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "領主",
+      "events": "活動",
+      "responsibilities": "職責",
+      "settings": "聯盟與設定",
+      "leadership": "管理層權限",
+      "email": "電子郵件"
+    },
+    "adminOnlyHeading": "僅限管理員",
+    "mainNavigation": "主要",
+    "viewing": "檢視範圍",
+    "viewingHeading": "檢視範圍",
+    "viewingOptions": {
+      "both": "全部",
+      "main": "主帳",
+      "farm": "副帳"
+    },
+    "accountSettings": "帳號設定",
+    "siteAdmin": "網站管理員",
+    "signOut": "登出",
+    "openMenu": "開啟選單",
+    "menu": "選單"
+  },
+  "allianceFields": {
+    "name": "聯盟名稱",
+    "tag": "標籤",
+    "tagPlaceholder": "例如 ABC",
+    "server": "州 / 伺服器",
+    "serverPlaceholder": "編號"
+  },
+  "smtp": {
+    "host": "SMTP 主機",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "連接埠",
+    "portPlaceholder": "587",
+    "username": "使用者名稱",
+    "usernamePlaceholder": "you@example.com",
+    "password": "密碼",
+    "keepPassword": "留空即可保留已儲存的密碼。",
+    "fromName": "寄件者名稱",
+    "fromNamePlaceholder": "聯盟盟主",
+    "fromAddress": "寄件者地址",
+    "fromAddressPlaceholder": "you@example.com",
+    "sending": "傳送中...",
+    "sendTest": "傳送測試郵件"
+  },
+  "validation": {
+    "enterIdentifier": "請輸入使用者名稱或電子郵件",
+    "enterPassword": "請輸入密碼",
+    "enterCurrentPassword": "請輸入目前的密碼",
+    "fieldRequired": "{field}為必填",
+    "fieldTooLong": "{field}最多 {max} 個字元",
+    "fields": {
+      "displayName": "顯示名稱",
+      "allianceName": "聯盟名稱",
+      "tag": "標籤",
+      "smtpHost": "SMTP 主機",
+      "fromName": "寄件者名稱",
+      "chiefName": "領主名稱",
+      "eventName": "活動名稱",
+      "name": "名稱"
+    },
+    "atMost": "最多 {max} 個字元",
+    "atLeast": "至少 {min} 個字元",
+    "passwordTooLong": "密碼最多 {max} 個字元",
+    "passwordsDoNotMatch": "兩次輸入的密碼不一致",
+    "usernameFormat": "請使用 3 到 32 個字母、數字、句點、連字號或底線",
+    "invalidEmail": "請輸入有效的電子郵件地址",
+    "publicUrl": "請輸入以 http 或 https 開頭的完整網址",
+    "chooseYourRank": "請選擇你的階級",
+    "chooseRank": "請選擇階級",
+    "enterStateNumber": "請輸入州編號",
+    "wholeNumber": "請輸入整數",
+    "validStateNumber": "請輸入有效的州編號",
+    "enterPort": "請輸入連接埠",
+    "portRange": "請輸入 1 到 65535 之間的連接埠",
+    "enterPower": "請輸入戰力",
+    "powerFormat": "請輸入數字，例如 312000000 或 312M",
+    "gameIdFormat": "請使用遊戲個人檔案中的數字 ID",
+    "chooseRLevel": "請選擇 R 等級",
+    "chooseFurnaceLevel": "請選擇 Furnace 等級",
+    "chooseRegion": "請選擇地區",
+    "chooseAlliance": "請選擇聯盟",
+    "chooseAccountType": "請選擇帳號類型",
+    "chooseMainChief": "請選擇主帳領主",
+    "chooseMainForFarm": "請選擇此副帳所屬的主帳領主",
+    "chooseStatus": "請選擇狀態",
+    "writeNoteFirst": "請先寫下備註",
+    "noteTooLong": "備註最多 {max} 個字元",
+    "chooseEventScope": "請選擇此活動適用的對象",
+    "slotTime": "時段 {number}：請使用 24 小時制 UTC 時間，例如 20:00。",
+    "slotDuplicate": "時段 {number}：{time} 已在清單中。",
+    "slotVotes": "時段 {number}：票數必須是整數。",
+    "needSlot": "請至少新增一個時段。",
+    "chooseAlliances": "請至少選擇一個聯盟",
+    "chooseExpiry": "請選擇連結的有效期限",
+    "enterCode": "請輸入應用程式中的 6 位數驗證碼",
+    "discordTooLong": "連結太長",
+    "discordFullLink": "請輸入完整連結，例如 https://discord.gg/yourcode",
+    "discordHost": "請使用 discord.gg 或 discord.com 的 https 連結",
+    "logoChoose": "請先選擇一張圖片。",
+    "logoTooBig": "圖片大於 1 MB。",
+    "logoType": "請使用 PNG、JPG 或 SVG 圖片。",
+    "logoScripts": "不允許包含指令碼或內嵌內容的 SVG 檔案。",
+    "fillEmailFirst": "傳送測試前，請先填寫上方的電子郵件設定。"
+  },
+  "mail": {
+    "notSetUp": "電子郵件尚未設定。",
+    "sendFailed": "無法傳送郵件",
+    "testSubject": "Alliance Tracker 測試郵件",
+    "testBody": "這是來自 Alliance Tracker 的測試郵件。你的電子郵件設定運作正常。",
+    "inviteSubject": "你受邀加入 Alliance Tracker",
+    "greeting": "{name}，你好：",
+    "inviteIntro": "{invitedBy} 邀請你以 {rank} 的身分加入 Alliance Tracker 管理層。",
+    "inviteCreate": "請透過此連結建立帳號：",
+    "inviteExpiry": "連結僅能使用一次，將於 {date} 失效。",
+    "resetSubject": "重設你的 Alliance Tracker 密碼",
+    "resetIntro": "{requestedBy} 寄給你設定新 Alliance Tracker 密碼的連結：",
+    "resetExpiry": "連結僅能使用一次，將在 {hours, plural, other {{amount} 小時}}後失效。",
+    "resetNote": "在你使用連結之前，目前的密碼仍然有效。如果你沒有預期會收到這封郵件，可以忽略。"
+  },
+  "settings": {
+    "farmInUse": "副帳聯盟中仍有 {parts}。請先移動或移除。",
+    "chiefCount": "{count, plural, other {{amount} 位領主}}",
+    "eventCount": "{count, plural, other {{amount} 個活動}}",
+    "testSent": "測試郵件已寄至 {to}。",
+    "title": "聯盟與設定",
+    "description": "最多可同時管理兩個聯盟，通常是一個主聯盟和一個副帳聯盟。",
+    "logo": {
+      "title": "網站標誌",
+      "hint": "顯示在每個頁面的左上角。留空則使用預設圖示。",
+      "preview": "預覽",
+      "dropTitle": "將圖片拖曳到這裡",
+      "orChoose": "或選擇檔案",
+      "formats": "PNG、JPG 或 SVG。正方形效果最佳，上限 1 MB。",
+      "inputAria": "標誌圖片",
+      "saved": "標誌已儲存。",
+      "upload": "上傳圖片",
+      "save": "儲存標誌",
+      "remove": "移除標誌",
+      "adminOnly": "只有網站管理員可以變更標誌。"
+    },
+    "discord": {
+      "title": "Discord 邀請連結",
+      "body": "儲存你聯盟 Discord 的邀請連結，讓任何盟主都能複製並分享。",
+      "label": "邀請連結",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "複製",
+      "copied": "已複製",
+      "copyFailed": "無法複製。請手動複製。",
+      "saved": "Discord 連結已儲存。",
+      "adminOnly": "只有網站管理員可以變更此連結。"
+    },
+    "alliances": {
+      "trackFarm": "同時管理副帳聯盟",
+      "saved": "聯盟已儲存。",
+      "save": "儲存聯盟",
+      "adminOnly": "只有網站管理員可以變更聯盟。"
+    }
+  },
+  "auth": {
+    "invalidCredentials": "使用者名稱或密碼無效。",
+    "lockedOut": "失敗次數過多。請 15 分鐘後再試。",
+    "invalidCode": "驗證碼無效。請再試一次，或使用復原碼。"
+  },
+  "setup": {
+    "databaseNotReady": "資料庫尚未就緒。請先解決上方的狀態問題，然後重新載入此頁面。",
+    "passwordRequired": "密碼為必填",
+    "headerLabel": "首次設定",
+    "steps": {
+      "database": "資料庫",
+      "admin": "管理員帳號",
+      "alliances": "聯盟",
+      "email": "電子郵件",
+      "finish": "完成"
+    },
+    "database": {
+      "title": "歡迎。讓我們來設定你的伺服器。",
+      "description": "此步驟只會執行一次，在任何人登入之前。大約需要幾分鐘。",
+      "connection": "Postgres 資料庫連線",
+      "connected": "已連線",
+      "notConnected": "未連線",
+      "tables": "資料表已建立",
+      "done": "完成",
+      "notReady": "未就緒",
+      "unreachable": "伺服器無法連到 Postgres。請檢查伺服器設定中的 DATABASE_URL，然後重新載入此頁面。",
+      "needsMigration": "可以連到 Postgres，但資料表尚未建立。請執行資料庫遷移，然後重新載入此頁面。",
+      "fromSettings": "資料庫連線來自伺服器設定，而不是此頁面。",
+      "publicUrl": "此網站的公開網址",
+      "publicUrlPlaceholder": "https://your-domain",
+      "publicUrlHelp": "用於你寄出的註冊連結。",
+      "continue": "繼續"
+    },
+    "admin": {
+      "title": "建立網站管理員帳號",
+      "description": "管理員負責管理電子郵件和管理層權限。管理員可以是任何階級。",
+      "username": "使用者名稱",
+      "displayName": "顯示名稱",
+      "displayNamePlaceholder": "顯示給其他管理層的名稱",
+      "email": "電子郵件",
+      "emailPlaceholder": "you@example.com",
+      "emailHelp": "用於登入和重設密碼。",
+      "password": "密碼",
+      "keepPassword": "留空即可保留目前的密碼。",
+      "passwordHelp": "至少 {min} 個字元。",
+      "confirmPassword": "確認密碼",
+      "rank": "你在聯盟中的階級",
+      "continue": "繼續"
+    },
+    "alliances": {
+      "title": "設定你的聯盟",
+      "description": "最多可一起管理兩個聯盟，通常是一個主聯盟和一個副帳聯盟。",
+      "main": "主聯盟",
+      "farm": "副帳聯盟（選填）",
+      "trackFarm": "同時管理副帳聯盟",
+      "continue": "繼續"
+    },
+    "email": {
+      "title": "連接你的電子郵件（選填）",
+      "description": "邀請會從你自己的信箱寄出。你可以先略過，之後再到「電子郵件」設定，該頁面只有管理員能開啟。",
+      "skip": "暫時略過",
+      "continue": "繼續"
+    },
+    "finish": {
+      "title": "檢查並完成",
+      "description": "之後你可以在設定中變更所有內容。",
+      "database": "資料庫",
+      "databaseValue": "已連線",
+      "admin": "網站管理員（{rank}）",
+      "alliances": "聯盟",
+      "mainAndFarm": "主聯盟 + 副帳聯盟",
+      "mainOnly": "僅主聯盟",
+      "email": "電子郵件",
+      "emailConfigured": "已設定",
+      "emailSkipped": "暫時略過",
+      "next": "下一步：新增你的領主，然後邀請其他管理層成員。",
+      "submit": "完成設定"
+    }
+  },
+  "invite": {
+    "invalidLink": "此邀請連結已失效。請向聯盟盟主索取新的連結。",
+    "accountExists": "已有使用此電子郵件的帳號。",
+    "r5Exists": "已經有一位 R5。請向聯盟盟主索取新的邀請。",
+    "changed": "建立帳號時出現了變動。請再試一次。",
+    "linkInvalidTitle": "此連結無效或已過期",
+    "linkInvalidBody": "請向聯盟盟主索取新的邀請連結。",
+    "title": "加入管理層",
+    "introRank": "你受邀的階級是 <strong>{rank}</strong>。",
+    "introAccess": "你受邀的階級是 <strong>{rank}</strong>，可存取{alliances, plural, other {<strong>{names}</strong>聯盟}}。",
+    "introNote": "階級和權限由你的邀請決定。",
+    "email": "電子郵件",
+    "emailLocked": "已鎖定為受邀地址",
+    "displayName": "顯示名稱",
+    "password": "密碼",
+    "passwordHelp": "至少 {min} 個字元。",
+    "confirmPassword": "確認密碼",
+    "submit": "建立帳號"
+  },
+  "reset": {
+    "invalidLink": "此重設連結已失效。請網站管理員重新寄送。",
+    "title": "設定新密碼",
+    "intro": "為 <strong>{name}</strong> 設定。你會在所有裝置上登出，需要重新登入。",
+    "linkInvalidTitle": "此連結無效或已過期",
+    "linkInvalidBody": "請網站管理員寄送新的重設郵件給你。",
+    "newPassword": "新密碼",
+    "passwordHelp": "至少 {min} 個字元。",
+    "confirmPassword": "確認新密碼",
+    "submit": "設定新密碼"
+  },
+  "account": {
+    "errors": {
+      "locked": "錯誤密碼次數過多。請 15 分鐘後再試。",
+      "usernameInUse": "此使用者名稱已被使用",
+      "emailInUse": "此電子郵件已被使用",
+      "currentPasswordWrong": "目前的密碼不正確",
+      "passwordWrong": "密碼不正確",
+      "twoFactorAlreadyOn": "雙重驗證已啟用。",
+      "twoFactorNotOn": "雙重驗證尚未啟用。",
+      "startAgain": "請重新開始設定。",
+      "codeWrong": "驗證碼不正確。請檢查應用程式後再試一次。"
+    },
+    "title": "帳號設定",
+    "description": "這些設定只會影響你自己的登入。",
+    "profile": {
+      "title": "個人檔案",
+      "username": "使用者名稱",
+      "usernameHelp": "用於登入。",
+      "displayName": "顯示名稱",
+      "displayNamePlaceholder": "顯示給其他管理層的名稱",
+      "displayNameHelp": "顯示在備註和指派中。",
+      "email": "電子郵件",
+      "emailHelp": "用於登入和重設密碼。",
+      "saved": "個人檔案已儲存。",
+      "save": "儲存個人檔案"
+    },
+    "password": {
+      "title": "密碼",
+      "current": "目前的密碼",
+      "new": "新密碼",
+      "help": "至少 {min} 個字元。",
+      "confirm": "確認新密碼",
+      "saved": "密碼已更新。你的其他裝置已登出。",
+      "update": "更新密碼"
+    },
+    "preferences": {
+      "title": "偏好設定",
+      "language": "語言",
+      "dateFormat": "日期格式",
+      "numberFormat": "數字格式",
+      "numberHelp": "用於戰力和其他數字。",
+      "theme": "主題",
+      "utcNote": "活動時間一律以 24 小時制 UTC 顯示。",
+      "saved": "偏好設定已儲存。",
+      "save": "儲存偏好設定",
+      "themes": {
+        "system": "跟隨裝置",
+        "light": "淺色",
+        "dark": "深色"
+      },
+      "dates": {
+        "iso": "YYYY-MM-DD (2026-12-04)",
+        "us": "MM/DD/YYYY (12/04/2026)",
+        "eu": "DD/MM/YYYY (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "雙重驗證",
+      "enabled": "已啟用",
+      "notEnabled": "未啟用",
+      "intro": "除了密碼之外，每次登入還需要驗證器應用程式中的驗證碼。",
+      "newCodes": "產生新的復原碼",
+      "turnOff": "關閉",
+      "codesLeft": "{count, plural, other {還剩 {amount} 個復原碼。}}",
+      "setUp": "設定驗證器應用程式",
+      "codesAfter": "啟用雙重驗證後會顯示復原碼。",
+      "codesIntro": "如果你遺失了驗證器應用程式，每個復原碼可使用一次。請妥善保存，之後不會再顯示。",
+      "copyCodes": "複製復原碼",
+      "copied": "已複製",
+      "download": "下載",
+      "savedCodes": "我已儲存復原碼",
+      "isOn": "雙重驗證已啟用",
+      "setupTitle": "設定雙重驗證",
+      "step1": "1. 使用驗證器應用程式掃描",
+      "qrAlt": "驗證器應用程式的 QR 碼",
+      "cannotScan": "無法掃描？請改為輸入此金鑰：",
+      "step2": "2. 輸入應用程式中的 6 位數驗證碼",
+      "afterThis": "之後你會取得一次性復原碼。請妥善保存。",
+      "verify": "驗證並啟用",
+      "newCodesTitle": "新的復原碼",
+      "regenerateTitle": "產生新的復原碼",
+      "disableTitle": "關閉雙重驗證",
+      "regenerateBody": "舊的復原碼將失效。請輸入密碼以繼續。",
+      "disableBody": "之後登入只需要密碼。請輸入密碼以繼續。",
+      "password": "密碼",
+      "makeCodes": "產生新復原碼"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "請從已設定的聯盟中選擇",
+      "emailHasAccount": "已有人使用此電子郵件註冊帳號",
+      "pendingInvite": "此電子郵件已有待處理的邀請。請先撤銷，再寄送新的邀請",
+      "onlyOneR5": "只允許一位 R5，目前由 {holder} 擔任",
+      "siteNotSetUp": "網站尚未設定。",
+      "cannotRemoveSelf": "你不能移除自己的權限。",
+      "needOneAdmin": "至少需要保留一位網站管理員。",
+      "leaderGone": "此盟主已不存在。",
+      "resetSelf": "請在帳號頁面變更你自己的密碼。",
+      "resetEmailFailed": "郵件無法寄出（{error}）。"
+    },
+    "notices": {
+      "inviteCreated": "邀請連結已建立。",
+      "inviteSent": "邀請已寄至 {email}。",
+      "emailFailedShare": "郵件無法寄出（{error}）。請自行分享連結。"
+    },
+    "title": "管理層權限",
+    "description": "只有 R5 和 R4 可以登入。R5 只有一位；網站管理員可以是任何階級。領主只作為記錄管理，不需要帳號。",
+    "invite": "+ 邀請管理層成員",
+    "listTitle": "管理層與邀請",
+    "columns": {
+      "person": "成員",
+      "rank": "階級",
+      "siteAdmin": "網站管理員",
+      "manages": "管理範圍",
+      "expires": "到期",
+      "status": "狀態",
+      "actions": "操作"
+    },
+    "you": "（你）",
+    "yes": "是",
+    "no": "否",
+    "status": {
+      "active": "有效",
+      "pending": "待處理",
+      "expired": "已過期"
+    },
+    "manages": "管理 {alliances}",
+    "expiresLabel": "到期時間：{when}",
+    "noAlliances": "無",
+    "expiry": {
+      "na": "不適用",
+      "expired": "已過期",
+      "days": "{count, plural, other {{amount} 天後}}",
+      "hours": "{count, plural, other {{amount} 小時後}}"
+    },
+    "resetPassword": "重設密碼",
+    "setUpEmailFirst": "請先設定電子郵件",
+    "resetAria": "重設 {name} 的密碼",
+    "revoke": "撤銷",
+    "revokeAria": "撤銷 {target}",
+    "signUp": {
+      "title": "管理層註冊",
+      "body": "註冊僅限邀請：需要有效的邀請連結，且每個連結只能使用一次。",
+      "defaultExpiry": "連結預設有效期限",
+      "startLength": "新的邀請將採用此時長。",
+      "saved": "已儲存。"
+    },
+    "days": "{count, plural, other {{amount} 天}}",
+    "inviteDialog": {
+      "created": "邀請已建立",
+      "title": "邀請管理層成員",
+      "copyLink": "複製連結",
+      "email": "電子郵件地址",
+      "emailPlaceholder": "name@example.com",
+      "displayName": "顯示名稱",
+      "displayNamePlaceholder": "盟主或幹部姓名",
+      "rank": "聯盟階級",
+      "r5Taken": "R5（已有人）",
+      "r5TakenNote": "只允許一位 R5，目前由 {holder} 擔任。請先讓出該職位，再邀請新的 R5。",
+      "siteAdmin": "網站管理員",
+      "siteAdminBody": "可以邀請他人並編輯設定和電子郵件。與階級無關，因此 R4 也可以成為管理員。",
+      "manages": "可管理的聯盟",
+      "linkExpires": "連結有效期限",
+      "sendByEmail": "透過電子郵件寄送",
+      "linkOnly": "僅產生連結",
+      "emailReadyNote": "郵件會從你自己的信箱寄出。只有管理層成員才會取得帳號。",
+      "emailNotReady": "電子郵件尚未設定，因此只能產生連結。<link>設定電子郵件</link>。",
+      "oneUse": "每個連結只能使用一次，因為電子郵件地址已鎖定到該邀請。"
+    },
+    "resetDialog": {
+      "sentTitle": "重設郵件已寄出",
+      "sentBody": "包含重設連結的郵件已寄至 {email}。",
+      "title": "重設 {name} 的密碼？",
+      "body": "這會寄給 {email} 設定新密碼的連結。連結僅能使用一次，將在 {hours, plural, other {{amount} 小時}}後失效。你看不到該連結。對方使用連結之前，目前的密碼仍然有效。",
+      "send": "寄送重設郵件"
+    },
+    "revokeDialog": {
+      "inviteTitle": "撤銷寄給 {email} 的邀請？",
+      "userTitle": "移除 {name} 的權限？",
+      "inviteBody": "邀請連結會立即失效。",
+      "userBody": "對方會被登出，且無法再登入。對方寫下的備註會保留在領主個人檔案中。",
+      "revokeInvite": "撤銷邀請",
+      "removeAccess": "移除權限"
+    },
+    "copy": {
+      "copied": "已複製",
+      "announceCopied": "連結已複製",
+      "announceFailed": "無法複製連結"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "此聯盟尚未設定",
+      "gameIdExists": "已存在相同 ID 的領主",
+      "chooseMainAccount": "請選擇主帳",
+      "hasLinkedFarms": "此領主有已連結的副帳。請先移動或取消連結。",
+      "chiefGone": "此領主已不存在。",
+      "noteGone": "此備註已不存在。",
+      "editOwnNotes": "你只能編輯自己新增的備註。",
+      "deleteOwnNotes": "你只能刪除自己新增的備註。"
+    },
+    "title": "領主",
+    "description": "兩個聯盟共用一份清單，並依聯盟標記。僅限管理層：這裡的領主只是記錄，不是使用者。",
+    "add": "+ 新增領主",
+    "emptyFiltered": "沒有符合這些篩選條件的領主。",
+    "emptyNone": "還沒有領主。",
+    "emptyFilteredHint": "試著移除某個篩選條件，或搜尋其他內容。",
+    "emptyNoneHint": "新增你的第一位領主，開始建立名冊。",
+    "clearFilters": "清除篩選",
+    "showing": "顯示第 {from}-{to} 筆，共 {total} 筆",
+    "prev": "上一頁",
+    "next": "下一頁",
+    "stats": {
+      "total": "領主總數",
+      "main": "主帳",
+      "farm": "副帳",
+      "active": "活躍狀態"
+    },
+    "toolbar": {
+      "searchLabel": "搜尋領主",
+      "searchPlaceholder": "依領主名稱或 ID 搜尋",
+      "filters": "篩選",
+      "activeCount": "，已啟用 {count} 項"
+    },
+    "table": {
+      "chief": "領主",
+      "chiefId": "領主 ID",
+      "rLevel": "R 等級",
+      "alliance": "聯盟",
+      "account": "帳號",
+      "furnace": "Furnace",
+      "power": "戰力",
+      "region": "地區",
+      "status": "狀態",
+      "actions": "操作",
+      "edit": "編輯",
+      "editAria": "編輯 {name}",
+      "mainLabel": "主帳：",
+      "unlinked": "未連結"
+    },
+    "filters": {
+      "title": "篩選",
+      "close": "關閉篩選",
+      "alliance": "聯盟",
+      "accountType": "帳號類型",
+      "rLevel": "R 等級",
+      "status": "狀態",
+      "region": "地區",
+      "furnaceLevel": "Furnace 等級",
+      "from": "從",
+      "to": "到",
+      "any": "不限",
+      "power": "戰力",
+      "min": "最小",
+      "max": "最大",
+      "minPlaceholder": "例如 100M",
+      "maxPlaceholder": "例如 500M",
+      "apply": "套用篩選",
+      "clearAll": "全部清除"
+    },
+    "form": {
+      "name": "領主名稱",
+      "namePlaceholder": "遊戲內名稱",
+      "gameId": "領主 ID",
+      "gameIdPlaceholder": "遊戲內玩家 ID",
+      "gameIdHelp": "遊戲個人檔案中顯示的數字 ID",
+      "rLevel": "R 等級",
+      "rLevelHelp": "聯盟階級",
+      "furnace": "Furnace 等級",
+      "furnaceHelp": "1-30，然後是 FC1-FC10",
+      "power": "戰力",
+      "powerPlaceholder": "例如 120000000",
+      "powerHelp": "完整數字，或簡寫如 312M",
+      "region": "地區",
+      "alliance": "聯盟",
+      "accountType": "帳號類型",
+      "linkedMain": "連結的主帳",
+      "linkedMainHelp": "副帳必填。在名冊中顯示為指向主帳的連結。",
+      "selectMain": "選擇主帳領主...",
+      "status": "狀態",
+      "statusHelp": "此領主的活躍程度。用於篩選名冊。",
+      "save": "儲存領主",
+      "addingFarmTitle": "要新增副帳嗎？",
+      "addingFarmBody": "將帳號類型設為「副帳」並選擇其主帳。類型為「主帳」時，連結主帳欄位會隱藏。",
+      "linkedFarmsTitle": "與此領主連結的副帳",
+      "farmEntry": "{name}（{alliance}）",
+      "noFarms": "還沒有連結的副帳。",
+      "addFarm": "+ 新增副帳"
+    },
+    "pages": {
+      "addTitle": "新增領主",
+      "editTitle": "編輯領主",
+      "formDescription": "聯盟和帳號類型是各自獨立的：副帳可以在任一聯盟中。",
+      "backToChiefs": "領主"
+    },
+    "profile": {
+      "fallbackTitle": "領主",
+      "editChief": "編輯領主",
+      "profile": "個人檔案",
+      "chiefId": "領主 ID",
+      "rLevel": "R 等級",
+      "furnace": "Furnace",
+      "power": "戰力",
+      "region": "地區",
+      "alliance": "聯盟",
+      "accountType": "帳號類型",
+      "status": "狀態",
+      "linkedFarms": "連結的副帳",
+      "mainAccount": "主帳",
+      "notLinked": "未連結主帳。請編輯此領主來連結一個。",
+      "eventDetails": "活動詳情",
+      "noEvents": "尚未連結任何活動。",
+      "formerLeader": "前任盟主"
+    },
+    "remove": {
+      "button": "移除領主",
+      "title": "移除 {name}？",
+      "body": "這會永久刪除該領主、其活動指派和備註。",
+      "farmNote": "已連結的副帳（{names}）會保留，但會與此主帳取消連結。",
+      "irreversible": "此操作無法復原。"
+    },
+    "notes": {
+      "title": "備註",
+      "adminHint": "你是網站管理員，因此可以編輯或刪除任何備註。",
+      "memberHint": "你只能編輯或刪除自己新增的備註。",
+      "addLabel": "新增備註",
+      "placeholder": "僅管理層可見",
+      "savedWith": "將連同你的姓名和日期一起儲存。",
+      "addButton": "新增備註",
+      "editTitle": "編輯備註",
+      "noteLabel": "備註",
+      "saveNote": "儲存備註",
+      "deleteTitle": "刪除此備註？",
+      "cannotUndo": "此操作無法復原。",
+      "deleteButton": "刪除備註",
+      "empty": "還沒有備註。",
+      "editAria": "編輯 {when} 的備註",
+      "deleteAria": "刪除 {when} 的備註"
+    },
+    "responsibilities": {
+      "title": "職責",
+      "dialogTitle": "{name} 的職責",
+      "none": "還沒有職責。請先<link>新增一個</link>。",
+      "editAssignments": "編輯指派",
+      "noneAssigned": "未指派職責。",
+      "leadersOnly": "僅對 R5 和 R4 領主顯示。"
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "此職責已不存在。",
+      "nameExists": "已存在同名的職責",
+      "chiefGone": "此領主已不存在。",
+      "leadersOnly": "只有 R5 和 R4 領主可以擔任職責。"
+    },
+    "title": "職責",
+    "description": "定義每位盟主負責的內容，然後為其指派 R5 和 R4 領主。任何 R5 或 R4 都可以編輯。",
+    "add": "+ 新增職責",
+    "byResponsibility": "依職責",
+    "byLeader": "依盟主",
+    "emptyTitle": "還沒有職責。",
+    "emptyBody": "新增一項職責，例如招募或集結召集，然後為其指派盟主。",
+    "columns": {
+      "responsibility": "職責",
+      "description": "說明",
+      "assignedTo": "指派給",
+      "actions": "操作"
+    },
+    "editAria": "編輯 {name}",
+    "noLeaders": "還沒有 R5 或 R4 領主。請在「領主」頁面新增。",
+    "count": "{count, plural, other {{amount} 項職責}}",
+    "dialog": {
+      "addTitle": "新增職責",
+      "editTitle": "編輯職責",
+      "name": "名稱",
+      "namePlaceholder": "例如 招募",
+      "description": "說明",
+      "assignedLeaders": "已指派的盟主",
+      "leadersOnly": "只能指派 R5 和 R4 領主。"
+    },
+    "delete": {
+      "title": "刪除 {name}？",
+      "body": "這會從所有盟主處移除該職責及其指派，包括他們的領主個人檔案。此操作無法復原。"
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "此活動已不存在。",
+      "noFarmAlliance": "尚未設定副帳聯盟",
+      "slotsChanged": "編輯期間時段發生了變動。請關閉後再試一次。",
+      "somethingChanged": "編輯期間發生了變動。請重新載入頁面後再試一次。"
+    },
+    "title": "活動",
+    "description": "你的聯盟舉辦的活動，以及成員可以參加的時間。記錄遊戲中的熱門時間，然後把領主連結到適合他們的時間。時間為 24 小時制 UTC。",
+    "emptyTitle": "還沒有活動。",
+    "emptyBody": "新增你的第一個活動，然後記錄遊戲內投票得出的時間。",
+    "slotCount": "{count, plural, other {{amount} 個時段}}",
+    "table": {
+      "event": "活動",
+      "alliance": "聯盟",
+      "logged": "已記錄時間 (UTC)",
+      "assigned": "已指派領主",
+      "regular": "固定參與者"
+    },
+    "new": {
+      "button": "+ 新增活動",
+      "title": "新增活動",
+      "afterSaving": "儲存後，把領主連結到他們選擇的時間。",
+      "create": "建立活動"
+    },
+    "edit": {
+      "button": "編輯活動",
+      "title": "編輯活動",
+      "note": "移除時段會取消指派與其連結的領主。變更活動適用對象會移除不在範圍內的領主。",
+      "save": "儲存活動"
+    },
+    "form": {
+      "name": "活動名稱",
+      "namePlaceholder": "例如 Bear Trap",
+      "appliesTo": "適用於"
+    },
+    "slots": {
+      "heading": "遊戲中的熱門時間（24 小時制 UTC）",
+      "hint": "記錄在遊戲內投票中勝出的時間。票數為選填。",
+      "timeAria": "時段 {number} 的時間 (UTC)",
+      "timePlaceholder": "24 小時制 UTC，例如 20:00",
+      "votesAria": "時段 {number} 的遊戲內票數",
+      "votesPlaceholder": "票數",
+      "removeAria": "移除時段 {number}",
+      "add": "+ 新增時段"
+    },
+    "chips": {
+      "notRated": "未評級"
+    },
+    "delete": {
+      "button": "刪除活動",
+      "title": "刪除 {name}？",
+      "body": "這會永久刪除該活動、其時段和所有領主指派。此操作無法復原。",
+      "sectionTitle": "移除此活動",
+      "sectionBody": "刪除該活動、其時間以及所有領主連結。"
+    },
+    "copy": {
+      "button": "複製未指派名單",
+      "copied": "{count, plural, other {已複製 {amount} 個名字}}",
+      "failed": "無法複製。你的瀏覽器封鎖了剪貼簿存取。",
+      "everyoneAssigned": "所有人都已指派"
+    },
+    "detail": {
+      "fallbackTitle": "活動",
+      "back": "活動",
+      "description": "{scope}。時間來自遊戲內投票；領主需手動連結。參與度顯示每位領主參加此活動的頻率。",
+      "assignChiefs": "指派領主",
+      "bySlot": "依時段檢視領主",
+      "topTime": "熱門時間",
+      "inGameVotes": "{votes} 個遊戲內投票",
+      "chiefsAssigned": "{count, plural, other {已指派 {amount} 位領主}}",
+      "noneInSlot": "還沒有領主連結到此時間。",
+      "more": "+ 另有 {count} 位",
+      "allChiefs": "此活動的所有領主",
+      "noChiefs": "還沒有適用於此活動的領主。請先把領主新增到名冊。",
+      "columns": {
+        "chief": "領主",
+        "alliance": "聯盟",
+        "assignedTime": "已指派時間",
+        "takesPart": "參與情況"
+      }
+    },
+    "assign": {
+      "title": "為領主指派時間",
+      "description": "把每位領主連結到他們在遊戲中選擇的時段。設定他們平常參加此活動的頻率。",
+      "back": "{name} 詳情",
+      "howOften": "參與頻率",
+      "howOftenAria": "{name} 的參與頻率",
+      "show": "顯示：",
+      "showGroup": "顯示",
+      "all": "所有領主",
+      "unassignedOnly": "僅未指派",
+      "saveAll": "全部儲存",
+      "noMatch": "沒有符合此檢視的領主。",
+      "chief": "領主",
+      "alliance": "聯盟",
+      "timeSlot": "時段",
+      "radioAria": "{name}：{slot}"
+    }
+  },
+  "meta": {
+    "description": "為 Whiteout Survival 管理層打造的自行架設聯盟管理工具。",
+    "signIn": "登入",
+    "twoFactor": "兩步驟登入",
+    "invite": "加入管理層",
+    "reset": "重設你的密碼",
+    "chiefs": "領主",
+    "editChief": "編輯領主",
+    "addChief": "新增領主",
+    "responsibilities": "職責",
+    "settings": "聯盟與設定",
+    "email": "電子郵件",
+    "account": "帳號設定",
+    "leadership": "管理層權限",
+    "events": "活動",
+    "assign": "指派領主"
+  },
+  "login": {
+    "title": "登入",
+    "intro": "僅限管理層。如果你沒有帳號，請向聯盟盟主索取邀請。",
+    "passwordChanged": "你的密碼已變更。請使用新密碼登入。",
+    "identifier": "使用者名稱或電子郵件",
+    "password": "密碼",
+    "submit": "登入"
+  },
+  "verify": {
+    "title": "雙重驗證",
+    "intro": "輸入驗證碼以完成登入。",
+    "code": "驗證碼",
+    "codeHelp": "驗證器應用程式中的 6 位數驗證碼，或復原碼。",
+    "submit": "驗證",
+    "backToSignIn": "返回登入"
+  },
+  "labels": {
+    "region": {
+      "na_east": "北美東部 (UTC-5)",
+      "na_west": "北美西部 (UTC-8)",
+      "eu": "歐洲 (UTC+1)",
+      "asia": "亞洲 (UTC+8)",
+      "sa": "南美 (UTC-3)",
+      "oceania": "大洋洲 (UTC+10)"
+    },
+    "status": {
+      "active": "活躍",
+      "casual": "偶爾",
+      "inactive": "不活躍",
+      "away": "離開"
+    },
+    "accountType": {
+      "main": "主帳",
+      "farm": "副帳"
+    },
+    "scope": {
+      "both": "兩個聯盟",
+      "main": "主聯盟",
+      "farm": "副帳聯盟"
+    },
+    "participation": {
+      "always": "總是",
+      "usually": "通常",
+      "sometimes": "有時",
+      "rarely": "很少"
+    },
+    "scopeShort": {
+      "both": "全部",
+      "main": "主帳",
+      "farm": "副帳"
+    }
+  },
+  "email": {
+    "title": "電子郵件",
+    "description": "邀請會透過 SMTP 從你自己的信箱寄出。",
+    "formTitle": "電子郵件（你的信箱）",
+    "saved": "電子郵件設定已儲存。"
+  }
+}

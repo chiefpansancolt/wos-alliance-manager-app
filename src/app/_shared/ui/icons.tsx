@@ -1,3 +1,5 @@
+import clsx from "clsx";
+
 interface IconProps {
   className?: string;
 }
@@ -53,6 +55,15 @@ export function CheckCircleIcon({ className }: IconProps) {
     <svg {...base} className={className}>
       <circle cx="12" cy="12" r="9" />
       <path d="M8 12.5l2.7 2.7L16 9.8" />
+    </svg>
+  );
+}
+
+/** Points toward the start of the line, so it flips in right-to-left languages. */
+export function BackArrowIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={clsx("rtl:-scale-x-100", className)}>
+      <path d="M19 12H5M11 6l-6 6 6 6" />
     </svg>
   );
 }

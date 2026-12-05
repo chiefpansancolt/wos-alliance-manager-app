@@ -1,4 +1,6 @@
+import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/app/_shared/PageHeader";
+import { pageTitle } from "@/i18n/metadata";
 import { requireUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/prisma";
 import { getLogoVersion } from "@/lib/siteLogo";
@@ -6,10 +8,12 @@ import { AlliancesSection } from "./AlliancesSection";
 import { DiscordSection } from "./DiscordSection";
 import { LogoSection } from "./LogoSection";
 
-export const metadata = { title: "Alliances & settings | Alliance Tracker" };
+export async function generateMetadata() {
+  return { title: await pageTitle("settings") };
+}
 
 export default async function SettingsPage() {
-  const user = await requireUser();
+  const [t, user] = await Promise.all([getTranslations("settings"), requireUser()]);
   const [alliances, site, logoVersion] = await Promise.all([
     prisma.alliance.findMany(),
     prisma.site.findUnique({ where: { id: "site" } }),
@@ -28,10 +32,7 @@ export default async function SettingsPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader
-        title="Alliances & settings"
-        description="Track up to two alliances at once, usually a main and a farm alliance."
-      />
+      <PageHeader title={t("title")} description={t("description")} />
       <LogoSection canEdit={user.isSiteAdmin} logoVersion={logoVersion} />
       <DiscordSection canEdit={user.isSiteAdmin} url={site?.discordInviteUrl ?? ""} />
       <AlliancesSection

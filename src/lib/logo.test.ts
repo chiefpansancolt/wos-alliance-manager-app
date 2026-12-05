@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { MAX_LOGO_BYTES, checkLogo } from "./logo";
+import { englishValidation } from "@/i18n/testing";
+import { MAX_LOGO_BYTES, checkLogo as checkLogoWith } from "./logo";
+
+const checkLogo = (bytes: Uint8Array) => checkLogoWith(bytes, englishValidation);
 
 const bytes = (...values: number[]) => new Uint8Array(values);
 const text = (value: string) => new TextEncoder().encode(value);

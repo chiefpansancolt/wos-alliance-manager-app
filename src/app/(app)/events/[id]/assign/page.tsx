@@ -1,33 +1,42 @@
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/app/_shared/PageHeader";
 import { TextLink } from "@/app/_shared/ui/Button";
+import { BackArrowIcon } from "@/app/_shared/ui/icons";
+import { pageTitle } from "@/i18n/metadata";
 import { getEventWithChiefs } from "@/lib/events/queries";
 import { rankSlots } from "@/lib/events/slots";
 import { formatTimeOfDay } from "@/lib/events/time";
 import { AssignForm } from "./AssignForm";
 
-export const metadata = { title: "Assign chiefs | Alliance Tracker" };
+export async function generateMetadata() {
+  return { title: await pageTitle("assign") };
+}
 
 export default async function AssignChiefsPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+  const [t, common, { id }] = await Promise.all([
+    getTranslations("events.assign"),
+    getTranslations("common"),
+    params,
+  ]);
   const data = await getEventWithChiefs(id);
   if (!data) notFound();
   const { event, chiefs } = data;
 
   return (
     <>
-      <TextLink href={`/events/${event.id}`} className="mb-4 inline-block text-sm">
-        &larr; {event.name} breakdown
+      <TextLink
+        href={`/events/${event.id}`}
+        className="mb-4 inline-flex items-center gap-1.5 text-sm"
+      >
+        <BackArrowIcon className="size-4" /> {t("back", { name: event.name })}
       </TextLink>
-      <PageHeader
-        title="Assign chiefs to times"
-        description="Link each chief to the time slot they picked in the game. Set how often they take part in this event on a regular basis."
-      />
+      <PageHeader title={t("title")} description={t("description")} />
       <AssignForm
         eventId={event.id}
         slots={rankSlots(event.slots).map((slot) => ({
           id: slot.id,
-          label: `${formatTimeOfDay(slot.minutes)} UTC`,
+          label: common("utcTime", { time: formatTimeOfDay(slot.minutes) }),
         }))}
         chiefs={chiefs}
         showAllianceFilters={event.scope === "both"}

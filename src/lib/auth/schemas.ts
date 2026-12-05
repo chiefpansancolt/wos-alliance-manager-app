@@ -1,6 +1,8 @@
 import { z } from "zod";
+import type { Validation } from "@/i18n/validation";
 
-export const loginSchema = z.object({
-  identifier: z.string().trim().toLowerCase().min(1, "Enter your username or email"),
-  password: z.string().min(1, "Enter your password").max(128, "Enter your password"),
-});
+export const createLoginSchema = (v: Validation) =>
+  z.object({
+    identifier: z.string().trim().toLowerCase().min(1, v("enterIdentifier")),
+    password: z.string().min(1, v("enterPassword")).max(128, v("enterPassword")),
+  });

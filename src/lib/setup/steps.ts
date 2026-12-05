@@ -1,9 +1,9 @@
 export const SETUP_STEPS = [
-  { key: "database", label: "Database", path: "/setup" },
-  { key: "admin", label: "Admin account", path: "/setup/admin" },
-  { key: "alliances", label: "Alliances", path: "/setup/alliances" },
-  { key: "email", label: "Email", path: "/setup/email" },
-  { key: "finish", label: "Finish", path: "/setup/finish" },
+  { key: "database", path: "/setup" },
+  { key: "admin", path: "/setup/admin" },
+  { key: "alliances", path: "/setup/alliances" },
+  { key: "email", path: "/setup/email" },
+  { key: "finish", path: "/setup/finish" },
 ] as const;
 
 export type SetupStepKey = (typeof SETUP_STEPS)[number]["key"];

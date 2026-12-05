@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "Kembali",
+    "adminOnlyLabel": "Untuk pentadbir sahaja.",
+    "adminOnlyBody": "Pimpinan lain tidak dapat melihat atau membuka halaman ini.",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "edit": "Edit",
+    "delete": "Padam",
+    "close": "Tutup",
+    "utcTime": "{time} UTC",
+    "unassigned": "Belum ditugaskan",
+    "done": "Selesai"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "Chief",
+      "events": "Acara",
+      "responsibilities": "Tanggungjawab",
+      "settings": "Alliance & tetapan",
+      "leadership": "Akses pimpinan",
+      "email": "E-mel"
+    },
+    "adminOnlyHeading": "UNTUK PENTADBIR SAHAJA",
+    "mainNavigation": "Utama",
+    "viewing": "Paparan",
+    "viewingHeading": "PAPARAN",
+    "viewingOptions": {
+      "both": "Kedua-duanya",
+      "main": "Utama",
+      "farm": "Farm"
+    },
+    "accountSettings": "Tetapan akaun",
+    "siteAdmin": "Pentadbir laman",
+    "signOut": "Log keluar",
+    "openMenu": "Buka menu",
+    "menu": "Menu"
+  },
+  "allianceFields": {
+    "name": "Nama alliance",
+    "tag": "Tag",
+    "tagPlaceholder": "cth. ABC",
+    "server": "State / pelayan",
+    "serverPlaceholder": "Nombor"
+  },
+  "smtp": {
+    "host": "Hos SMTP",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "Port",
+    "portPlaceholder": "587",
+    "username": "Nama pengguna",
+    "usernamePlaceholder": "anda@example.com",
+    "password": "Kata laluan",
+    "keepPassword": "Biarkan kosong untuk mengekalkan kata laluan yang disimpan.",
+    "fromName": "Nama penghantar",
+    "fromNamePlaceholder": "Pemimpin alliance",
+    "fromAddress": "Alamat penghantar",
+    "fromAddressPlaceholder": "anda@example.com",
+    "sending": "Menghantar...",
+    "sendTest": "Hantar e-mel ujian"
+  },
+  "validation": {
+    "enterIdentifier": "Masukkan nama pengguna atau e-mel anda",
+    "enterPassword": "Masukkan kata laluan anda",
+    "enterCurrentPassword": "Masukkan kata laluan semasa anda",
+    "fieldRequired": "{field} diperlukan",
+    "fieldTooLong": "{field} mesti tidak lebih daripada {max} aksara",
+    "fields": {
+      "displayName": "Nama paparan",
+      "allianceName": "Nama alliance",
+      "tag": "Tag",
+      "smtpHost": "Hos SMTP",
+      "fromName": "Nama penghantar",
+      "chiefName": "Nama chief",
+      "eventName": "Nama acara",
+      "name": "Nama"
+    },
+    "atMost": "Maksimum {max} aksara",
+    "atLeast": "Minimum {min} aksara",
+    "passwordTooLong": "Kata laluan mesti tidak lebih daripada {max} aksara",
+    "passwordsDoNotMatch": "Kata laluan tidak sepadan",
+    "usernameFormat": "Gunakan 3 hingga 32 huruf, nombor, titik, sengkang atau garis bawah",
+    "invalidEmail": "Masukkan alamat e-mel yang sah",
+    "publicUrl": "Masukkan alamat penuh yang bermula dengan http atau https",
+    "chooseYourRank": "Pilih pangkat anda",
+    "chooseRank": "Pilih pangkat",
+    "enterStateNumber": "Masukkan nombor State",
+    "wholeNumber": "Masukkan nombor bulat",
+    "validStateNumber": "Masukkan nombor State yang sah",
+    "enterPort": "Masukkan port",
+    "portRange": "Masukkan port antara 1 dengan 65535",
+    "enterPower": "Masukkan tahap kuasa",
+    "powerFormat": "Masukkan nombor seperti 312000000 atau 312M",
+    "gameIdFormat": "Gunakan ID berangka daripada profil permainan",
+    "chooseRLevel": "Pilih tahap R",
+    "chooseFurnaceLevel": "Pilih tahap Furnace",
+    "chooseRegion": "Pilih wilayah",
+    "chooseAlliance": "Pilih alliance",
+    "chooseAccountType": "Pilih jenis akaun",
+    "chooseMainChief": "Pilih chief utama",
+    "chooseMainForFarm": "Pilih chief utama yang memiliki akaun farm ini",
+    "chooseStatus": "Pilih status",
+    "writeNoteFirst": "Tulis nota dahulu",
+    "noteTooLong": "Nota boleh mempunyai maksimum {max} aksara",
+    "chooseEventScope": "Pilih siapa yang tertakluk pada acara ini",
+    "slotTime": "Slot masa {number}: gunakan masa UTC 24 jam seperti 20:00.",
+    "slotDuplicate": "Slot masa {number}: {time} sudah ada dalam senarai.",
+    "slotVotes": "Slot masa {number}: jumlah undian mesti nombor bulat.",
+    "needSlot": "Tambah sekurang-kurangnya satu slot masa.",
+    "chooseAlliances": "Pilih sekurang-kurangnya satu alliance",
+    "chooseExpiry": "Pilih tempoh sah pautan",
+    "enterCode": "Masukkan kod 6 digit daripada aplikasi anda",
+    "discordTooLong": "Pautan terlalu panjang",
+    "discordFullLink": "Masukkan pautan penuh, seperti https://discord.gg/yourcode",
+    "discordHost": "Gunakan pautan https daripada discord.gg atau discord.com",
+    "logoChoose": "Pilih imej dahulu.",
+    "logoTooBig": "Imej lebih besar daripada 1 MB.",
+    "logoType": "Gunakan imej PNG, JPG atau SVG.",
+    "logoScripts": "Fail SVG dengan skrip atau kandungan terbenam tidak dibenarkan.",
+    "fillEmailFirst": "Isi tetapan e-mel di atas sebelum menghantar ujian."
+  },
+  "mail": {
+    "notSetUp": "E-mel belum disediakan.",
+    "sendFailed": "Tidak dapat menghantar e-mel",
+    "testSubject": "E-mel ujian Alliance Tracker",
+    "testBody": "Ini ialah e-mel ujian daripada Alliance Tracker. Tetapan e-mel anda berfungsi.",
+    "inviteSubject": "Anda dijemput menyertai Alliance Tracker",
+    "greeting": "Hai {name},",
+    "inviteIntro": "{invitedBy} menjemput anda menyertai pasukan pimpinan Alliance Tracker sebagai {rank}.",
+    "inviteCreate": "Cipta akaun anda dengan pautan ini:",
+    "inviteExpiry": "Pautan hanya berfungsi sekali dan tamat tempoh pada {date}.",
+    "resetSubject": "Tetapkan semula kata laluan Alliance Tracker anda",
+    "resetIntro": "{requestedBy} menghantar pautan kepada anda untuk menetapkan kata laluan Alliance Tracker baharu:",
+    "resetExpiry": "Pautan hanya berfungsi sekali dan tamat tempoh dalam {hours, plural, other {{amount} jam}}.",
+    "resetNote": "Kata laluan semasa anda terus berfungsi sehingga anda menggunakan pautan. Jika anda tidak menjangka e-mel ini, abaikan sahaja."
+  },
+  "settings": {
+    "farmInUse": "Alliance farm masih mempunyai {parts}. Alihkan atau alih keluar dahulu.",
+    "chiefCount": "{count, plural, other {{amount} chief}}",
+    "eventCount": "{count, plural, other {{amount} acara}}",
+    "testSent": "E-mel ujian dihantar kepada {to}.",
+    "title": "Alliance & tetapan",
+    "description": "Jejaki sehingga dua alliance serentak, biasanya alliance utama dan alliance farm.",
+    "logo": {
+      "title": "Logo laman",
+      "hint": "Dipaparkan di kiri atas setiap halaman. Biarkan kosong untuk menggunakan tanda lalai.",
+      "preview": "PRAPAPAR",
+      "dropTitle": "Letakkan imej di sini",
+      "orChoose": "atau pilih fail",
+      "formats": "PNG, JPG atau SVG. Segi empat sama paling sesuai, sehingga 1 MB.",
+      "inputAria": "Imej logo",
+      "saved": "Logo disimpan.",
+      "upload": "Muat naik imej",
+      "save": "Simpan logo",
+      "remove": "Alih keluar logo",
+      "adminOnly": "Hanya pentadbir laman boleh menukar logo."
+    },
+    "discord": {
+      "title": "Pautan jemputan Discord",
+      "body": "Simpan pautan jemputan Discord alliance anda supaya mana-mana pemimpin boleh menyalin dan berkongsinya.",
+      "label": "Pautan jemputan",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "Salin",
+      "copied": "Disalin",
+      "copyFailed": "Tidak dapat menyalin. Salin secara manual.",
+      "saved": "Pautan Discord disimpan.",
+      "adminOnly": "Hanya pentadbir laman boleh menukar pautan ini."
+    },
+    "alliances": {
+      "trackFarm": "Jejaki juga alliance farm",
+      "saved": "Alliance disimpan.",
+      "save": "Simpan alliance",
+      "adminOnly": "Hanya pentadbir laman boleh menukar alliance."
+    }
+  },
+  "auth": {
+    "invalidCredentials": "Nama pengguna atau kata laluan tidak sah.",
+    "lockedOut": "Terlalu banyak percubaan gagal. Cuba lagi dalam 15 minit.",
+    "invalidCode": "Kod itu tidak sah. Cuba lagi, atau gunakan kod pemulihan."
+  },
+  "setup": {
+    "databaseNotReady": "Pangkalan data belum sedia. Betulkan status di atas, kemudian muat semula halaman ini.",
+    "passwordRequired": "Kata laluan diperlukan",
+    "headerLabel": "Persediaan kali pertama",
+    "steps": {
+      "database": "Pangkalan data",
+      "admin": "Akaun pentadbir",
+      "alliances": "Alliance",
+      "email": "E-mel",
+      "finish": "Selesai"
+    },
+    "database": {
+      "title": "Selamat datang. Mari sediakan pelayan anda.",
+      "description": "Langkah ini hanya dijalankan sekali, sebelum sesiapa log masuk. Ia mengambil beberapa minit.",
+      "connection": "Sambungan pangkalan data Postgres",
+      "connected": "Bersambung",
+      "notConnected": "Tidak bersambung",
+      "tables": "Jadual dicipta",
+      "done": "Selesai",
+      "notReady": "Belum sedia",
+      "unreachable": "Pelayan tidak dapat mencapai Postgres. Semak DATABASE_URL dalam tetapan pelayan, kemudian muat semula halaman ini.",
+      "needsMigration": "Postgres boleh dicapai tetapi jadual belum wujud. Jalankan migrasi pangkalan data, kemudian muat semula halaman ini.",
+      "fromSettings": "Sambungan pangkalan data datang daripada tetapan pelayan, bukan daripada halaman ini.",
+      "publicUrl": "Alamat awam laman ini",
+      "publicUrlPlaceholder": "https://domain-anda",
+      "publicUrlHelp": "Digunakan untuk pautan pendaftaran yang anda hantar.",
+      "continue": "Teruskan"
+    },
+    "admin": {
+      "title": "Cipta akaun pentadbir laman",
+      "description": "Pentadbir menguruskan e-mel dan akses pimpinan. Pentadbir boleh berpangkat apa-apa.",
+      "username": "Nama pengguna",
+      "displayName": "Nama paparan",
+      "displayNamePlaceholder": "Nama yang dipaparkan kepada pimpinan lain",
+      "email": "E-mel",
+      "emailPlaceholder": "anda@example.com",
+      "emailHelp": "Digunakan untuk log masuk dan menetapkan semula kata laluan anda.",
+      "password": "Kata laluan",
+      "keepPassword": "Biarkan kosong untuk mengekalkan kata laluan semasa.",
+      "passwordHelp": "Minimum {min} aksara.",
+      "confirmPassword": "Sahkan kata laluan",
+      "rank": "Pangkat anda dalam alliance",
+      "continue": "Teruskan"
+    },
+    "alliances": {
+      "title": "Sediakan alliance anda",
+      "description": "Jejaki sehingga dua alliance bersama, biasanya alliance utama dan alliance farm.",
+      "main": "Alliance utama",
+      "farm": "Alliance farm (pilihan)",
+      "trackFarm": "Jejaki juga alliance farm",
+      "continue": "Teruskan"
+    },
+    "email": {
+      "title": "Sambungkan e-mel anda (pilihan)",
+      "description": "Jemputan dihantar daripada peti mel anda sendiri. Anda boleh langkau ini dan menyediakannya kemudian di bawah E-mel, yang hanya boleh dibuka pentadbir.",
+      "skip": "Langkau buat masa ini",
+      "continue": "Teruskan"
+    },
+    "finish": {
+      "title": "Semak dan selesai",
+      "description": "Anda boleh menukar semuanya di sini kemudian daripada tetapan.",
+      "database": "Pangkalan data",
+      "databaseValue": "Bersambung",
+      "admin": "Pentadbir laman ({rank})",
+      "alliances": "Alliance",
+      "mainAndFarm": "Utama + Farm",
+      "mainOnly": "Utama sahaja",
+      "email": "E-mel",
+      "emailConfigured": "Dikonfigurasi",
+      "emailSkipped": "Dilangkau buat masa ini",
+      "next": "Seterusnya: tambah chief anda, kemudian jemput pimpinan lain.",
+      "submit": "Selesaikan persediaan"
+    }
+  },
+  "invite": {
+    "invalidLink": "Pautan jemputan ini tidak sah lagi. Minta yang baharu daripada pemimpin alliance.",
+    "accountExists": "Akaun dengan e-mel ini sudah wujud.",
+    "r5Exists": "Sudah ada R5. Minta jemputan baharu daripada pemimpin alliance.",
+    "changed": "Sesuatu berubah semasa akaun anda dicipta. Sila cuba lagi.",
+    "linkInvalidTitle": "Pautan ini tidak sah atau telah tamat tempoh",
+    "linkInvalidBody": "Minta pautan jemputan baharu daripada pemimpin alliance.",
+    "title": "Sertai pasukan pimpinan",
+    "introRank": "Anda dijemput sebagai <strong>{rank}</strong>.",
+    "introAccess": "Anda dijemput sebagai <strong>{rank}</strong> dengan akses kepada alliance <strong>{names}</strong>{alliances, plural, other {}}.",
+    "introNote": "Pangkat dan akses ditetapkan oleh jemputan anda.",
+    "email": "E-mel",
+    "emailLocked": "Dikunci pada alamat yang dijemput",
+    "displayName": "Nama paparan",
+    "password": "Kata laluan",
+    "passwordHelp": "Minimum {min} aksara.",
+    "confirmPassword": "Sahkan kata laluan",
+    "submit": "Cipta akaun"
+  },
+  "reset": {
+    "invalidLink": "Pautan penetapan semula ini tidak sah lagi. Minta pentadbir laman menghantar yang baharu.",
+    "title": "Tetapkan kata laluan baharu",
+    "intro": "Untuk <strong>{name}</strong>. Anda akan dilog keluar di mana-mana dan diminta log masuk semula.",
+    "linkInvalidTitle": "Pautan ini tidak sah atau telah tamat tempoh",
+    "linkInvalidBody": "Minta pentadbir laman menghantar e-mel penetapan semula baharu kepada anda.",
+    "newPassword": "Kata laluan baharu",
+    "passwordHelp": "Minimum {min} aksara.",
+    "confirmPassword": "Sahkan kata laluan baharu",
+    "submit": "Tetapkan kata laluan baharu"
+  },
+  "account": {
+    "errors": {
+      "locked": "Terlalu banyak kata laluan salah. Cuba lagi dalam 15 minit.",
+      "usernameInUse": "Nama pengguna ini sudah digunakan",
+      "emailInUse": "E-mel ini sudah digunakan",
+      "currentPasswordWrong": "Kata laluan semasa tidak betul",
+      "passwordWrong": "Kata laluan tidak betul",
+      "twoFactorAlreadyOn": "Pengesahan dua faktor sudah diaktifkan.",
+      "twoFactorNotOn": "Pengesahan dua faktor tidak diaktifkan.",
+      "startAgain": "Mulakan semula persediaan.",
+      "codeWrong": "Kod itu tidak betul. Semak aplikasi dan cuba lagi."
+    },
+    "title": "Tetapan akaun",
+    "description": "Tetapan ini hanya menjejaskan log masuk anda sendiri.",
+    "profile": {
+      "title": "Profil",
+      "username": "Nama pengguna",
+      "usernameHelp": "Digunakan untuk log masuk.",
+      "displayName": "Nama paparan",
+      "displayNamePlaceholder": "Nama yang dipaparkan kepada pimpinan lain",
+      "displayNameHelp": "Dipaparkan pada nota dan tugasan.",
+      "email": "E-mel",
+      "emailHelp": "Digunakan untuk log masuk dan penetapan semula kata laluan.",
+      "saved": "Profil disimpan.",
+      "save": "Simpan profil"
+    },
+    "password": {
+      "title": "Kata laluan",
+      "current": "Kata laluan semasa",
+      "new": "Kata laluan baharu",
+      "help": "Minimum {min} aksara.",
+      "confirm": "Sahkan kata laluan baharu",
+      "saved": "Kata laluan dikemas kini. Peranti anda yang lain telah dilog keluar.",
+      "update": "Kemas kini kata laluan"
+    },
+    "preferences": {
+      "title": "Keutamaan",
+      "language": "Bahasa",
+      "dateFormat": "Format tarikh",
+      "numberFormat": "Format nombor",
+      "numberHelp": "Digunakan untuk kuasa dan nombor lain.",
+      "theme": "Tema",
+      "utcNote": "Masa acara sentiasa dipaparkan sebagai UTC 24 jam.",
+      "saved": "Keutamaan disimpan.",
+      "save": "Simpan keutamaan",
+      "themes": {
+        "system": "Ikut peranti saya",
+        "light": "Cerah",
+        "dark": "Gelap"
+      },
+      "dates": {
+        "iso": "YYYY-MM-DD (2026-12-04)",
+        "us": "MM/DD/YYYY (12/04/2026)",
+        "eu": "DD/MM/YYYY (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "Pengesahan dua faktor",
+      "enabled": "Diaktifkan",
+      "notEnabled": "Tidak diaktifkan",
+      "intro": "Meminta kod daripada aplikasi pengesah setiap kali anda log masuk, selain kata laluan anda.",
+      "newCodes": "Jana kod pemulihan baharu",
+      "turnOff": "Matikan",
+      "codesLeft": "{count, plural, other {{amount} kod pemulihan lagi.}}",
+      "setUp": "Sediakan aplikasi pengesah",
+      "codesAfter": "Kod pemulihan muncul selepas anda mengaktifkan pengesahan dua faktor.",
+      "codesIntro": "Setiap kod hanya berfungsi sekali jika anda kehilangan aplikasi pengesah. Simpan di tempat selamat. Kod tidak dipaparkan lagi.",
+      "copyCodes": "Salin kod",
+      "copied": "Disalin",
+      "download": "Muat turun",
+      "savedCodes": "Saya sudah menyimpan kod saya",
+      "isOn": "Pengesahan dua faktor diaktifkan",
+      "setupTitle": "Sediakan pengesahan dua faktor",
+      "step1": "1. Imbas dengan aplikasi pengesah anda",
+      "qrAlt": "Kod QR untuk aplikasi pengesah anda",
+      "cannotScan": "Tidak dapat mengimbas? Masukkan kunci ini:",
+      "step2": "2. Masukkan kod 6 digit daripada aplikasi",
+      "afterThis": "Selepas ini anda akan mendapat kod pemulihan sekali guna. Simpan di tempat selamat.",
+      "verify": "Sahkan dan aktifkan",
+      "newCodesTitle": "Kod pemulihan baharu",
+      "regenerateTitle": "Jana kod pemulihan baharu",
+      "disableTitle": "Matikan pengesahan dua faktor",
+      "regenerateBody": "Kod pemulihan lama berhenti berfungsi. Masukkan kata laluan anda untuk meneruskan.",
+      "disableBody": "Anda hanya memerlukan kata laluan untuk log masuk. Masukkan kata laluan anda untuk meneruskan.",
+      "password": "Kata laluan",
+      "makeCodes": "Jana kod baharu"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "Pilih daripada alliance yang telah disediakan",
+      "emailHasAccount": "Seseorang dengan e-mel ini sudah mempunyai akaun",
+      "pendingInvite": "E-mel ini sudah mempunyai jemputan tertunggak. Batalkan dahulu untuk menghantar yang baharu",
+      "onlyOneR5": "Hanya satu R5 dibenarkan, dan {holder} memegangnya",
+      "siteNotSetUp": "Laman belum disediakan.",
+      "cannotRemoveSelf": "Anda tidak boleh mengalih keluar akses anda sendiri.",
+      "needOneAdmin": "Mesti ada sekurang-kurangnya seorang pentadbir laman.",
+      "leaderGone": "Pemimpin ini sudah tidak wujud.",
+      "resetSelf": "Tukar kata laluan anda sendiri di halaman Akaun.",
+      "resetEmailFailed": "E-mel tidak dapat dihantar ({error})."
+    },
+    "notices": {
+      "inviteCreated": "Pautan jemputan dicipta.",
+      "inviteSent": "Jemputan dihantar kepada {email}.",
+      "emailFailedShare": "E-mel tidak dapat dihantar ({error}). Kongsikan pautan itu sendiri."
+    },
+    "title": "Akses pimpinan",
+    "description": "Hanya R5 dan R4 yang log masuk. Hanya ada satu R5; pentadbir laman boleh berpangkat apa-apa. Chief dijejaki sebagai rekod dan tidak pernah memerlukan akaun.",
+    "invite": "+ Jemput pimpinan",
+    "listTitle": "Pimpinan dan jemputan",
+    "columns": {
+      "person": "Orang",
+      "rank": "Pangkat",
+      "siteAdmin": "Pentadbir laman",
+      "manages": "Menguruskan",
+      "expires": "Tamat tempoh",
+      "status": "Status",
+      "actions": "Tindakan"
+    },
+    "you": "(anda)",
+    "yes": "Ya",
+    "no": "Tidak",
+    "status": {
+      "active": "Aktif",
+      "pending": "Belum selesai",
+      "expired": "Tamat tempoh"
+    },
+    "manages": "Menguruskan {alliances}",
+    "expiresLabel": "Tamat tempoh {when}",
+    "noAlliances": "Tiada",
+    "expiry": {
+      "na": "tiada",
+      "expired": "tamat tempoh",
+      "days": "{count, plural, other {dalam {amount} hari}}",
+      "hours": "{count, plural, other {dalam {amount} jam}}"
+    },
+    "resetPassword": "Tetapkan semula kata laluan",
+    "setUpEmailFirst": "Sediakan e-mel dahulu",
+    "resetAria": "Tetapkan semula kata laluan untuk {name}",
+    "revoke": "Batalkan",
+    "revokeAria": "Batalkan {target}",
+    "signUp": {
+      "title": "Pendaftaran pimpinan",
+      "body": "Pendaftaran hanya melalui jemputan: pautan jemputan yang sah diperlukan, dan setiap pautan hanya berfungsi sekali.",
+      "defaultExpiry": "Tempoh sah pautan lalai",
+      "startLength": "Jemputan baharu bermula dengan tempoh ini.",
+      "saved": "Disimpan."
+    },
+    "days": "{count, plural, other {{amount} hari}}",
+    "inviteDialog": {
+      "created": "Jemputan dicipta",
+      "title": "Jemput pimpinan",
+      "copyLink": "Salin pautan",
+      "email": "Alamat e-mel",
+      "emailPlaceholder": "nama@example.com",
+      "displayName": "Nama paparan",
+      "displayNamePlaceholder": "Nama pemimpin atau pegawai",
+      "rank": "Pangkat alliance",
+      "r5Taken": "R5 (sudah diisi)",
+      "r5TakenNote": "Hanya satu R5 dibenarkan, dan {holder} memegangnya. Kosongkan dahulu untuk menjemput R5 baharu.",
+      "siteAdmin": "Pentadbir laman",
+      "siteAdminBody": "Boleh menjemput orang serta mengedit tetapan dan e-mel. Tidak terikat pada pangkat, jadi R4 boleh menjadi pentadbir.",
+      "manages": "Alliance yang boleh mereka uruskan",
+      "linkExpires": "Pautan tamat tempoh",
+      "sendByEmail": "Hantar melalui e-mel",
+      "linkOnly": "Jana pautan sahaja",
+      "emailReadyNote": "E-mel dihantar melalui peti mel anda sendiri. Hanya pimpinan yang mendapat akaun.",
+      "emailNotReady": "E-mel belum disediakan, jadi anda hanya boleh menjana pautan. <link>Sediakan e-mel</link>.",
+      "oneUse": "Setiap pautan hanya berfungsi sekali, kerana alamat e-mel dikunci pada jemputan."
+    },
+    "resetDialog": {
+      "sentTitle": "E-mel penetapan semula dihantar",
+      "sentBody": "E-mel dengan pautan penetapan semula dihantar kepada {email}.",
+      "title": "Tetapkan semula kata laluan {name}?",
+      "body": "Ini menghantar pautan kepada {email} untuk menetapkan kata laluan baharu. Pautan hanya berfungsi sekali dan tamat tempoh dalam {hours, plural, other {{amount} jam}}. Anda tidak akan melihat pautan itu. Kata laluan semasa mereka terus berfungsi sehingga mereka menggunakannya.",
+      "send": "Hantar e-mel penetapan semula"
+    },
+    "revokeDialog": {
+      "inviteTitle": "Batalkan jemputan untuk {email}?",
+      "userTitle": "Alih keluar akses {name}?",
+      "inviteBody": "Pautan jemputan berhenti berfungsi serta-merta.",
+      "userBody": "Mereka dilog keluar dan tidak lagi boleh log masuk. Nota yang mereka tulis kekal pada profil chief.",
+      "revokeInvite": "Batalkan jemputan",
+      "removeAccess": "Alih keluar akses"
+    },
+    "copy": {
+      "copied": "Disalin",
+      "announceCopied": "Pautan disalin",
+      "announceFailed": "Tidak dapat menyalin pautan"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "Alliance ini belum disediakan",
+      "gameIdExists": "Chief dengan ID ini sudah wujud",
+      "chooseMainAccount": "Pilih akaun utama",
+      "hasLinkedFarms": "Chief ini mempunyai akaun farm yang dipautkan. Alihkan atau nyahpautkan dahulu.",
+      "chiefGone": "Chief ini sudah tidak wujud.",
+      "noteGone": "Nota ini sudah tidak wujud.",
+      "editOwnNotes": "Anda hanya boleh mengedit nota yang anda tambah.",
+      "deleteOwnNotes": "Anda hanya boleh memadam nota yang anda tambah."
+    },
+    "title": "Chief",
+    "description": "Satu senarai untuk kedua-dua alliance, ditandakan mengikut alliance. Untuk pimpinan sahaja: di sini chief ialah rekod, bukan pengguna.",
+    "add": "+ Tambah chief",
+    "emptyFiltered": "Tiada chief yang sepadan dengan penapis ini.",
+    "emptyNone": "Belum ada chief.",
+    "emptyFilteredHint": "Cuba alih keluar penapis atau cari yang lain.",
+    "emptyNoneHint": "Tambah chief pertama anda untuk mula membina senarai.",
+    "clearFilters": "Kosongkan penapis",
+    "showing": "Memaparkan {from}-{to} daripada {total}",
+    "prev": "Sebelumnya",
+    "next": "Seterusnya",
+    "stats": {
+      "total": "Jumlah chief",
+      "main": "Akaun utama",
+      "farm": "Akaun farm",
+      "active": "Status aktif"
+    },
+    "toolbar": {
+      "searchLabel": "Cari chief",
+      "searchPlaceholder": "Cari mengikut nama atau ID chief",
+      "filters": "Penapis",
+      "activeCount": ", {count} aktif"
+    },
+    "table": {
+      "chief": "Chief",
+      "chiefId": "ID chief",
+      "rLevel": "Tahap R",
+      "alliance": "Alliance",
+      "account": "Akaun",
+      "furnace": "Furnace",
+      "power": "Kuasa",
+      "region": "Wilayah",
+      "status": "Status",
+      "actions": "Tindakan",
+      "edit": "Edit",
+      "editAria": "Edit {name}",
+      "mainLabel": "Utama:",
+      "unlinked": "Tidak dipautkan"
+    },
+    "filters": {
+      "title": "Penapis",
+      "close": "Tutup penapis",
+      "alliance": "Alliance",
+      "accountType": "Jenis akaun",
+      "rLevel": "Tahap R",
+      "status": "Status",
+      "region": "Wilayah",
+      "furnaceLevel": "Tahap Furnace",
+      "from": "Dari",
+      "to": "Hingga",
+      "any": "Mana-mana",
+      "power": "Kuasa",
+      "min": "Min",
+      "max": "Maks",
+      "minPlaceholder": "cth. 100M",
+      "maxPlaceholder": "cth. 500M",
+      "apply": "Guna penapis",
+      "clearAll": "Kosongkan semua"
+    },
+    "form": {
+      "name": "Nama chief",
+      "namePlaceholder": "Nama dalam permainan",
+      "gameId": "ID chief",
+      "gameIdPlaceholder": "ID pemain dalam permainan",
+      "gameIdHelp": "ID berangka yang dipaparkan dalam profil permainan",
+      "rLevel": "Tahap R",
+      "rLevelHelp": "Pangkat alliance",
+      "furnace": "Tahap Furnace",
+      "furnaceHelp": "1-30, kemudian FC1-FC10",
+      "power": "Tahap kuasa",
+      "powerPlaceholder": "cth. 120000000",
+      "powerHelp": "Nombor penuh, atau bentuk pendek seperti 312M",
+      "region": "Wilayah",
+      "alliance": "Alliance",
+      "accountType": "Jenis akaun",
+      "linkedMain": "Akaun utama yang dipautkan",
+      "linkedMainHelp": "Diperlukan untuk akaun farm. Dipaparkan dalam senarai sebagai pautan ke akaun utama.",
+      "selectMain": "Pilih chief utama...",
+      "status": "Status",
+      "statusHelp": "Tahap keaktifan chief ini. Digunakan untuk menapis senarai.",
+      "save": "Simpan chief",
+      "addingFarmTitle": "Menambah akaun farm?",
+      "addingFarmBody": "Tetapkan jenis akaun kepada Farm dan pilih akaun utamanya. Apabila jenis ialah Utama, medan akaun utama yang dipautkan disembunyikan.",
+      "linkedFarmsTitle": "Akaun farm yang dipautkan kepada chief ini",
+      "farmEntry": "{name} ({alliance})",
+      "noFarms": "Belum ada akaun farm yang dipautkan.",
+      "addFarm": "+ Tambah akaun farm"
+    },
+    "pages": {
+      "addTitle": "Tambah chief",
+      "editTitle": "Edit chief",
+      "formDescription": "Alliance dan jenis akaun adalah berasingan: akaun farm boleh berada dalam mana-mana alliance.",
+      "backToChiefs": "Chief"
+    },
+    "profile": {
+      "fallbackTitle": "Chief",
+      "editChief": "Edit chief",
+      "profile": "Profil",
+      "chiefId": "ID chief",
+      "rLevel": "Tahap R",
+      "furnace": "Furnace",
+      "power": "Kuasa",
+      "region": "Wilayah",
+      "alliance": "Alliance",
+      "accountType": "Jenis akaun",
+      "status": "Status",
+      "linkedFarms": "AKAUN FARM YANG DIPAUTKAN",
+      "mainAccount": "AKAUN UTAMA",
+      "notLinked": "Tidak dipautkan kepada akaun utama. Edit chief ini untuk memautkan satu.",
+      "eventDetails": "Butiran acara",
+      "noEvents": "Belum dipautkan kepada sebarang acara.",
+      "formerLeader": "Bekas pemimpin"
+    },
+    "remove": {
+      "button": "Alih keluar chief",
+      "title": "Alih keluar {name}?",
+      "body": "Ini memadam chief, tugasan acara dan notanya secara kekal.",
+      "farmNote": "Akaun farm yang dipautkan ({names}) dikekalkan tetapi dinyahpautkan daripada akaun utama ini.",
+      "irreversible": "Tindakan ini tidak boleh dibuat asal."
+    },
+    "notes": {
+      "title": "Nota",
+      "adminHint": "Anda pentadbir laman, jadi anda boleh mengedit atau memadam mana-mana nota.",
+      "memberHint": "Anda hanya boleh mengedit atau memadam nota yang anda tambah.",
+      "addLabel": "Tambah nota",
+      "placeholder": "Hanya kelihatan kepada pimpinan",
+      "savedWith": "Disimpan dengan nama dan tarikh anda.",
+      "addButton": "Tambah nota",
+      "editTitle": "Edit nota",
+      "noteLabel": "Nota",
+      "saveNote": "Simpan nota",
+      "deleteTitle": "Padam nota ini?",
+      "cannotUndo": "Tindakan ini tidak boleh dibuat asal.",
+      "deleteButton": "Padam nota",
+      "empty": "Belum ada nota.",
+      "editAria": "Edit nota bertarikh {when}",
+      "deleteAria": "Padam nota bertarikh {when}"
+    },
+    "responsibilities": {
+      "title": "Tanggungjawab",
+      "dialogTitle": "Tanggungjawab untuk {name}",
+      "none": "Belum ada tanggungjawab. <link>Tambah satu</link> dahulu.",
+      "editAssignments": "Edit tugasan",
+      "noneAssigned": "Tiada tanggungjawab ditugaskan.",
+      "leadersOnly": "Hanya dipaparkan untuk chief R5 dan R4."
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "Tanggungjawab ini sudah tidak wujud.",
+      "nameExists": "Tanggungjawab dengan nama ini sudah wujud",
+      "chiefGone": "Chief ini sudah tidak wujud.",
+      "leadersOnly": "Hanya chief R5 dan R4 boleh memegang tanggungjawab."
+    },
+    "title": "Tanggungjawab",
+    "description": "Tentukan apa yang dipegang setiap pemimpin, kemudian tugaskan chief R5 dan R4 kepadanya. Mana-mana R5 atau R4 boleh mengedit.",
+    "add": "+ Tambah tanggungjawab",
+    "byResponsibility": "Mengikut tanggungjawab",
+    "byLeader": "Mengikut pemimpin",
+    "emptyTitle": "Belum ada tanggungjawab.",
+    "emptyBody": "Tambah satu, seperti Pengambilan atau Panggilan rally, kemudian tugaskan pemimpin.",
+    "columns": {
+      "responsibility": "Tanggungjawab",
+      "description": "Penerangan",
+      "assignedTo": "Ditugaskan kepada",
+      "actions": "Tindakan"
+    },
+    "editAria": "Edit {name}",
+    "noLeaders": "Belum ada chief R5 atau R4. Tambahkan di halaman Chief.",
+    "count": "{count, plural, other {{amount} tanggungjawab}}",
+    "dialog": {
+      "addTitle": "Tambah tanggungjawab",
+      "editTitle": "Edit tanggungjawab",
+      "name": "Nama",
+      "namePlaceholder": "cth. Pengambilan",
+      "description": "Penerangan",
+      "assignedLeaders": "Pemimpin yang ditugaskan",
+      "leadersOnly": "Hanya chief R5 dan R4 boleh ditugaskan."
+    },
+    "delete": {
+      "title": "Padam {name}?",
+      "body": "Ini mengalih keluar tanggungjawab dan tugasannya daripada setiap pemimpin, termasuk profil chief mereka. Tindakan ini tidak boleh dibuat asal."
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "Acara ini sudah tidak wujud.",
+      "noFarmAlliance": "Tiada alliance farm disediakan",
+      "slotsChanged": "Slot masa berubah semasa anda mengedit. Tutup ini dan cuba lagi.",
+      "somethingChanged": "Sesuatu berubah semasa anda mengedit. Muat semula halaman dan cuba lagi."
+    },
+    "title": "Acara",
+    "description": "Acara yang dijalankan alliance anda dan masa ahli boleh menyertainya. Catat masa teratas daripada permainan, kemudian pautkan chief kepada masa yang sesuai untuk mereka. Masa ialah UTC 24 jam.",
+    "emptyTitle": "Belum ada acara.",
+    "emptyBody": "Tambah acara pertama anda, kemudian catat masa daripada undian dalam permainan.",
+    "slotCount": "{count, plural, other {{amount} slot masa}}",
+    "table": {
+      "event": "Acara",
+      "alliance": "Alliance",
+      "logged": "Masa dicatat (UTC)",
+      "assigned": "Chief ditugaskan",
+      "regular": "Peserta tetap"
+    },
+    "new": {
+      "button": "+ Acara baharu",
+      "title": "Acara baharu",
+      "afterSaving": "Selepas menyimpan, pautkan chief kepada masa yang mereka pilih.",
+      "create": "Cipta acara"
+    },
+    "edit": {
+      "button": "Edit acara",
+      "title": "Edit acara",
+      "note": "Mengalih keluar slot masa menyahtugaskan chief yang dipautkan kepadanya. Menukar siapa yang tertakluk pada acara mengalih keluar chief di luar skop.",
+      "save": "Simpan acara"
+    },
+    "form": {
+      "name": "Nama acara",
+      "namePlaceholder": "cth. Bear Trap",
+      "appliesTo": "Terpakai untuk"
+    },
+    "slots": {
+      "heading": "Masa teratas daripada permainan (UTC 24 jam)",
+      "hint": "Catat masa yang menang dalam undian dalam permainan. Undian adalah pilihan.",
+      "timeAria": "Masa slot {number} (UTC)",
+      "timePlaceholder": "UTC 24 jam, cth. 20:00",
+      "votesAria": "Undian dalam permainan untuk slot {number}",
+      "votesPlaceholder": "Undian",
+      "removeAria": "Alih keluar slot {number}",
+      "add": "+ Tambah slot masa"
+    },
+    "chips": {
+      "notRated": "Belum dinilai"
+    },
+    "delete": {
+      "button": "Padam acara",
+      "title": "Padam {name}?",
+      "body": "Ini memadam acara, slot masanya dan setiap tugasan chief secara kekal. Tindakan ini tidak boleh dibuat asal.",
+      "sectionTitle": "Alih keluar acara ini",
+      "sectionBody": "Memadam acara, masanya dan setiap pautan chief."
+    },
+    "copy": {
+      "button": "Salin senarai yang belum ditugaskan",
+      "copied": "{count, plural, other {{amount} nama disalin}}",
+      "failed": "Tidak dapat menyalin. Pelayar anda menyekat akses papan keratan.",
+      "everyoneAssigned": "Semua sudah ditugaskan"
+    },
+    "detail": {
+      "fallbackTitle": "Acara",
+      "back": "Acara",
+      "description": "{scope}. Masa dicatat daripada undian dalam permainan; chief dipautkan secara manual. Penyertaan menunjukkan kekerapan setiap chief mengambil bahagian dalam acara ini.",
+      "assignChiefs": "Tugaskan chief",
+      "bySlot": "Chief mengikut slot masa",
+      "topTime": "Masa teratas",
+      "inGameVotes": "{votes} undian dalam permainan",
+      "chiefsAssigned": "{count, plural, other {{amount} chief ditugaskan}}",
+      "noneInSlot": "Belum ada chief dipautkan kepada masa ini.",
+      "more": "+ {count} lagi",
+      "allChiefs": "Semua chief untuk acara ini",
+      "noChiefs": "Belum ada chief yang terpakai untuk acara ini. Tambah chief ke senarai dahulu.",
+      "columns": {
+        "chief": "Chief",
+        "alliance": "Alliance",
+        "assignedTime": "Masa ditugaskan",
+        "takesPart": "Menyertai"
+      }
+    },
+    "assign": {
+      "title": "Tugaskan chief kepada masa",
+      "description": "Pautkan setiap chief kepada slot masa yang mereka pilih dalam permainan. Tetapkan kekerapan mereka biasanya menyertai acara ini.",
+      "back": "Butiran {name}",
+      "howOften": "Kekerapan mereka menyertai",
+      "howOftenAria": "Kekerapan {name} menyertai",
+      "show": "Tunjuk:",
+      "showGroup": "Tunjuk",
+      "all": "Semua chief",
+      "unassignedOnly": "Belum ditugaskan sahaja",
+      "saveAll": "Simpan semua",
+      "noMatch": "Tiada chief yang sepadan dengan paparan ini.",
+      "chief": "Chief",
+      "alliance": "Alliance",
+      "timeSlot": "Slot masa",
+      "radioAria": "{name}: {slot}"
+    }
+  },
+  "meta": {
+    "description": "Pengurus alliance yang dihoskan sendiri untuk pimpinan Whiteout Survival.",
+    "signIn": "Log masuk",
+    "twoFactor": "Log masuk dua langkah",
+    "invite": "Sertai pasukan pimpinan",
+    "reset": "Tetapkan semula kata laluan anda",
+    "chiefs": "Chief",
+    "editChief": "Edit chief",
+    "addChief": "Tambah chief",
+    "responsibilities": "Tanggungjawab",
+    "settings": "Alliance & tetapan",
+    "email": "E-mel",
+    "account": "Tetapan akaun",
+    "leadership": "Akses pimpinan",
+    "events": "Acara",
+    "assign": "Tugaskan chief"
+  },
+  "login": {
+    "title": "Log masuk",
+    "intro": "Untuk pimpinan sahaja. Minta jemputan daripada pemimpin alliance anda jika anda tiada akaun.",
+    "passwordChanged": "Kata laluan anda telah ditukar. Log masuk dengan yang baharu.",
+    "identifier": "Nama pengguna atau e-mel",
+    "password": "Kata laluan",
+    "submit": "Log masuk"
+  },
+  "verify": {
+    "title": "Pengesahan dua faktor",
+    "intro": "Masukkan kod untuk melengkapkan log masuk.",
+    "code": "Kod",
+    "codeHelp": "Kod 6 digit daripada aplikasi pengesah anda, atau kod pemulihan.",
+    "submit": "Sahkan",
+    "backToSignIn": "Kembali ke log masuk"
+  },
+  "labels": {
+    "region": {
+      "na_east": "NA Timur (UTC-5)",
+      "na_west": "NA Barat (UTC-8)",
+      "eu": "Eropah (UTC+1)",
+      "asia": "Asia (UTC+8)",
+      "sa": "Amerika Selatan (UTC-3)",
+      "oceania": "Oceania (UTC+10)"
+    },
+    "status": {
+      "active": "Aktif",
+      "casual": "Sekali-sekala",
+      "inactive": "Tidak aktif",
+      "away": "Tiada"
+    },
+    "accountType": {
+      "main": "Utama",
+      "farm": "Farm"
+    },
+    "scope": {
+      "both": "Kedua-dua alliance",
+      "main": "Alliance utama",
+      "farm": "Alliance farm"
+    },
+    "participation": {
+      "always": "Sentiasa",
+      "usually": "Biasanya",
+      "sometimes": "Kadang-kadang",
+      "rarely": "Jarang"
+    },
+    "scopeShort": {
+      "both": "Kedua-duanya",
+      "main": "Utama",
+      "farm": "Farm"
+    }
+  },
+  "email": {
+    "title": "E-mel",
+    "description": "Jemputan dihantar melalui SMTP daripada peti mel anda sendiri.",
+    "formTitle": "E-mel (peti mel anda)",
+    "saved": "Tetapan e-mel disimpan."
+  }
+}

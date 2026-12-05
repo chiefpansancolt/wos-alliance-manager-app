@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { requireSiteAdmin } from "@/lib/auth/guards";
 import { parseAlliancesForm, saveAlliances } from "@/lib/alliances";
@@ -26,7 +27,7 @@ export async function saveAlliancesSettings(
   formData: FormData,
 ): Promise<FormState> {
   await requireSiteAdmin();
-  const parsed = parseAlliancesForm(formData);
+  const parsed = await parseAlliancesForm(formData);
   if (!parsed.ok) return { fieldErrors: parsed.fieldErrors, values: echoValues(formData) };
 
   const saved = await saveAlliances(parsed.main, parsed.farm);
@@ -39,10 +40,11 @@ export async function saveAlliancesSettings(
 export async function uploadLogo(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireSiteAdmin();
   const file = formData.get("logo");
-  if (!(file instanceof File)) return { error: "Choose an image first." };
+  const v = await getTranslations("validation");
+  if (!(file instanceof File)) return { error: v("logoChoose") };
 
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const checked = checkLogo(bytes);
+  const checked = checkLogo(bytes, v);
   if (!checked.ok) return { error: checked.error };
 
   await prisma.site.update({
@@ -64,7 +66,8 @@ export async function removeLogo(): Promise<void> {
 
 export async function saveDiscordLink(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireSiteAdmin();
-  const parsed = parseDiscordInvite(String(formData.get("discordInviteUrl") ?? ""));
+  const v = await getTranslations("validation");
+  const parsed = parseDiscordInvite(String(formData.get("discordInviteUrl") ?? ""), v);
   if (!parsed.ok) {
     return {
       fieldErrors: { discordInviteUrl: parsed.error },

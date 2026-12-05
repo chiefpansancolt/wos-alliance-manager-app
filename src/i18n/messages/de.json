@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "Zurück",
+    "adminOnlyLabel": "Nur für Admins.",
+    "adminOnlyBody": "Andere Mitglieder der Führung können diese Seite weder sehen noch öffnen.",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "close": "Schließen",
+    "utcTime": "{time} UTC",
+    "unassigned": "Nicht zugewiesen",
+    "done": "Fertig"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "Häuptlinge",
+      "events": "Events",
+      "responsibilities": "Zuständigkeiten",
+      "settings": "Allianzen & Einstellungen",
+      "leadership": "Zugang der Führung",
+      "email": "E-Mail"
+    },
+    "adminOnlyHeading": "NUR FÜR ADMINS",
+    "mainNavigation": "Haupt",
+    "viewing": "Ansicht",
+    "viewingHeading": "ANSICHT",
+    "viewingOptions": {
+      "both": "Beide",
+      "main": "Haupt",
+      "farm": "Farm"
+    },
+    "accountSettings": "Kontoeinstellungen",
+    "siteAdmin": "Website-Admin",
+    "signOut": "Abmelden",
+    "openMenu": "Menü öffnen",
+    "menu": "Menü"
+  },
+  "allianceFields": {
+    "name": "Allianzname",
+    "tag": "Kürzel",
+    "tagPlaceholder": "z. B. ABC",
+    "server": "State / Server",
+    "serverPlaceholder": "Nummer"
+  },
+  "smtp": {
+    "host": "SMTP-Host",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "Port",
+    "portPlaceholder": "587",
+    "username": "Benutzername",
+    "usernamePlaceholder": "du@example.com",
+    "password": "Passwort",
+    "keepPassword": "Leer lassen, um das gespeicherte Passwort zu behalten.",
+    "fromName": "Absendername",
+    "fromNamePlaceholder": "Allianzleiter",
+    "fromAddress": "Absenderadresse",
+    "fromAddressPlaceholder": "du@example.com",
+    "sending": "Wird gesendet...",
+    "sendTest": "Test-E-Mail senden"
+  },
+  "validation": {
+    "enterIdentifier": "Gib deinen Benutzernamen oder deine E-Mail-Adresse ein",
+    "enterPassword": "Gib dein Passwort ein",
+    "enterCurrentPassword": "Gib dein aktuelles Passwort ein",
+    "fieldRequired": "{field} ist erforderlich",
+    "fieldTooLong": "{field} darf höchstens {max} Zeichen lang sein",
+    "fields": {
+      "displayName": "Anzeigename",
+      "allianceName": "Allianzname",
+      "tag": "Kürzel",
+      "smtpHost": "SMTP-Host",
+      "fromName": "Absendername",
+      "chiefName": "Häuptlingsname",
+      "eventName": "Eventname",
+      "name": "Name"
+    },
+    "atMost": "Höchstens {max} Zeichen",
+    "atLeast": "Mindestens {min} Zeichen",
+    "passwordTooLong": "Das Passwort darf höchstens {max} Zeichen lang sein",
+    "passwordsDoNotMatch": "Die Passwörter stimmen nicht überein",
+    "usernameFormat": "Verwende 3 bis 32 Buchstaben, Ziffern, Punkte, Bindestriche oder Unterstriche",
+    "invalidEmail": "Gib eine gültige E-Mail-Adresse ein",
+    "publicUrl": "Gib eine vollständige Adresse ein, die mit http oder https beginnt",
+    "chooseYourRank": "Wähle deinen Rang",
+    "chooseRank": "Wähle einen Rang",
+    "enterStateNumber": "Gib eine State-Nummer ein",
+    "wholeNumber": "Gib eine ganze Zahl ein",
+    "validStateNumber": "Gib eine gültige State-Nummer ein",
+    "enterPort": "Gib einen Port ein",
+    "portRange": "Gib einen Port zwischen 1 und 65535 ein",
+    "enterPower": "Gib einen Machtwert ein",
+    "powerFormat": "Gib eine Zahl wie 312000000 oder 312M ein",
+    "gameIdFormat": "Verwende die numerische ID aus dem Spielprofil",
+    "chooseRLevel": "Wähle eine R-Stufe",
+    "chooseFurnaceLevel": "Wähle eine Furnace-Stufe",
+    "chooseRegion": "Wähle eine Region",
+    "chooseAlliance": "Wähle eine Allianz",
+    "chooseAccountType": "Wähle einen Kontotyp",
+    "chooseMainChief": "Wähle einen Haupt-Häuptling",
+    "chooseMainForFarm": "Wähle den Haupt-Häuptling, zu dem dieses Farm-Konto gehört",
+    "chooseStatus": "Wähle einen Status",
+    "writeNoteFirst": "Schreibe zuerst eine Notiz",
+    "noteTooLong": "Notizen dürfen höchstens {max} Zeichen lang sein",
+    "chooseEventScope": "Wähle, für wen dieses Event gilt",
+    "slotTime": "Zeitfenster {number}: Verwende eine 24-Stunden-UTC-Zeit wie 20:00.",
+    "slotDuplicate": "Zeitfenster {number}: {time} steht bereits in der Liste.",
+    "slotVotes": "Zeitfenster {number}: Die Stimmen müssen eine ganze Zahl sein.",
+    "needSlot": "Füge mindestens ein Zeitfenster hinzu.",
+    "chooseAlliances": "Wähle mindestens eine Allianz",
+    "chooseExpiry": "Wähle, wie lange der Link gültig ist",
+    "enterCode": "Gib den 6-stelligen Code aus deiner App ein",
+    "discordTooLong": "Der Link ist zu lang",
+    "discordFullLink": "Gib einen vollständigen Link ein, z. B. https://discord.gg/yourcode",
+    "discordHost": "Verwende einen https-Link von discord.gg oder discord.com",
+    "logoChoose": "Wähle zuerst ein Bild aus.",
+    "logoTooBig": "Das Bild ist größer als 1 MB.",
+    "logoType": "Verwende ein PNG-, JPG- oder SVG-Bild.",
+    "logoScripts": "SVG-Dateien mit Skripten oder eingebetteten Inhalten sind nicht erlaubt.",
+    "fillEmailFirst": "Fülle die E-Mail-Einstellungen oben aus, bevor du einen Test sendest."
+  },
+  "mail": {
+    "notSetUp": "E-Mail ist noch nicht eingerichtet.",
+    "sendFailed": "Die E-Mail konnte nicht gesendet werden",
+    "testSubject": "Alliance-Tracker-Test-E-Mail",
+    "testBody": "Dies ist eine Test-E-Mail von Alliance Tracker. Deine E-Mail-Einstellungen funktionieren.",
+    "inviteSubject": "Du wurdest zu Alliance Tracker eingeladen",
+    "greeting": "Hallo {name},",
+    "inviteIntro": "{invitedBy} hat dich eingeladen, dem Führungsteam von Alliance Tracker als {rank} beizutreten.",
+    "inviteCreate": "Erstelle dein Konto mit diesem Link:",
+    "inviteExpiry": "Der Link funktioniert nur einmal und läuft am {date} ab.",
+    "resetSubject": "Setze dein Alliance-Tracker-Passwort zurück",
+    "resetIntro": "{requestedBy} hat dir einen Link gesendet, um ein neues Alliance-Tracker-Passwort festzulegen:",
+    "resetExpiry": "Der Link funktioniert nur einmal und läuft in {hours, plural, one {{amount} Stunde} other {{amount} Stunden}} ab.",
+    "resetNote": "Dein aktuelles Passwort bleibt gültig, bis du den Link verwendest. Wenn du diese E-Mail nicht erwartet hast, kannst du sie ignorieren."
+  },
+  "settings": {
+    "farmInUse": "Die Farm-Allianz hat noch {parts}. Verschiebe oder entferne sie zuerst.",
+    "chiefCount": "{count, plural, one {{amount} Häuptling} other {{amount} Häuptlinge}}",
+    "eventCount": "{count, plural, one {{amount} Event} other {{amount} Events}}",
+    "testSent": "Test-E-Mail an {to} gesendet.",
+    "title": "Allianzen & Einstellungen",
+    "description": "Verwalte bis zu zwei Allianzen gleichzeitig, meist eine Haupt- und eine Farm-Allianz.",
+    "logo": {
+      "title": "Website-Logo",
+      "hint": "Wird oben links auf jeder Seite angezeigt. Leer lassen, um das Standardsymbol zu verwenden.",
+      "preview": "VORSCHAU",
+      "dropTitle": "Bild hier ablegen",
+      "orChoose": "oder Datei auswählen",
+      "formats": "PNG, JPG oder SVG. Quadratisch passt am besten, bis zu 1 MB.",
+      "inputAria": "Logo-Bild",
+      "saved": "Logo gespeichert.",
+      "upload": "Bild hochladen",
+      "save": "Logo speichern",
+      "remove": "Logo entfernen",
+      "adminOnly": "Nur der Website-Admin kann das Logo ändern."
+    },
+    "discord": {
+      "title": "Discord-Einladungslink",
+      "body": "Speichere den Einladungslink zum Discord deiner Allianz, damit jeder Leiter ihn kopieren und teilen kann.",
+      "label": "Einladungslink",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "copyFailed": "Kopieren nicht möglich. Kopiere ihn von Hand.",
+      "saved": "Discord-Link gespeichert.",
+      "adminOnly": "Nur der Website-Admin kann diesen Link ändern."
+    },
+    "alliances": {
+      "trackFarm": "Auch eine Farm-Allianz verwalten",
+      "saved": "Allianzen gespeichert.",
+      "save": "Allianzen speichern",
+      "adminOnly": "Nur der Website-Admin kann die Allianzen ändern."
+    }
+  },
+  "auth": {
+    "invalidCredentials": "Benutzername oder Passwort ungültig.",
+    "lockedOut": "Zu viele fehlgeschlagene Versuche. Versuche es in 15 Minuten erneut.",
+    "invalidCode": "Dieser Code ist ungültig. Versuche es erneut oder nutze einen Wiederherstellungscode."
+  },
+  "setup": {
+    "databaseNotReady": "Die Datenbank ist nicht bereit. Behebe den Status oben und lade diese Seite neu.",
+    "passwordRequired": "Das Passwort ist erforderlich",
+    "headerLabel": "Ersteinrichtung",
+    "steps": {
+      "database": "Datenbank",
+      "admin": "Admin-Konto",
+      "alliances": "Allianzen",
+      "email": "E-Mail",
+      "finish": "Abschluss"
+    },
+    "database": {
+      "title": "Willkommen. Richten wir deinen Server ein.",
+      "description": "Das läuft nur einmal, bevor sich jemand angemeldet hat. Es dauert ein paar Minuten.",
+      "connection": "Postgres-Datenbankverbindung",
+      "connected": "Verbunden",
+      "notConnected": "Nicht verbunden",
+      "tables": "Tabellen erstellt",
+      "done": "Erledigt",
+      "notReady": "Nicht bereit",
+      "unreachable": "Der Server erreicht Postgres nicht. Prüfe DATABASE_URL in den Servereinstellungen und lade diese Seite neu.",
+      "needsMigration": "Postgres ist erreichbar, aber die Tabellen existieren noch nicht. Führe die Datenbankmigrationen aus und lade diese Seite neu.",
+      "fromSettings": "Die Datenbankverbindung stammt aus den Servereinstellungen, nicht von dieser Seite.",
+      "publicUrl": "Öffentliche Adresse dieser Website",
+      "publicUrlPlaceholder": "https://deine-domain",
+      "publicUrlHelp": "Wird für die Anmeldelinks verwendet, die du verschickst.",
+      "continue": "Weiter"
+    },
+    "admin": {
+      "title": "Website-Admin-Konto erstellen",
+      "description": "Der Admin verwaltet E-Mail und den Zugang der Führung. Der Admin kann jeden Rang haben.",
+      "username": "Benutzername",
+      "displayName": "Anzeigename",
+      "displayNamePlaceholder": "Name, der der übrigen Führung angezeigt wird",
+      "email": "E-Mail",
+      "emailPlaceholder": "du@example.com",
+      "emailHelp": "Wird zum Anmelden und zum Zurücksetzen deines Passworts verwendet.",
+      "password": "Passwort",
+      "keepPassword": "Leer lassen, um das aktuelle Passwort zu behalten.",
+      "passwordHelp": "Mindestens {min} Zeichen.",
+      "confirmPassword": "Passwort bestätigen",
+      "rank": "Dein Allianzrang",
+      "continue": "Weiter"
+    },
+    "alliances": {
+      "title": "Richte deine Allianzen ein",
+      "description": "Verwalte bis zu zwei Allianzen gemeinsam, meist eine Haupt- und eine Farm-Allianz.",
+      "main": "Haupt-Allianz",
+      "farm": "Farm-Allianz (optional)",
+      "trackFarm": "Auch eine Farm-Allianz verwalten",
+      "continue": "Weiter"
+    },
+    "email": {
+      "title": "E-Mail verbinden (optional)",
+      "description": "Einladungen werden von deinem eigenen Postfach gesendet. Du kannst das überspringen und später unter E-Mail einrichten, das nur der Admin öffnen kann.",
+      "skip": "Vorerst überspringen",
+      "continue": "Weiter"
+    },
+    "finish": {
+      "title": "Prüfen und abschließen",
+      "description": "Du kannst alles später in den Einstellungen ändern.",
+      "database": "Datenbank",
+      "databaseValue": "Verbunden",
+      "admin": "Website-Admin ({rank})",
+      "alliances": "Allianzen",
+      "mainAndFarm": "Haupt + Farm",
+      "mainOnly": "Nur Haupt",
+      "email": "E-Mail",
+      "emailConfigured": "Eingerichtet",
+      "emailSkipped": "Vorerst übersprungen",
+      "next": "Als Nächstes: Füge deine Häuptlinge hinzu und lade dann die übrige Führung ein.",
+      "submit": "Einrichtung abschließen"
+    }
+  },
+  "invite": {
+    "invalidLink": "Dieser Einladungslink ist nicht mehr gültig. Frag den Allianzleiter nach einem neuen.",
+    "accountExists": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
+    "r5Exists": "Es gibt bereits einen R5. Frag den Allianzleiter nach einer neuen Einladung.",
+    "changed": "Beim Erstellen deines Kontos hat sich etwas geändert. Bitte versuche es erneut.",
+    "linkInvalidTitle": "Dieser Link ist ungültig oder abgelaufen",
+    "linkInvalidBody": "Frag den Allianzleiter nach einem neuen Einladungslink.",
+    "title": "Dem Führungsteam beitreten",
+    "introRank": "Du wurdest als <strong>{rank}</strong> eingeladen.",
+    "introAccess": "Du wurdest als <strong>{rank}</strong> eingeladen, mit Zugang zu {alliances, plural, one {der Allianz <strong>{names}</strong>} other {den Allianzen <strong>{names}</strong>}}.",
+    "introNote": "Rang und Zugang werden durch deine Einladung festgelegt.",
+    "email": "E-Mail",
+    "emailLocked": "An die eingeladene Adresse gebunden",
+    "displayName": "Anzeigename",
+    "password": "Passwort",
+    "passwordHelp": "Mindestens {min} Zeichen.",
+    "confirmPassword": "Passwort bestätigen",
+    "submit": "Konto erstellen"
+  },
+  "reset": {
+    "invalidLink": "Dieser Link zum Zurücksetzen ist nicht mehr gültig. Bitte den Website-Admin, einen neuen zu senden.",
+    "title": "Neues Passwort festlegen",
+    "intro": "Für <strong>{name}</strong>. Du wirst überall abgemeldet und musst dich neu anmelden.",
+    "linkInvalidTitle": "Dieser Link ist ungültig oder abgelaufen",
+    "linkInvalidBody": "Bitte den Website-Admin, dir eine neue E-Mail zum Zurücksetzen zu senden.",
+    "newPassword": "Neues Passwort",
+    "passwordHelp": "Mindestens {min} Zeichen.",
+    "confirmPassword": "Neues Passwort bestätigen",
+    "submit": "Neues Passwort festlegen"
+  },
+  "account": {
+    "errors": {
+      "locked": "Zu viele falsche Passwörter. Versuche es in 15 Minuten erneut.",
+      "usernameInUse": "Dieser Benutzername wird bereits verwendet",
+      "emailInUse": "Diese E-Mail-Adresse wird bereits verwendet",
+      "currentPasswordWrong": "Das aktuelle Passwort ist falsch",
+      "passwordWrong": "Das Passwort ist falsch",
+      "twoFactorAlreadyOn": "Die Zwei-Faktor-Authentifizierung ist bereits aktiv.",
+      "twoFactorNotOn": "Die Zwei-Faktor-Authentifizierung ist nicht aktiv.",
+      "startAgain": "Starte die Einrichtung neu.",
+      "codeWrong": "Dieser Code ist nicht richtig. Prüfe die App und versuche es erneut."
+    },
+    "title": "Kontoeinstellungen",
+    "description": "Diese Einstellungen betreffen nur deine eigene Anmeldung.",
+    "profile": {
+      "title": "Profil",
+      "username": "Benutzername",
+      "usernameHelp": "Wird zum Anmelden verwendet.",
+      "displayName": "Anzeigename",
+      "displayNamePlaceholder": "Name, der der übrigen Führung angezeigt wird",
+      "displayNameHelp": "Wird bei Notizen und Zuweisungen angezeigt.",
+      "email": "E-Mail",
+      "emailHelp": "Wird zum Anmelden und Zurücksetzen des Passworts verwendet.",
+      "saved": "Profil gespeichert.",
+      "save": "Profil speichern"
+    },
+    "password": {
+      "title": "Passwort",
+      "current": "Aktuelles Passwort",
+      "new": "Neues Passwort",
+      "help": "Mindestens {min} Zeichen.",
+      "confirm": "Neues Passwort bestätigen",
+      "saved": "Passwort aktualisiert. Deine anderen Geräte wurden abgemeldet.",
+      "update": "Passwort aktualisieren"
+    },
+    "preferences": {
+      "title": "Einstellungen",
+      "language": "Sprache",
+      "dateFormat": "Datumsformat",
+      "numberFormat": "Zahlenformat",
+      "numberHelp": "Wird für Macht und andere Zahlen verwendet.",
+      "theme": "Design",
+      "utcNote": "Eventzeiten werden immer als 24-Stunden-UTC angezeigt.",
+      "saved": "Einstellungen gespeichert.",
+      "save": "Einstellungen speichern",
+      "themes": {
+        "system": "Wie mein Gerät",
+        "light": "Hell",
+        "dark": "Dunkel"
+      },
+      "dates": {
+        "iso": "JJJJ-MM-TT (2026-12-04)",
+        "us": "MM/TT/JJJJ (12/04/2026)",
+        "eu": "TT/MM/JJJJ (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "Zwei-Faktor-Authentifizierung",
+      "enabled": "Aktiv",
+      "notEnabled": "Nicht aktiv",
+      "intro": "Fordert bei jeder Anmeldung zusätzlich zu deinem Passwort einen Code aus einer Authenticator-App an.",
+      "newCodes": "Neue Wiederherstellungscodes erzeugen",
+      "turnOff": "Deaktivieren",
+      "codesLeft": "{count, plural, one {{amount} Wiederherstellungscode übrig.} other {{amount} Wiederherstellungscodes übrig.}}",
+      "setUp": "Authenticator-App einrichten",
+      "codesAfter": "Wiederherstellungscodes erscheinen, sobald du die Zwei-Faktor-Authentifizierung aktivierst.",
+      "codesIntro": "Jeder Code funktioniert nur einmal, falls du deine Authenticator-App verlierst. Bewahre sie sicher auf. Sie werden nicht erneut angezeigt.",
+      "copyCodes": "Codes kopieren",
+      "copied": "Kopiert",
+      "download": "Herunterladen",
+      "savedCodes": "Ich habe meine Codes gespeichert",
+      "isOn": "Die Zwei-Faktor-Authentifizierung ist aktiv",
+      "setupTitle": "Zwei-Faktor-Authentifizierung einrichten",
+      "step1": "1. Mit deiner Authenticator-App scannen",
+      "qrAlt": "QR-Code für deine Authenticator-App",
+      "cannotScan": "Scannen nicht möglich? Gib stattdessen diesen Schlüssel ein:",
+      "step2": "2. Gib den 6-stelligen Code aus der App ein",
+      "afterThis": "Danach erhältst du Wiederherstellungscodes für den einmaligen Gebrauch. Bewahre sie sicher auf.",
+      "verify": "Bestätigen und aktivieren",
+      "newCodesTitle": "Neue Wiederherstellungscodes",
+      "regenerateTitle": "Neue Wiederherstellungscodes erzeugen",
+      "disableTitle": "Zwei-Faktor-Authentifizierung deaktivieren",
+      "regenerateBody": "Deine alten Wiederherstellungscodes funktionieren dann nicht mehr. Gib zum Fortfahren dein Passwort ein.",
+      "disableBody": "Zum Anmelden brauchst du dann nur noch dein Passwort. Gib zum Fortfahren dein Passwort ein.",
+      "password": "Passwort",
+      "makeCodes": "Neue Codes erzeugen"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "Wähle aus den eingerichteten Allianzen",
+      "emailHasAccount": "Jemand mit dieser E-Mail-Adresse hat bereits ein Konto",
+      "pendingInvite": "Für diese E-Mail-Adresse gibt es bereits eine offene Einladung. Widerrufe sie zuerst, um eine neue zu senden",
+      "onlyOneR5": "Nur ein R5 ist erlaubt, und {holder} hat ihn inne",
+      "siteNotSetUp": "Die Website ist noch nicht eingerichtet.",
+      "cannotRemoveSelf": "Du kannst deinen eigenen Zugang nicht entfernen.",
+      "needOneAdmin": "Es muss mindestens einen Website-Admin geben.",
+      "leaderGone": "Dieser Leiter existiert nicht mehr.",
+      "resetSelf": "Ändere dein eigenes Passwort auf der Kontoseite.",
+      "resetEmailFailed": "Die E-Mail konnte nicht gesendet werden ({error})."
+    },
+    "notices": {
+      "inviteCreated": "Einladungslink erstellt.",
+      "inviteSent": "Einladung an {email} gesendet.",
+      "emailFailedShare": "Die E-Mail konnte nicht gesendet werden ({error}). Teile den Link selbst."
+    },
+    "title": "Zugang der Führung",
+    "description": "Nur R5 und R4 melden sich an. Es gibt einen R5; der Website-Admin kann jeden Rang haben. Häuptlinge werden als Datensätze geführt und brauchen nie ein Konto.",
+    "invite": "+ Führung einladen",
+    "listTitle": "Führung und Einladungen",
+    "columns": {
+      "person": "Person",
+      "rank": "Rang",
+      "siteAdmin": "Website-Admin",
+      "manages": "Verwaltet",
+      "expires": "Läuft ab",
+      "status": "Status",
+      "actions": "Aktionen"
+    },
+    "you": "(du)",
+    "yes": "Ja",
+    "no": "Nein",
+    "status": {
+      "active": "Aktiv",
+      "pending": "Ausstehend",
+      "expired": "Abgelaufen"
+    },
+    "manages": "Verwaltet {alliances}",
+    "expiresLabel": "Läuft ab {when}",
+    "noAlliances": "Keine",
+    "expiry": {
+      "na": "k. A.",
+      "expired": "abgelaufen",
+      "days": "{count, plural, one {in {amount} Tag} other {in {amount} Tagen}}",
+      "hours": "{count, plural, one {in {amount} Stunde} other {in {amount} Stunden}}"
+    },
+    "resetPassword": "Passwort zurücksetzen",
+    "setUpEmailFirst": "Richte zuerst E-Mail ein",
+    "resetAria": "Passwort von {name} zurücksetzen",
+    "revoke": "Widerrufen",
+    "revokeAria": "{target} widerrufen",
+    "signUp": {
+      "title": "Anmeldung der Führung",
+      "body": "Die Anmeldung ist nur per Einladung möglich: Ein gültiger Einladungslink ist nötig, und jeder Link funktioniert nur einmal.",
+      "defaultExpiry": "Standard-Ablauf des Links",
+      "startLength": "Neue Einladungen starten mit dieser Dauer.",
+      "saved": "Gespeichert."
+    },
+    "days": "{count, plural, one {{amount} Tag} other {{amount} Tage}}",
+    "inviteDialog": {
+      "created": "Einladung erstellt",
+      "title": "Führung einladen",
+      "copyLink": "Link kopieren",
+      "email": "E-Mail-Adresse",
+      "emailPlaceholder": "name@example.com",
+      "displayName": "Anzeigename",
+      "displayNamePlaceholder": "Name des Leiters oder Offiziers",
+      "rank": "Allianzrang",
+      "r5Taken": "R5 (vergeben)",
+      "r5TakenNote": "Nur ein R5 ist erlaubt, und {holder} hat ihn inne. Gib ihn zuerst frei, um einen neuen R5 einzuladen.",
+      "siteAdmin": "Website-Admin",
+      "siteAdminBody": "Kann Personen einladen sowie Einstellungen und E-Mail bearbeiten. Nicht an den Rang gebunden, daher kann auch ein R4 Admin sein.",
+      "manages": "Allianzen, die sie verwalten dürfen",
+      "linkExpires": "Link läuft ab",
+      "sendByEmail": "Per E-Mail senden",
+      "linkOnly": "Nur Link erzeugen",
+      "emailReadyNote": "E-Mails werden über dein eigenes Postfach gesendet. Nur die Führung erhält Konten.",
+      "emailNotReady": "E-Mail ist noch nicht eingerichtet, daher kannst du nur einen Link erzeugen. <link>E-Mail einrichten</link>.",
+      "oneUse": "Jeder Link funktioniert nur einmal, weil die E-Mail-Adresse an die Einladung gebunden ist."
+    },
+    "resetDialog": {
+      "sentTitle": "E-Mail zum Zurücksetzen gesendet",
+      "sentBody": "Eine E-Mail mit einem Link zum Zurücksetzen wurde an {email} gesendet.",
+      "title": "Passwort von {name} zurücksetzen?",
+      "body": "Das sendet {email} einen Link, um ein neues Passwort festzulegen. Der Link funktioniert nur einmal und läuft in {hours, plural, one {{amount} Stunde} other {{amount} Stunden}} ab. Du siehst den Link nicht. Das aktuelle Passwort bleibt gültig, bis der Link verwendet wird.",
+      "send": "E-Mail zum Zurücksetzen senden"
+    },
+    "revokeDialog": {
+      "inviteTitle": "Einladung für {email} widerrufen?",
+      "userTitle": "Zugang von {name} entfernen?",
+      "inviteBody": "Der Einladungslink funktioniert sofort nicht mehr.",
+      "userBody": "Die Person wird abgemeldet und kann sich nicht mehr anmelden. Ihre Notizen bleiben in den Häuptlingsprofilen.",
+      "revokeInvite": "Einladung widerrufen",
+      "removeAccess": "Zugang entfernen"
+    },
+    "copy": {
+      "copied": "Kopiert",
+      "announceCopied": "Link kopiert",
+      "announceFailed": "Der Link konnte nicht kopiert werden"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "Diese Allianz ist nicht eingerichtet",
+      "gameIdExists": "Ein Häuptling mit dieser ID existiert bereits",
+      "chooseMainAccount": "Wähle ein Hauptkonto",
+      "hasLinkedFarms": "Dieser Häuptling hat verknüpfte Farm-Konten. Verschiebe oder trenne sie zuerst.",
+      "chiefGone": "Dieser Häuptling existiert nicht mehr.",
+      "noteGone": "Diese Notiz existiert nicht mehr.",
+      "editOwnNotes": "Du kannst nur Notizen bearbeiten, die du selbst hinzugefügt hast.",
+      "deleteOwnNotes": "Du kannst nur Notizen löschen, die du selbst hinzugefügt hast."
+    },
+    "title": "Häuptlinge",
+    "description": "Eine Liste für beide Allianzen, nach Allianz gekennzeichnet. Nur für die Führung: Häuptlinge sind hier Datensätze, keine Benutzer.",
+    "add": "+ Häuptling hinzufügen",
+    "emptyFiltered": "Kein Häuptling passt zu diesen Filtern.",
+    "emptyNone": "Noch keine Häuptlinge.",
+    "emptyFilteredHint": "Entferne einen Filter oder suche nach etwas anderem.",
+    "emptyNoneHint": "Füge deinen ersten Häuptling hinzu, um die Liste aufzubauen.",
+    "clearFilters": "Filter zurücksetzen",
+    "showing": "Zeige {from}-{to} von {total}",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "stats": {
+      "total": "Häuptlinge gesamt",
+      "main": "Hauptkonten",
+      "farm": "Farm-Konten",
+      "active": "Status aktiv"
+    },
+    "toolbar": {
+      "searchLabel": "Häuptlinge suchen",
+      "searchPlaceholder": "Nach Häuptlingsname oder ID suchen",
+      "filters": "Filter",
+      "activeCount": ", {count} aktiv"
+    },
+    "table": {
+      "chief": "Häuptling",
+      "chiefId": "Häuptlings-ID",
+      "rLevel": "R-Stufe",
+      "alliance": "Allianz",
+      "account": "Konto",
+      "furnace": "Furnace",
+      "power": "Macht",
+      "region": "Region",
+      "status": "Status",
+      "actions": "Aktionen",
+      "edit": "Bearbeiten",
+      "editAria": "{name} bearbeiten",
+      "mainLabel": "Haupt:",
+      "unlinked": "Nicht verknüpft"
+    },
+    "filters": {
+      "title": "Filter",
+      "close": "Filter schließen",
+      "alliance": "Allianz",
+      "accountType": "Kontotyp",
+      "rLevel": "R-Stufe",
+      "status": "Status",
+      "region": "Region",
+      "furnaceLevel": "Furnace-Stufe",
+      "from": "Von",
+      "to": "Bis",
+      "any": "Beliebig",
+      "power": "Macht",
+      "min": "Min.",
+      "max": "Max.",
+      "minPlaceholder": "z. B. 100M",
+      "maxPlaceholder": "z. B. 500M",
+      "apply": "Filter anwenden",
+      "clearAll": "Alle zurücksetzen"
+    },
+    "form": {
+      "name": "Häuptlingsname",
+      "namePlaceholder": "Name im Spiel",
+      "gameId": "Häuptlings-ID",
+      "gameIdPlaceholder": "Spieler-ID im Spiel",
+      "gameIdHelp": "Numerische ID aus dem Spielprofil",
+      "rLevel": "R-Stufe",
+      "rLevelHelp": "Allianzrang",
+      "furnace": "Furnace-Stufe",
+      "furnaceHelp": "1-30, danach FC1-FC10",
+      "power": "Machtwert",
+      "powerPlaceholder": "z. B. 120000000",
+      "powerHelp": "Die volle Zahl oder eine Kurzform wie 312M",
+      "region": "Region",
+      "alliance": "Allianz",
+      "accountType": "Kontotyp",
+      "linkedMain": "Verknüpftes Hauptkonto",
+      "linkedMainHelp": "Für ein Farm-Konto erforderlich. Erscheint in der Liste als Link zum Hauptkonto.",
+      "selectMain": "Haupt-Häuptling auswählen...",
+      "status": "Status",
+      "statusHelp": "Wie aktiv dieser Häuptling ist. Dient zum Filtern der Liste.",
+      "save": "Häuptling speichern",
+      "addingFarmTitle": "Ein Farm-Konto hinzufügen?",
+      "addingFarmBody": "Setze den Kontotyp auf Farm und wähle das zugehörige Hauptkonto. Bei Kontotyp Haupt ist das Feld für das verknüpfte Hauptkonto ausgeblendet.",
+      "linkedFarmsTitle": "Mit diesem Häuptling verknüpfte Farm-Konten",
+      "farmEntry": "{name} ({alliance})",
+      "noFarms": "Noch keine Farm-Konten verknüpft.",
+      "addFarm": "+ Farm-Konto hinzufügen"
+    },
+    "pages": {
+      "addTitle": "Häuptling hinzufügen",
+      "editTitle": "Häuptling bearbeiten",
+      "formDescription": "Allianz und Kontotyp sind unabhängig: Ein Farm-Konto kann in jeder der beiden Allianzen sein.",
+      "backToChiefs": "Häuptlinge"
+    },
+    "profile": {
+      "fallbackTitle": "Häuptling",
+      "editChief": "Häuptling bearbeiten",
+      "profile": "Profil",
+      "chiefId": "Häuptlings-ID",
+      "rLevel": "R-Stufe",
+      "furnace": "Furnace",
+      "power": "Macht",
+      "region": "Region",
+      "alliance": "Allianz",
+      "accountType": "Kontotyp",
+      "status": "Status",
+      "linkedFarms": "VERKNÜPFTE FARM-KONTEN",
+      "mainAccount": "HAUPTKONTO",
+      "notLinked": "Nicht mit einem Hauptkonto verknüpft. Bearbeite diesen Häuptling, um eines zu verknüpfen.",
+      "eventDetails": "Event-Details",
+      "noEvents": "Noch mit keinem Event verknüpft.",
+      "formerLeader": "Ehemaliger Leiter"
+    },
+    "remove": {
+      "button": "Häuptling entfernen",
+      "title": "{name} entfernen?",
+      "body": "Das löscht den Häuptling, seine Event-Zuweisungen und seine Notizen dauerhaft.",
+      "farmNote": "Verknüpfte Farm-Konten ({names}) bleiben erhalten, werden aber von diesem Hauptkonto getrennt.",
+      "irreversible": "Das lässt sich nicht rückgängig machen."
+    },
+    "notes": {
+      "title": "Notizen",
+      "adminHint": "Du bist Website-Admin und kannst daher jede Notiz bearbeiten oder löschen.",
+      "memberHint": "Du kannst nur Notizen bearbeiten oder löschen, die du selbst hinzugefügt hast.",
+      "addLabel": "Notiz hinzufügen",
+      "placeholder": "Nur für die Führung sichtbar",
+      "savedWith": "Wird mit deinem Namen und dem Datum gespeichert.",
+      "addButton": "Notiz hinzufügen",
+      "editTitle": "Notiz bearbeiten",
+      "noteLabel": "Notiz",
+      "saveNote": "Notiz speichern",
+      "deleteTitle": "Diese Notiz löschen?",
+      "cannotUndo": "Das lässt sich nicht rückgängig machen.",
+      "deleteButton": "Notiz löschen",
+      "empty": "Noch keine Notizen.",
+      "editAria": "Notiz vom {when} bearbeiten",
+      "deleteAria": "Notiz vom {when} löschen"
+    },
+    "responsibilities": {
+      "title": "Zuständigkeiten",
+      "dialogTitle": "Zuständigkeiten für {name}",
+      "none": "Es gibt noch keine Zuständigkeiten. <link>Lege zuerst eine an</link>.",
+      "editAssignments": "Zuweisungen bearbeiten",
+      "noneAssigned": "Keine Zuständigkeiten zugewiesen.",
+      "leadersOnly": "Nur für R5- und R4-Häuptlinge sichtbar."
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "Diese Zuständigkeit existiert nicht mehr.",
+      "nameExists": "Eine Zuständigkeit mit diesem Namen existiert bereits",
+      "chiefGone": "Dieser Häuptling existiert nicht mehr.",
+      "leadersOnly": "Nur R5- und R4-Häuptlinge können Zuständigkeiten haben."
+    },
+    "title": "Zuständigkeiten",
+    "description": "Lege fest, wofür jeder Leiter zuständig ist, und weise R5- und R4-Häuptlinge zu. Jeder R5 oder R4 darf bearbeiten.",
+    "add": "+ Zuständigkeit hinzufügen",
+    "byResponsibility": "Nach Zuständigkeit",
+    "byLeader": "Nach Leiter",
+    "emptyTitle": "Noch keine Zuständigkeiten.",
+    "emptyBody": "Lege eine an, etwa Rekrutierung oder Rally-Aufrufe, und weise ihr Leiter zu.",
+    "columns": {
+      "responsibility": "Zuständigkeit",
+      "description": "Beschreibung",
+      "assignedTo": "Zugewiesen an",
+      "actions": "Aktionen"
+    },
+    "editAria": "{name} bearbeiten",
+    "noLeaders": "Noch keine R5- oder R4-Häuptlinge. Füge sie auf der Seite Häuptlinge hinzu.",
+    "count": "{count, plural, one {{amount} Zuständigkeit} other {{amount} Zuständigkeiten}}",
+    "dialog": {
+      "addTitle": "Zuständigkeit hinzufügen",
+      "editTitle": "Zuständigkeit bearbeiten",
+      "name": "Name",
+      "namePlaceholder": "z. B. Rekrutierung",
+      "description": "Beschreibung",
+      "assignedLeaders": "Zugewiesene Leiter",
+      "leadersOnly": "Nur R5- und R4-Häuptlinge können zugewiesen werden."
+    },
+    "delete": {
+      "title": "{name} löschen?",
+      "body": "Das entfernt die Zuständigkeit und ihre Zuweisungen bei allen Leitern, auch in deren Häuptlingsprofilen. Das lässt sich nicht rückgängig machen."
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "Dieses Event existiert nicht mehr.",
+      "noFarmAlliance": "Es ist keine Farm-Allianz eingerichtet",
+      "slotsChanged": "Die Zeitfenster haben sich während der Bearbeitung geändert. Schließe dies und versuche es erneut.",
+      "somethingChanged": "Beim Bearbeiten hat sich etwas geändert. Lade die Seite neu und versuche es erneut."
+    },
+    "title": "Events",
+    "description": "Die Events, die deine Allianz veranstaltet, und die Zeiten, zu denen Mitglieder teilnehmen können. Trage die Top-Zeiten aus dem Spiel ein und verknüpfe Häuptlinge mit der Zeit, die für sie passt. Zeiten sind 24-Stunden-UTC.",
+    "emptyTitle": "Noch keine Events.",
+    "emptyBody": "Füge dein erstes Event hinzu und trage dann die Zeiten aus der Abstimmung im Spiel ein.",
+    "slotCount": "{count, plural, one {{amount} Zeitfenster} other {{amount} Zeitfenster}}",
+    "table": {
+      "event": "Event",
+      "alliance": "Allianz",
+      "logged": "Eingetragene Zeiten (UTC)",
+      "assigned": "Zugewiesene Häuptlinge",
+      "regular": "Regelmäßige Teilnehmer"
+    },
+    "new": {
+      "button": "+ Neues Event",
+      "title": "Neues Event",
+      "afterSaving": "Verknüpfe nach dem Speichern die Häuptlinge mit der Zeit, die sie gewählt haben.",
+      "create": "Event erstellen"
+    },
+    "edit": {
+      "button": "Event bearbeiten",
+      "title": "Event bearbeiten",
+      "note": "Wenn du ein Zeitfenster entfernst, werden die damit verknüpften Häuptlinge freigegeben. Wenn du änderst, für wen das Event gilt, werden Häuptlinge außerhalb entfernt.",
+      "save": "Event speichern"
+    },
+    "form": {
+      "name": "Eventname",
+      "namePlaceholder": "z. B. Bear Trap",
+      "appliesTo": "Gilt für"
+    },
+    "slots": {
+      "heading": "Top-Zeiten aus dem Spiel (24 h UTC)",
+      "hint": "Trage die Zeiten ein, die die Abstimmung im Spiel gewonnen haben. Stimmen sind optional.",
+      "timeAria": "Zeit von Zeitfenster {number} (UTC)",
+      "timePlaceholder": "24 h UTC, z. B. 20:00",
+      "votesAria": "Stimmen im Spiel für Zeitfenster {number}",
+      "votesPlaceholder": "Stimmen",
+      "removeAria": "Zeitfenster {number} entfernen",
+      "add": "+ Zeitfenster hinzufügen"
+    },
+    "chips": {
+      "notRated": "Nicht bewertet"
+    },
+    "delete": {
+      "button": "Event löschen",
+      "title": "{name} löschen?",
+      "body": "Das löscht das Event, seine Zeitfenster und alle Häuptlingszuweisungen dauerhaft. Das lässt sich nicht rückgängig machen.",
+      "sectionTitle": "Dieses Event entfernen",
+      "sectionBody": "Löscht das Event, seine Zeiten und alle Verknüpfungen mit Häuptlingen."
+    },
+    "copy": {
+      "button": "Liste der Nicht-Zugewiesenen kopieren",
+      "copied": "{count, plural, one {{amount} Name kopiert} other {{amount} Namen kopiert}}",
+      "failed": "Kopieren nicht möglich. Dein Browser hat den Zugriff auf die Zwischenablage blockiert.",
+      "everyoneAssigned": "Alle sind zugewiesen"
+    },
+    "detail": {
+      "fallbackTitle": "Event",
+      "back": "Events",
+      "description": "{scope}. Die Zeiten stammen aus der Abstimmung im Spiel; Häuptlinge werden von Hand verknüpft. Die Teilnahme zeigt, wie oft jeder Häuptling an diesem Event teilnimmt.",
+      "assignChiefs": "Häuptlinge zuweisen",
+      "bySlot": "Häuptlinge nach Zeitfenster",
+      "topTime": "Top-Zeit",
+      "inGameVotes": "{votes} Stimmen im Spiel",
+      "chiefsAssigned": "{count, plural, one {{amount} Häuptling zugewiesen} other {{amount} Häuptlinge zugewiesen}}",
+      "noneInSlot": "Noch keine Häuptlinge mit dieser Zeit verknüpft.",
+      "more": "+ {count} weitere",
+      "allChiefs": "Alle Häuptlinge für dieses Event",
+      "noChiefs": "Für dieses Event gibt es noch keine Häuptlinge. Füge zuerst Häuptlinge zur Liste hinzu.",
+      "columns": {
+        "chief": "Häuptling",
+        "alliance": "Allianz",
+        "assignedTime": "Zugewiesene Zeit",
+        "takesPart": "Nimmt teil"
+      }
+    },
+    "assign": {
+      "title": "Häuptlinge Zeiten zuweisen",
+      "description": "Verknüpfe jeden Häuptling mit dem Zeitfenster, das er im Spiel gewählt hat. Lege fest, wie oft er regelmäßig an diesem Event teilnimmt.",
+      "back": "Übersicht für {name}",
+      "howOften": "Wie oft sie teilnehmen",
+      "howOftenAria": "Wie oft {name} teilnimmt",
+      "show": "Anzeigen:",
+      "showGroup": "Anzeigen",
+      "all": "Alle Häuptlinge",
+      "unassignedOnly": "Nur nicht zugewiesene",
+      "saveAll": "Alles speichern",
+      "noMatch": "Kein Häuptling passt zu dieser Ansicht.",
+      "chief": "Häuptling",
+      "alliance": "Allianz",
+      "timeSlot": "Zeitfenster",
+      "radioAria": "{name}: {slot}"
+    }
+  },
+  "meta": {
+    "description": "Selbst gehosteter Allianzmanager für die Führung von Whiteout Survival.",
+    "signIn": "Anmelden",
+    "twoFactor": "Anmeldung mit zweitem Faktor",
+    "invite": "Dem Führungsteam beitreten",
+    "reset": "Passwort zurücksetzen",
+    "chiefs": "Häuptlinge",
+    "editChief": "Häuptling bearbeiten",
+    "addChief": "Häuptling hinzufügen",
+    "responsibilities": "Zuständigkeiten",
+    "settings": "Allianzen & Einstellungen",
+    "email": "E-Mail",
+    "account": "Kontoeinstellungen",
+    "leadership": "Zugang der Führung",
+    "events": "Events",
+    "assign": "Häuptlinge zuweisen"
+  },
+  "login": {
+    "title": "Anmelden",
+    "intro": "Nur für die Führung. Frag den Leiter deiner Allianz nach einer Einladung, wenn du kein Konto hast.",
+    "passwordChanged": "Dein Passwort wurde geändert. Melde dich mit dem neuen an.",
+    "identifier": "Benutzername oder E-Mail",
+    "password": "Passwort",
+    "submit": "Anmelden"
+  },
+  "verify": {
+    "title": "Zwei-Faktor-Authentifizierung",
+    "intro": "Gib den Code ein, um die Anmeldung abzuschließen.",
+    "code": "Code",
+    "codeHelp": "Der 6-stellige Code aus deiner Authenticator-App oder ein Wiederherstellungscode.",
+    "submit": "Bestätigen",
+    "backToSignIn": "Zurück zur Anmeldung"
+  },
+  "labels": {
+    "region": {
+      "na_east": "NA Ost (UTC-5)",
+      "na_west": "NA West (UTC-8)",
+      "eu": "EU (UTC+1)",
+      "asia": "Asien (UTC+8)",
+      "sa": "SA (UTC-3)",
+      "oceania": "Ozeanien (UTC+10)"
+    },
+    "status": {
+      "active": "Aktiv",
+      "casual": "Gelegentlich",
+      "inactive": "Inaktiv",
+      "away": "Abwesend"
+    },
+    "accountType": {
+      "main": "Haupt",
+      "farm": "Farm"
+    },
+    "scope": {
+      "both": "Beide Allianzen",
+      "main": "Haupt-Allianz",
+      "farm": "Farm-Allianz"
+    },
+    "participation": {
+      "always": "Immer",
+      "usually": "Meistens",
+      "sometimes": "Manchmal",
+      "rarely": "Selten"
+    },
+    "scopeShort": {
+      "both": "Beide",
+      "main": "Haupt",
+      "farm": "Farm"
+    }
+  },
+  "email": {
+    "title": "E-Mail",
+    "description": "Einladungen werden über SMTP von deinem eigenen Postfach gesendet.",
+    "formTitle": "E-Mail (dein Postfach)",
+    "saved": "E-Mail-Einstellungen gespeichert."
+  }
+}

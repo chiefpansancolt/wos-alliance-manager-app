@@ -1,3 +1,5 @@
+import { PRODUCT_NAME } from "@/lib/brand";
+
 /** The mark used until a site uploads its own logo. The same artwork is the browser tab icon. */
 function DefaultLogo() {
   return (
@@ -38,7 +40,7 @@ export function Brand({
       ) : (
         <DefaultLogo />
       )}
-      <strong className="font-brand text-xl font-normal text-navy-fg">Alliance Tracker</strong>
+      <strong className="font-brand text-xl font-normal text-navy-fg">{PRODUCT_NAME}</strong>
     </div>
   );
 }

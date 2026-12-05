@@ -1,5 +1,7 @@
 import "server-only";
+import { getTranslations } from "next-intl/server";
 import nodemailer from "nodemailer";
+import type { Locale } from "@/i18n/locales";
 import { decrypt } from "@/lib/crypto";
 import { prisma } from "@/lib/prisma";
 
@@ -21,6 +23,7 @@ interface Message {
 }
 
 async function deliver(config: SmtpConfig, message: Message): Promise<MailResult> {
+  const t = await getTranslations("mail");
   const transport = nodemailer.createTransport({
     host: config.host,
     port: config.port,
@@ -38,18 +41,15 @@ async function deliver(config: SmtpConfig, message: Message): Promise<MailResult
     });
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : "Could not send the email" };
+    return { ok: false, error: err instanceof Error ? err.message : t("sendFailed") };
   } finally {
     transport.close();
   }
 }
 
-export function sendTestEmail(config: SmtpConfig, to: string): Promise<MailResult> {
-  return deliver(config, {
-    to,
-    subject: "Alliance Tracker test email",
-    text: "This is a test email from Alliance Tracker. Your email settings work.",
-  });
+export async function sendTestEmail(config: SmtpConfig, to: string): Promise<MailResult> {
+  const t = await getTranslations("mail");
+  return deliver(config, { to, subject: t("testSubject"), text: t("testBody") });
 }
 
 /** The saved mail settings, or null when email has not been set up. */
@@ -66,6 +66,7 @@ async function loadSmtpConfig(): Promise<SmtpConfig | null> {
   };
 }
 
+/** Sends in the language of the leader who invited, because the invited person has no saved language yet. */
 export async function sendInviteEmail(invite: {
   to: string;
   displayName: string;
@@ -74,45 +75,48 @@ export async function sendInviteEmail(invite: {
   expiresOn: string;
   invitedBy: string;
 }): Promise<MailResult> {
+  const t = await getTranslations("mail");
   const config = await loadSmtpConfig();
-  if (!config) return { ok: false, error: "Email is not set up yet." };
+  if (!config) return { ok: false, error: t("notSetUp") };
 
   return deliver(config, {
     to: invite.to,
-    subject: "You are invited to join Alliance Tracker",
+    subject: t("inviteSubject"),
     text: [
-      `Hi ${invite.displayName},`,
+      t("greeting", { name: invite.displayName }),
       "",
-      `${invite.invitedBy} invited you to join the Alliance Tracker leadership team as ${invite.rank}.`,
-      "Create your account with this link:",
+      t("inviteIntro", { invitedBy: invite.invitedBy, rank: invite.rank }),
+      t("inviteCreate"),
       invite.link,
       "",
-      `The link works once and expires on ${invite.expiresOn}.`,
+      t("inviteExpiry", { date: invite.expiresOn }),
     ].join("\n"),
   });
 }
 
+/** Sends in the language saved by the person who is resetting their password. */
 export async function sendPasswordResetEmail(reset: {
   to: string;
   displayName: string;
+  locale: Locale;
   link: string;
   validForHours: number;
   requestedBy: string;
 }): Promise<MailResult> {
   const config = await loadSmtpConfig();
-  if (!config) return { ok: false, error: "Email is not set up yet." };
-
+  if (!config) return { ok: false, error: (await getTranslations("mail"))("notSetUp") };
+  const t = await getTranslations({ locale: reset.locale, namespace: "mail" });
   return deliver(config, {
     to: reset.to,
-    subject: "Reset your Alliance Tracker password",
+    subject: t("resetSubject"),
     text: [
-      `Hi ${reset.displayName},`,
+      t("greeting", { name: reset.displayName }),
       "",
-      `${reset.requestedBy} sent you a link to set a new Alliance Tracker password:`,
+      t("resetIntro", { requestedBy: reset.requestedBy }),
       reset.link,
       "",
-      `The link works once and expires in ${reset.validForHours} hour${reset.validForHours === 1 ? "" : "s"}.`,
-      "Your current password keeps working until you use the link. If you did not expect this email, you can ignore it.",
+      t("resetExpiry", { hours: reset.validForHours, amount: String(reset.validForHours) }),
+      t("resetNote"),
     ].join("\n"),
   });
 }

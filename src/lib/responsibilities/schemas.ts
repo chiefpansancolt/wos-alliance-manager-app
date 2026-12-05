@@ -1,6 +1,15 @@
 import { z } from "zod";
+import type { Validation } from "@/i18n/validation";
 
-export const responsibilitySchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(60, "At most 60 characters"),
-  description: z.string().trim().max(500, "At most 500 characters"),
-});
+export const createResponsibilitySchema = (v: Validation) =>
+  z.object({
+    name: z
+      .string()
+      .trim()
+      .min(1, v("fieldRequired", { field: v("fields.name") }))
+      .max(60, v("atMost", { max: 60 })),
+    description: z
+      .string()
+      .trim()
+      .max(500, v("atMost", { max: 500 })),
+  });

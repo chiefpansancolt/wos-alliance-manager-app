@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { didSucceed, initialFormState } from "@/app/_shared/forms/formState";
 import { Button } from "@/app/_shared/ui/Button";
@@ -8,6 +9,8 @@ import { Dialog } from "@/app/_shared/ui/Dialog";
 import { deleteResponsibility } from "./actions";
 
 function DeleteForm({ id, name, onClose }: { id: string; name: string; onClose: () => void }) {
+  const t = useTranslations("responsibilities.delete");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState(deleteResponsibility, initialFormState);
   useEffect(() => {
     if (didSucceed(state)) onClose();
@@ -17,15 +20,12 @@ function DeleteForm({ id, name, onClose }: { id: string; name: string; onClose: 
     <form action={formAction} className="flex flex-col gap-4 p-6">
       <input type="hidden" name="id" value={id} />
       <h2 id="delete-responsibility-title" className="text-xl font-semibold">
-        Delete {name}?
+        {t("title", { name })}
       </h2>
-      <p className="text-sm leading-relaxed text-muted">
-        This removes the responsibility and its assignments from every leader, including their chief
-        profiles. This cannot be undone.
-      </p>
+      <p className="text-sm leading-relaxed text-muted">{t("body")}</p>
       <div className="flex justify-end gap-2 border-t border-line pt-3.5">
-        <Button onClick={onClose}>Cancel</Button>
-        <SubmitButton variant="danger">Delete</SubmitButton>
+        <Button onClick={onClose}>{common("cancel")}</Button>
+        <SubmitButton variant="danger">{common("delete")}</SubmitButton>
       </div>
     </form>
   );

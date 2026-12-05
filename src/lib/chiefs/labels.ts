@@ -10,27 +10,6 @@ export type AccountTypeValue = (typeof ACCOUNT_TYPES)[number];
 export type ChiefStatusValue = (typeof CHIEF_STATUSES)[number];
 export type RegionValue = (typeof REGIONS)[number];
 
-export const REGION_LABELS: Record<RegionValue, string> = {
-  na_east: "NA East (UTC-5)",
-  na_west: "NA West (UTC-8)",
-  eu: "EU (UTC+1)",
-  asia: "Asia (UTC+8)",
-  sa: "SA (UTC-3)",
-  oceania: "Oceania (UTC+10)",
-};
-
-export const STATUS_LABELS: Record<ChiefStatusValue, string> = {
-  active: "Active",
-  casual: "Casual",
-  inactive: "Inactive",
-  away: "Away",
-};
-
-export const ACCOUNT_TYPE_LABELS: Record<AccountTypeValue, string> = {
-  main: "Main",
-  farm: "Farm",
-};
-
 export const MIN_FURNACE_LEVEL = 1;
 export const MAX_FURNACE_LEVEL = 40;
 const LAST_PLAIN_FURNACE_LEVEL = 30;

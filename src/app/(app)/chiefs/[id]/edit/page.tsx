@@ -1,14 +1,19 @@
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/app/_shared/PageHeader";
 import { TextLink } from "@/app/_shared/ui/Button";
+import { BackArrowIcon } from "@/app/_shared/ui/icons";
+import { pageTitle } from "@/i18n/metadata";
 import { getChief, listAllianceKinds, listMainChiefs } from "@/lib/chiefs/queries";
 import { ChiefForm, type ChiefFormValues } from "../../ChiefForm";
 import { RemoveChiefDialog } from "../../RemoveChiefDialog";
 
-export const metadata = { title: "Edit chief | Alliance Tracker" };
+export async function generateMetadata() {
+  return { title: await pageTitle("editChief") };
+}
 
 export default async function EditChiefPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+  const [t, { id }] = await Promise.all([getTranslations("chiefs.pages"), params]);
   const chief = await getChief(id);
   if (!chief) notFound();
 
@@ -28,12 +33,12 @@ export default async function EditChiefPage({ params }: { params: Promise<{ id: 
 
   return (
     <>
-      <PageHeader
-        title="Edit chief"
-        description="Alliance and account type are separate: a farm account can sit in either alliance."
-      />
-      <TextLink href={`/chiefs/${chief.id}`} className="mb-4 inline-block text-sm">
-        &larr; {chief.name}
+      <PageHeader title={t("editTitle")} description={t("formDescription")} />
+      <TextLink
+        href={`/chiefs/${chief.id}`}
+        className="mb-4 inline-flex items-center gap-1.5 text-sm"
+      >
+        <BackArrowIcon className="size-4" /> {chief.name}
       </TextLink>
       <ChiefForm
         mode="edit"

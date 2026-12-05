@@ -1,11 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { requireUser } from "@/lib/auth/guards";
 import { leaderIds } from "@/lib/responsibilities/queries";
-import { responsibilitySchema } from "@/lib/responsibilities/schemas";
+import { createResponsibilitySchema } from "@/lib/responsibilities/schemas";
 import { prisma } from "@/lib/prisma";
 import { firstFieldErrors } from "@/lib/setup/schemas";
 
@@ -24,7 +25,11 @@ async function validLeaderIds(values: FormDataEntryValue[]): Promise<string[]> {
 
 export async function saveResponsibility(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireUser();
-  const parsed = responsibilitySchema.safeParse({
+  const [t, v] = await Promise.all([
+    getTranslations("responsibilities.errors"),
+    getTranslations("validation"),
+  ]);
+  const parsed = createResponsibilitySchema(v).safeParse({
     name: formData.get("name") ?? "",
     description: formData.get("description") ?? "",
   });
@@ -41,7 +46,7 @@ export async function saveResponsibility(_prev: FormState, formData: FormData): 
 
   const idField = formData.get("id");
   const existingId = idField ? uuid.safeParse(idField) : null;
-  if (existingId && !existingId.success) return { error: "This responsibility no longer exists." };
+  if (existingId && !existingId.success) return { error: t("gone") };
 
   const sameName = await prisma.responsibility.findFirst({
     where: {
@@ -51,7 +56,7 @@ export async function saveResponsibility(_prev: FormState, formData: FormData): 
   });
   if (sameName) {
     return {
-      fieldErrors: { name: "A responsibility with this name already exists" },
+      fieldErrors: { name: t("nameExists") },
       values: { name, description },
     };
   }
@@ -61,7 +66,7 @@ export async function saveResponsibility(_prev: FormState, formData: FormData): 
 
   if (existingId?.success) {
     const found = await prisma.responsibility.findUnique({ where: { id: existingId.data } });
-    if (!found) return { error: "This responsibility no longer exists." };
+    if (!found) return { error: t("gone") };
     await prisma.$transaction([
       prisma.responsibilityAssignment.deleteMany({ where: { responsibilityId: found.id } }),
       prisma.responsibility.update({
@@ -95,6 +100,7 @@ export async function setChiefResponsibilities(
   formData: FormData,
 ): Promise<FormState> {
   await requireUser();
+  const t = await getTranslations("responsibilities.errors");
   const chiefId = uuid.safeParse(formData.get("chiefId"));
   const chief = chiefId.success
     ? await prisma.chief.findUnique({
@@ -102,9 +108,9 @@ export async function setChiefResponsibilities(
         select: { id: true, rLevel: true },
       })
     : null;
-  if (!chief) return { error: "This chief no longer exists." };
+  if (!chief) return { error: t("chiefGone") };
   if (chief.rLevel !== "R5" && chief.rLevel !== "R4") {
-    return { error: "Only R5 and R4 chiefs can hold responsibilities." };
+    return { error: t("leadersOnly") };
   }
 
   const requested = formData

@@ -1,8 +1,9 @@
 import "server-only";
+import { getTranslations } from "next-intl/server";
 import { decrypt, encrypt } from "@/lib/crypto";
 import { sendTestEmail, type SmtpConfig } from "@/lib/mailer";
 import { prisma } from "@/lib/prisma";
-import { emailSchema, firstFieldErrors, type EmailInput } from "@/lib/setup/schemas";
+import { createEmailSchema, firstFieldErrors, type EmailInput } from "@/lib/setup/schemas";
 
 export interface TestEmailResult {
   status: "success" | "error";
@@ -23,19 +24,21 @@ async function resolveSmtpPassword(input: EmailInput): Promise<string | undefine
 }
 
 export async function testSmtpFromForm(formData: FormData, to: string): Promise<TestEmailResult> {
-  const parsed = emailSchema.safeParse(Object.fromEntries(formData));
+  const [v, t] = await Promise.all([getTranslations("validation"), getTranslations("settings")]);
+  const parsed = createEmailSchema(v).safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
-    return { status: "error", message: "Fill in the email settings above before sending a test." };
+    return { status: "error", message: v("fillEmailFirst") };
   }
   const config: SmtpConfig = { ...parsed.data, password: await resolveSmtpPassword(parsed.data) };
   const result = await sendTestEmail(config, to);
   return result.ok
-    ? { status: "success", message: `Test email sent to ${to}.` }
+    ? { status: "success", message: t("testSent", { to }) }
     : { status: "error", message: result.error };
 }
 
 export async function saveSmtpFromForm(formData: FormData): Promise<SmtpSaveResult> {
-  const parsed = emailSchema.safeParse(Object.fromEntries(formData));
+  const v = await getTranslations("validation");
+  const parsed = createEmailSchema(v).safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     const values: Record<string, string> = {};
     for (const [key, value] of formData.entries()) {

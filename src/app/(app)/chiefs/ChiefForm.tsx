@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Field, SelectField } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
@@ -8,14 +9,7 @@ import { Alert } from "@/app/_shared/ui/Alert";
 import { LinkButton } from "@/app/_shared/ui/Button";
 import { Choice, ChoiceGroup } from "@/app/_shared/ui/Choice";
 import { Panel } from "@/app/_shared/ui/Panel";
-import {
-  CHIEF_STATUSES,
-  REGIONS,
-  REGION_LABELS,
-  R_LEVELS,
-  STATUS_LABELS,
-  furnaceOptions,
-} from "@/lib/chiefs/labels";
+import { CHIEF_STATUSES, REGIONS, R_LEVELS, furnaceOptions } from "@/lib/chiefs/labels";
 import { createChief, updateChief } from "./actions";
 
 export interface ChiefFormValues {
@@ -52,6 +46,9 @@ export function ChiefForm({
   farmAccounts,
   removeSlot,
 }: ChiefFormProps) {
+  const t = useTranslations("chiefs.form");
+  const labels = useTranslations("labels");
+  const common = useTranslations("common");
   const [state, formAction] = useActionState(
     mode === "create" ? createChief : updateChief,
     initialFormState,
@@ -74,30 +71,30 @@ export function ChiefForm({
         <div className="flex flex-col gap-4 sm:flex-row">
           <Field
             name="name"
-            label="Chief name"
-            placeholder="In-game name"
+            label={t("name")}
+            placeholder={t("namePlaceholder")}
             initialValue={initial.name}
             state={state}
             required
           />
           <Field
             name="gameId"
-            label="Chief ID"
-            placeholder="In-game player ID"
+            label={t("gameId")}
+            placeholder={t("gameIdPlaceholder")}
             numeric
             initialValue={initial.gameId}
             state={state}
-            helperText="Numeric ID shown in the game profile"
+            helperText={t("gameIdHelp")}
             required
           />
         </div>
         <div className="flex flex-col gap-4 sm:flex-row">
           <SelectField
             name="rLevel"
-            label="R level"
+            label={t("rLevel")}
             initialValue={initial.rLevel}
             state={state}
-            helperText="Alliance rank"
+            helperText={t("rLevelHelp")}
             required
           >
             {R_LEVELS.map((level) => (
@@ -108,10 +105,10 @@ export function ChiefForm({
           </SelectField>
           <SelectField
             name="furnaceLevel"
-            label="Furnace level"
+            label={t("furnace")}
             initialValue={initial.furnaceLevel}
             state={state}
-            helperText="1-30, then FC1-FC10"
+            helperText={t("furnaceHelp")}
             required
           >
             {FURNACE_CHOICES.map((choice) => (
@@ -124,35 +121,40 @@ export function ChiefForm({
         <div className="flex flex-col gap-4 sm:flex-row">
           <Field
             name="power"
-            label="Power level"
-            placeholder="e.g. 120000000"
+            label={t("power")}
+            placeholder={t("powerPlaceholder")}
             numeric
             initialValue={initial.power}
             state={state}
-            helperText="The full number, or a short form such as 312M"
+            helperText={t("powerHelp")}
             required
           />
           <SelectField
             name="region"
-            label="Region"
+            label={t("region")}
             initialValue={initial.region}
             state={state}
             required
           >
             {REGIONS.map((region) => (
               <option key={region} value={region}>
-                {REGION_LABELS[region]}
+                {labels(`region.${region}`)}
               </option>
             ))}
           </SelectField>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row">
-          <ChoiceGroup legend="Alliance" row error={state.fieldErrors?.alliance} className="flex-1">
+          <ChoiceGroup
+            legend={t("alliance")}
+            row
+            error={state.fieldErrors?.alliance}
+            className="flex-1"
+          >
             <Choice
               type="radio"
               name="alliance"
               value="main"
-              label="Main alliance"
+              label={labels("scope.main")}
               checked={alliance === "main"}
               onChange={() => setAlliance("main")}
             />
@@ -161,14 +163,14 @@ export function ChiefForm({
                 type="radio"
                 name="alliance"
                 value="farm"
-                label="Farm alliance"
+                label={labels("scope.farm")}
                 checked={alliance === "farm"}
                 onChange={() => setAlliance("farm")}
               />
             )}
           </ChoiceGroup>
           <ChoiceGroup
-            legend="Account type"
+            legend={t("accountType")}
             row
             error={state.fieldErrors?.accountType}
             className="flex-1"
@@ -177,7 +179,7 @@ export function ChiefForm({
               type="radio"
               name="accountType"
               value="main"
-              label="Main"
+              label={labels("accountType.main")}
               checked={accountType === "main"}
               onChange={() => setAccountType("main")}
             />
@@ -185,7 +187,7 @@ export function ChiefForm({
               type="radio"
               name="accountType"
               value="farm"
-              label="Farm"
+              label={labels("accountType.farm")}
               checked={accountType === "farm"}
               onChange={() => setAccountType("farm")}
             />
@@ -194,13 +196,13 @@ export function ChiefForm({
         {accountType === "farm" && (
           <SelectField
             name="mainChiefId"
-            label="Linked main account"
+            label={t("linkedMain")}
             initialValue={initial.mainChiefId}
             state={state}
-            helperText="Required for a farm account. Shows on the roster as a link to the main."
+            helperText={t("linkedMainHelp")}
             required
           >
-            <option value="">Select main chief...</option>
+            <option value="">{t("selectMain")}</option>
             {mains.map((main) => (
               <option key={main.id} value={main.id}>
                 {main.name}
@@ -210,22 +212,22 @@ export function ChiefForm({
         )}
         <SelectField
           name="status"
-          label="Status"
+          label={t("status")}
           initialValue={initial.status}
           state={state}
-          helperText="How active this chief is. Used to filter the roster."
+          helperText={t("statusHelp")}
           required
         >
           {CHIEF_STATUSES.map((status) => (
             <option key={status} value={status}>
-              {STATUS_LABELS[status]}
+              {labels(`status.${status}`)}
             </option>
           ))}
         </SelectField>
         {state.error && <Alert severity="error">{state.error}</Alert>}
         <div className="flex flex-wrap gap-2 border-t border-line pt-4">
-          <SubmitButton>Save chief</SubmitButton>
-          <LinkButton href={cancelHref}>Cancel</LinkButton>
+          <SubmitButton>{t("save")}</SubmitButton>
+          <LinkButton href={cancelHref}>{common("cancel")}</LinkButton>
           <div className="flex-1" />
           {removeSlot}
         </div>
@@ -235,28 +237,28 @@ export function ChiefForm({
         <Panel className="p-5">
           {mode === "create" ? (
             <>
-              <p className="text-[13px] font-semibold">Adding a farm account?</p>
-              <p className="mt-2 text-sm text-muted">
-                Set account type to Farm and pick its main. When type is Main, the linked main field
-                is hidden.
-              </p>
+              <p className="text-[13px] font-semibold">{t("addingFarmTitle")}</p>
+              <p className="mt-2 text-sm text-muted">{t("addingFarmBody")}</p>
             </>
           ) : (
             initial.accountType === "main" && (
               <>
-                <p className="text-[13px] font-semibold">Farm accounts linked to this chief</p>
+                <p className="text-[13px] font-semibold">{t("linkedFarmsTitle")}</p>
                 {farmAccounts && farmAccounts.length > 0 ? (
-                  <ul className="my-3 list-disc pl-5 text-sm leading-7">
+                  <ul className="my-3 list-disc ps-5 text-sm leading-7">
                     {farmAccounts.map((farm) => (
                       <li key={farm.id}>
-                        {farm.name} ({farm.alliance === "main" ? "Main" : "Farm"} alliance)
+                        {t("farmEntry", {
+                          name: farm.name,
+                          alliance: labels(`scope.${farm.alliance}`),
+                        })}
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="my-3 text-sm text-muted">No farm accounts linked yet.</p>
+                  <p className="my-3 text-sm text-muted">{t("noFarms")}</p>
                 )}
-                <LinkButton href={`/chiefs/new?main=${chiefId}`}>+ Add farm account</LinkButton>
+                <LinkButton href={`/chiefs/new?main=${chiefId}`}>{t("addFarm")}</LinkButton>
               </>
             )
           )}

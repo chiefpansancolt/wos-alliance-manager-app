@@ -1,24 +1,24 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import type { FormState } from "@/app/_shared/forms/formState";
-import { resetPasswordSchema } from "@/lib/account/schemas";
+import { createResetPasswordSchema } from "@/lib/account/schemas";
 import { hashPassword } from "@/lib/auth/password";
 import { findValidReset } from "@/lib/auth/passwordReset";
 import { prisma } from "@/lib/prisma";
 import { firstFieldErrors } from "@/lib/setup/schemas";
 
-const INVALID_LINK = "This reset link is no longer valid. Ask the site admin to send a new one.";
-
 class LinkRejected extends Error {}
 
 export async function resetPassword(_prev: FormState, formData: FormData): Promise<FormState> {
   const token = String(formData.get("token") ?? "");
-  const parsed = resetPasswordSchema.safeParse(Object.fromEntries(formData));
+  const [t, v] = await Promise.all([getTranslations("reset"), getTranslations("validation")]);
+  const parsed = createResetPasswordSchema(v).safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { fieldErrors: firstFieldErrors(parsed.error) };
 
   const reset = await findValidReset(token);
-  if (!reset) return { error: INVALID_LINK };
+  if (!reset) return { error: t("invalidLink") };
 
   const passwordHash = await hashPassword(parsed.data.newPassword);
   try {
@@ -34,7 +34,7 @@ export async function resetPassword(_prev: FormState, formData: FormData): Promi
       await tx.userSession.updateMany({ where: { userId: reset.userId }, data: { revoked: true } });
     });
   } catch (err) {
-    if (err instanceof LinkRejected) return { error: INVALID_LINK };
+    if (err instanceof LinkRejected) return { error: t("invalidLink") };
     throw err;
   }
 

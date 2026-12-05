@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
-  passwordChangeSchema,
+  createPasswordChangeSchema,
   preferencesSchema,
-  profileSchema,
-  resetPasswordSchema,
-  twoFactorCodeSchema,
+  createProfileSchema,
+  createResetPasswordSchema,
+  createTwoFactorCodeSchema,
 } from "./schemas";
+import { englishValidation } from "@/i18n/testing";
+
+const passwordChangeSchema = createPasswordChangeSchema(englishValidation);
+const profileSchema = createProfileSchema(englishValidation);
+const resetPasswordSchema = createResetPasswordSchema(englishValidation);
+const twoFactorCodeSchema = createTwoFactorCodeSchema(englishValidation);
 
 describe("profileSchema", () => {
   it("lowercases the username and email", () => {
@@ -58,7 +64,8 @@ describe("preferencesSchema", () => {
     const valid = { language: "en", theme: "dark", dateFormat: "eu", numberFormat: "space" };
     expect(preferencesSchema.safeParse(valid).success).toBe(true);
     expect(preferencesSchema.safeParse({ ...valid, theme: "neon" }).success).toBe(false);
-    expect(preferencesSchema.safeParse({ ...valid, language: "fr" }).success).toBe(false);
+    expect(preferencesSchema.safeParse({ ...valid, language: "fr" }).success).toBe(true);
+    expect(preferencesSchema.safeParse({ ...valid, language: "xx" }).success).toBe(false);
   });
 });
 

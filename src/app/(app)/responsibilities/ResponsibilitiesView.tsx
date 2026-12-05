@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/app/_shared/PageHeader";
 import { Button } from "@/app/_shared/ui/Button";
 import { Chip } from "@/app/_shared/ui/Chip";
@@ -13,8 +14,13 @@ import { ResponsibilityDialog, type Leader, type ResponsibilityItem } from "./Re
 type Editor = { item: ResponsibilityItem | null } | null;
 
 function LeaderChips({ leaders }: { leaders: Leader[] }) {
+  const common = useTranslations("common");
   if (leaders.length === 0) {
-    return <Chip className="border-dashed border-muted bg-surface text-muted">Unassigned</Chip>;
+    return (
+      <Chip className="border-dashed border-muted bg-surface text-muted">
+        {common("unassigned")}
+      </Chip>
+    );
   }
   return (
     <>
@@ -34,6 +40,8 @@ export function ResponsibilitiesView({
   responsibilities: ResponsibilityItem[];
   leaders: Leader[];
 }) {
+  const t = useTranslations("responsibilities");
+  const common = useTranslations("common");
   const [editor, setEditor] = useState<Editor>(null);
   const [deleting, setDeleting] = useState<ResponsibilityItem | null>(null);
 
@@ -45,41 +53,39 @@ export function ResponsibilitiesView({
   return (
     <div className="flex flex-col gap-5">
       <PageHeader
-        title="Responsibilities"
-        description="Define what each leader owns, then assign R5 and R4 chiefs to it. Any R5 or R4 can edit."
+        title={t("title")}
+        description={t("description")}
         actions={
           <Button variant="primary" onClick={() => setEditor({ item: null })}>
-            + Add responsibility
+            {t("add")}
           </Button>
         }
       />
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">By responsibility</h2>
+        <h2 className="text-lg font-semibold">{t("byResponsibility")}</h2>
         {responsibilities.length === 0 ? (
           <Panel className="p-8 text-center">
-            <p className="font-semibold">No responsibilities yet.</p>
-            <p className="mt-1 text-muted">
-              Add one, such as Recruitment or Rally calls, then assign leaders to it.
-            </p>
+            <p className="font-semibold">{t("emptyTitle")}</p>
+            <p className="mt-1 text-muted">{t("emptyBody")}</p>
           </Panel>
         ) : (
           <>
-            <Panel className="hidden overflow-x-auto md:block">
+            <Panel className="relative hidden overflow-x-auto md:block">
               <table className="w-full min-w-[760px] border-collapse text-sm">
                 <thead>
                   <tr className="bg-subtle">
-                    {["Responsibility", "Description", "Assigned to"].map((header) => (
+                    {(["responsibility", "description", "assignedTo"] as const).map((header) => (
                       <th
                         key={header}
                         scope="col"
                         className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
                       >
-                        {header}
+                        {t(`columns.${header}`)}
                       </th>
                     ))}
                     <th scope="col" className="border-b-2 border-line px-3 py-2.5">
-                      <span className="sr-only">Actions</span>
+                      <span className="sr-only">{t("columns.actions")}</span>
                     </th>
                   </tr>
                 </thead>
@@ -98,10 +104,10 @@ export function ResponsibilitiesView({
                       <td className="border-b border-line px-3 py-1.5">
                         <Button
                           variant="text"
-                          aria-label={`Edit ${item.name}`}
+                          aria-label={t("editAria", { name: item.name })}
                           onClick={() => setEditor({ item })}
                         >
-                          Edit
+                          {common("edit")}
                         </Button>
                       </td>
                     </tr>
@@ -116,11 +122,11 @@ export function ResponsibilitiesView({
                     <span className="font-semibold">{item.name}</span>
                     <Button
                       variant="text"
-                      className="-mt-2 -mr-3"
-                      aria-label={`Edit ${item.name}`}
+                      className="-me-3 -mt-2"
+                      aria-label={t("editAria", { name: item.name })}
                       onClick={() => setEditor({ item })}
                     >
-                      Edit
+                      {common("edit")}
                     </Button>
                   </div>
                   {item.description && <p className="text-sm text-muted">{item.description}</p>}
@@ -135,9 +141,9 @@ export function ResponsibilitiesView({
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">By leader</h2>
+        <h2 className="text-lg font-semibold">{t("byLeader")}</h2>
         {byLeader.length === 0 ? (
-          <p className="text-muted">No R5 or R4 chiefs yet. Add them on the Chiefs page.</p>
+          <p className="text-muted">{t("noLeaders")}</p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {byLeader.map((leader) => (
@@ -152,7 +158,7 @@ export function ResponsibilitiesView({
                   <RLevelChip level={leader.rLevel} />
                 </div>
                 <p className="text-[13px] text-muted">
-                  {leader.items.length} responsibilit{leader.items.length === 1 ? "y" : "ies"}
+                  {t("count", { count: leader.items.length, amount: String(leader.items.length) })}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {leader.items.map((item) => (

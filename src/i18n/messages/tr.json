@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "Geri",
+    "adminOnlyLabel": "Yalnızca yönetici.",
+    "adminOnlyBody": "Diğer yönetim üyeleri bu sayfayı göremez veya açamaz.",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "close": "Kapat",
+    "utcTime": "{time} UTC",
+    "unassigned": "Atanmamış",
+    "done": "Bitti"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "Şefler",
+      "events": "Etkinlikler",
+      "responsibilities": "Sorumluluklar",
+      "settings": "İttifaklar ve ayarlar",
+      "leadership": "Yönetim erişimi",
+      "email": "E-posta"
+    },
+    "adminOnlyHeading": "YALNIZCA YÖNETİCİ",
+    "mainNavigation": "Ana",
+    "viewing": "Görüntüleme",
+    "viewingHeading": "GÖRÜNTÜLEME",
+    "viewingOptions": {
+      "both": "İkisi",
+      "main": "Ana",
+      "farm": "Çiftlik"
+    },
+    "accountSettings": "Hesap ayarları",
+    "siteAdmin": "Site yöneticisi",
+    "signOut": "Çıkış yap",
+    "openMenu": "Menüyü aç",
+    "menu": "Menü"
+  },
+  "allianceFields": {
+    "name": "İttifak adı",
+    "tag": "Etiket",
+    "tagPlaceholder": "ör. ABC",
+    "server": "State / sunucu",
+    "serverPlaceholder": "Numara"
+  },
+  "smtp": {
+    "host": "SMTP sunucusu",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "Bağlantı noktası",
+    "portPlaceholder": "587",
+    "username": "Kullanıcı adı",
+    "usernamePlaceholder": "siz@example.com",
+    "password": "Parola",
+    "keepPassword": "Kayıtlı parolayı korumak için boş bırakın.",
+    "fromName": "Gönderen adı",
+    "fromNamePlaceholder": "İttifak lideri",
+    "fromAddress": "Gönderen adresi",
+    "fromAddressPlaceholder": "siz@example.com",
+    "sending": "Gönderiliyor...",
+    "sendTest": "Test e-postası gönder"
+  },
+  "validation": {
+    "enterIdentifier": "Kullanıcı adınızı veya e-postanızı girin",
+    "enterPassword": "Parolanızı girin",
+    "enterCurrentPassword": "Mevcut parolanızı girin",
+    "fieldRequired": "{field} zorunludur",
+    "fieldTooLong": "{field} en fazla {max} karakter olabilir",
+    "fields": {
+      "displayName": "Görünen ad",
+      "allianceName": "İttifak adı",
+      "tag": "Etiket",
+      "smtpHost": "SMTP sunucusu",
+      "fromName": "Gönderen adı",
+      "chiefName": "Şef adı",
+      "eventName": "Etkinlik adı",
+      "name": "Ad"
+    },
+    "atMost": "En fazla {max} karakter",
+    "atLeast": "En az {min} karakter",
+    "passwordTooLong": "Parola en fazla {max} karakter olabilir",
+    "passwordsDoNotMatch": "Parolalar eşleşmiyor",
+    "usernameFormat": "3 ile 32 arasında harf, rakam, nokta, tire veya alt çizgi kullanın",
+    "invalidEmail": "Geçerli bir e-posta adresi girin",
+    "publicUrl": "http veya https ile başlayan tam bir adres girin",
+    "chooseYourRank": "Rütbenizi seçin",
+    "chooseRank": "Bir rütbe seçin",
+    "enterStateNumber": "Bir State numarası girin",
+    "wholeNumber": "Tam sayı girin",
+    "validStateNumber": "Geçerli bir State numarası girin",
+    "enterPort": "Bir bağlantı noktası girin",
+    "portRange": "1 ile 65535 arasında bir bağlantı noktası girin",
+    "enterPower": "Bir güç seviyesi girin",
+    "powerFormat": "312000000 veya 312M gibi bir sayı girin",
+    "gameIdFormat": "Oyun profilindeki sayısal kimliği kullanın",
+    "chooseRLevel": "Bir R seviyesi seçin",
+    "chooseFurnaceLevel": "Bir Furnace seviyesi seçin",
+    "chooseRegion": "Bir bölge seçin",
+    "chooseAlliance": "Bir ittifak seçin",
+    "chooseAccountType": "Bir hesap türü seçin",
+    "chooseMainChief": "Bir ana şef seçin",
+    "chooseMainForFarm": "Bu çiftlik hesabının bağlı olduğu ana şefi seçin",
+    "chooseStatus": "Bir durum seçin",
+    "writeNoteFirst": "Önce bir not yazın",
+    "noteTooLong": "Notlar en fazla {max} karakter olabilir",
+    "chooseEventScope": "Bu etkinliğin kimler için geçerli olduğunu seçin",
+    "slotTime": "Zaman dilimi {number}: 20:00 gibi 24 saatlik UTC saati kullanın.",
+    "slotDuplicate": "Zaman dilimi {number}: {time} zaten listede.",
+    "slotVotes": "Zaman dilimi {number}: oylar tam sayı olmalı.",
+    "needSlot": "En az bir zaman dilimi ekleyin.",
+    "chooseAlliances": "En az bir ittifak seçin",
+    "chooseExpiry": "Bağlantının ne kadar süre geçerli olacağını seçin",
+    "enterCode": "Uygulamanızdaki 6 haneli kodu girin",
+    "discordTooLong": "Bağlantı çok uzun",
+    "discordFullLink": "https://discord.gg/yourcode gibi tam bir bağlantı girin",
+    "discordHost": "discord.gg veya discord.com adresinden bir https bağlantısı kullanın",
+    "logoChoose": "Önce bir görsel seçin.",
+    "logoTooBig": "Görsel 1 MB'den büyük.",
+    "logoType": "PNG, JPG veya SVG görseli kullanın.",
+    "logoScripts": "Betik veya gömülü içerik barındıran SVG dosyalarına izin verilmez.",
+    "fillEmailFirst": "Test göndermeden önce yukarıdaki e-posta ayarlarını doldurun."
+  },
+  "mail": {
+    "notSetUp": "E-posta henüz ayarlanmadı.",
+    "sendFailed": "E-posta gönderilemedi",
+    "testSubject": "Alliance Tracker test e-postası",
+    "testBody": "Bu, Alliance Tracker'dan gelen bir test e-postasıdır. E-posta ayarlarınız çalışıyor.",
+    "inviteSubject": "Alliance Tracker'a davet edildiniz",
+    "greeting": "Merhaba {name},",
+    "inviteIntro": "{invitedBy}, sizi Alliance Tracker yönetim ekibine {rank} olarak katılmaya davet etti.",
+    "inviteCreate": "Hesabınızı bu bağlantıyla oluşturun:",
+    "inviteExpiry": "Bağlantı bir kez çalışır ve {date} tarihinde sona erer.",
+    "resetSubject": "Alliance Tracker parolanızı sıfırlayın",
+    "resetIntro": "{requestedBy}, size yeni bir Alliance Tracker parolası belirleme bağlantısı gönderdi:",
+    "resetExpiry": "Bağlantı bir kez çalışır ve {hours, plural, one {{amount} saat} other {{amount} saat}} içinde sona erer.",
+    "resetNote": "Bağlantıyı kullanana kadar mevcut parolanız çalışmaya devam eder. Bu e-postayı beklemiyorsanız yok sayabilirsiniz."
+  },
+  "settings": {
+    "farmInUse": "Çiftlik ittifakında hâlâ {parts} var. Önce onları taşıyın veya kaldırın.",
+    "chiefCount": "{count, plural, one {{amount} şef} other {{amount} şef}}",
+    "eventCount": "{count, plural, one {{amount} etkinlik} other {{amount} etkinlik}}",
+    "testSent": "Test e-postası {to} adresine gönderildi.",
+    "title": "İttifaklar ve ayarlar",
+    "description": "Aynı anda en fazla iki ittifakı takip edin; genellikle bir ana ve bir çiftlik ittifakı.",
+    "logo": {
+      "title": "Site logosu",
+      "hint": "Her sayfanın sol üstünde gösterilir. Varsayılan işareti kullanmak için boş bırakın.",
+      "preview": "ÖNİZLEME",
+      "dropTitle": "Görseli buraya bırakın",
+      "orChoose": "veya bir dosya seçin",
+      "formats": "PNG, JPG veya SVG. Kare en iyisidir, en fazla 1 MB.",
+      "inputAria": "Logo görseli",
+      "saved": "Logo kaydedildi.",
+      "upload": "Görsel yükle",
+      "save": "Logoyu kaydet",
+      "remove": "Logoyu kaldır",
+      "adminOnly": "Logoyu yalnızca site yöneticisi değiştirebilir."
+    },
+    "discord": {
+      "title": "Discord davet bağlantısı",
+      "body": "İttifakınızın Discord davet bağlantısını kaydedin; her lider kopyalayıp paylaşabilsin.",
+      "label": "Davet bağlantısı",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "copyFailed": "Kopyalanamadı. Elle kopyalayın.",
+      "saved": "Discord bağlantısı kaydedildi.",
+      "adminOnly": "Bu bağlantıyı yalnızca site yöneticisi değiştirebilir."
+    },
+    "alliances": {
+      "trackFarm": "Ayrıca bir çiftlik ittifakını takip et",
+      "saved": "İttifaklar kaydedildi.",
+      "save": "İttifakları kaydet",
+      "adminOnly": "İttifakları yalnızca site yöneticisi değiştirebilir."
+    }
+  },
+  "auth": {
+    "invalidCredentials": "Kullanıcı adı veya parola geçersiz.",
+    "lockedOut": "Çok fazla başarısız deneme. 15 dakika sonra tekrar deneyin.",
+    "invalidCode": "Bu kod geçerli değil. Tekrar deneyin veya bir kurtarma kodu kullanın."
+  },
+  "setup": {
+    "databaseNotReady": "Veritabanı hazır değil. Yukarıdaki durumu düzeltin, sonra bu sayfayı yeniden yükleyin.",
+    "passwordRequired": "Parola zorunludur",
+    "headerLabel": "İlk kurulum",
+    "steps": {
+      "database": "Veritabanı",
+      "admin": "Yönetici hesabı",
+      "alliances": "İttifaklar",
+      "email": "E-posta",
+      "finish": "Bitir"
+    },
+    "database": {
+      "title": "Hoş geldiniz. Sunucunuzu kuralım.",
+      "description": "Bu adım, henüz kimse giriş yapmadan önce yalnızca bir kez çalışır. Birkaç dakika sürer.",
+      "connection": "Postgres veritabanı bağlantısı",
+      "connected": "Bağlandı",
+      "notConnected": "Bağlı değil",
+      "tables": "Tablolar oluşturuldu",
+      "done": "Tamam",
+      "notReady": "Hazır değil",
+      "unreachable": "Sunucu Postgres'e ulaşamıyor. Sunucu ayarlarındaki DATABASE_URL değerini kontrol edin, sonra bu sayfayı yeniden yükleyin.",
+      "needsMigration": "Postgres'e ulaşılabiliyor ama tablolar henüz yok. Veritabanı geçişlerini çalıştırın, sonra bu sayfayı yeniden yükleyin.",
+      "fromSettings": "Veritabanı bağlantısı bu sayfadan değil, sunucu ayarlarından gelir.",
+      "publicUrl": "Bu sitenin herkese açık adresi",
+      "publicUrlPlaceholder": "https://alan-adiniz",
+      "publicUrlHelp": "Gönderdiğiniz kayıt bağlantılarında kullanılır.",
+      "continue": "Devam"
+    },
+    "admin": {
+      "title": "Site yöneticisi hesabını oluşturun",
+      "description": "Yönetici, e-postayı ve yönetim erişimini yönetir. Yönetici herhangi bir rütbede olabilir.",
+      "username": "Kullanıcı adı",
+      "displayName": "Görünen ad",
+      "displayNamePlaceholder": "Diğer yönetim üyelerine gösterilen ad",
+      "email": "E-posta",
+      "emailPlaceholder": "siz@example.com",
+      "emailHelp": "Giriş yapmak ve parolanızı sıfırlamak için kullanılır.",
+      "password": "Parola",
+      "keepPassword": "Mevcut parolayı korumak için boş bırakın.",
+      "passwordHelp": "En az {min} karakter.",
+      "confirmPassword": "Parolayı onayla",
+      "rank": "İttifaktaki rütbeniz",
+      "continue": "Devam"
+    },
+    "alliances": {
+      "title": "İttifaklarınızı kurun",
+      "description": "En fazla iki ittifakı birlikte takip edin; genellikle bir ana ve bir çiftlik ittifakı.",
+      "main": "Ana ittifak",
+      "farm": "Çiftlik ittifakı (isteğe bağlı)",
+      "trackFarm": "Ayrıca bir çiftlik ittifakını takip et",
+      "continue": "Devam"
+    },
+    "email": {
+      "title": "E-postanızı bağlayın (isteğe bağlı)",
+      "description": "Davetler kendi posta kutunuzdan gönderilir. Bunu atlayıp sonra yalnızca yöneticinin açabildiği E-posta bölümünden ayarlayabilirsiniz.",
+      "skip": "Şimdilik atla",
+      "continue": "Devam"
+    },
+    "finish": {
+      "title": "Gözden geçir ve bitir",
+      "description": "Buradaki her şeyi sonra ayarlardan değiştirebilirsiniz.",
+      "database": "Veritabanı",
+      "databaseValue": "Bağlandı",
+      "admin": "Site yöneticisi ({rank})",
+      "alliances": "İttifaklar",
+      "mainAndFarm": "Ana + Çiftlik",
+      "mainOnly": "Yalnızca ana",
+      "email": "E-posta",
+      "emailConfigured": "Ayarlandı",
+      "emailSkipped": "Şimdilik atlandı",
+      "next": "Sıradaki: şeflerinizi ekleyin, sonra diğer yönetim üyelerini davet edin.",
+      "submit": "Kurulumu bitir"
+    }
+  },
+  "invite": {
+    "invalidLink": "Bu davet bağlantısı artık geçerli değil. İttifak liderinden yenisini isteyin.",
+    "accountExists": "Bu e-postayla bir hesap zaten var.",
+    "r5Exists": "Zaten bir R5 var. İttifak liderinden yeni bir davet isteyin.",
+    "changed": "Hesabınız oluşturulurken bir şey değişti. Lütfen tekrar deneyin.",
+    "linkInvalidTitle": "Bu bağlantı geçersiz veya süresi dolmuş",
+    "linkInvalidBody": "İttifak liderinden yeni bir davet bağlantısı isteyin.",
+    "title": "Yönetim ekibine katılın",
+    "introRank": "<strong>{rank}</strong> olarak davet edildiniz.",
+    "introAccess": "<strong>{rank}</strong> olarak davet edildiniz ve <strong>{names}</strong> {alliances, plural, one {ittifakına} other {ittifaklarına}} erişiminiz var.",
+    "introNote": "Rütbe ve erişim davetiniz tarafından belirlenir.",
+    "email": "E-posta",
+    "emailLocked": "Davet edilen adrese kilitli",
+    "displayName": "Görünen ad",
+    "password": "Parola",
+    "passwordHelp": "En az {min} karakter.",
+    "confirmPassword": "Parolayı onayla",
+    "submit": "Hesap oluştur"
+  },
+  "reset": {
+    "invalidLink": "Bu sıfırlama bağlantısı artık geçerli değil. Site yöneticisinden yenisini göndermesini isteyin.",
+    "title": "Yeni parola belirleyin",
+    "intro": "<strong>{name}</strong> için. Her yerden çıkış yapılacak ve yeniden giriş yapmanız istenecek.",
+    "linkInvalidTitle": "Bu bağlantı geçersiz veya süresi dolmuş",
+    "linkInvalidBody": "Site yöneticisinden size yeni bir sıfırlama e-postası göndermesini isteyin.",
+    "newPassword": "Yeni parola",
+    "passwordHelp": "En az {min} karakter.",
+    "confirmPassword": "Yeni parolayı onayla",
+    "submit": "Yeni parolayı belirle"
+  },
+  "account": {
+    "errors": {
+      "locked": "Çok fazla yanlış parola. 15 dakika sonra tekrar deneyin.",
+      "usernameInUse": "Bu kullanıcı adı zaten kullanımda",
+      "emailInUse": "Bu e-posta zaten kullanımda",
+      "currentPasswordWrong": "Mevcut parola yanlış",
+      "passwordWrong": "Parola yanlış",
+      "twoFactorAlreadyOn": "İki adımlı doğrulama zaten açık.",
+      "twoFactorNotOn": "İki adımlı doğrulama açık değil.",
+      "startAgain": "Kurulumu yeniden başlatın.",
+      "codeWrong": "Bu kod doğru değil. Uygulamayı kontrol edip tekrar deneyin."
+    },
+    "title": "Hesap ayarları",
+    "description": "Bu ayarlar yalnızca kendi girişinizi etkiler.",
+    "profile": {
+      "title": "Profil",
+      "username": "Kullanıcı adı",
+      "usernameHelp": "Giriş yapmak için kullanılır.",
+      "displayName": "Görünen ad",
+      "displayNamePlaceholder": "Diğer yönetim üyelerine gösterilen ad",
+      "displayNameHelp": "Notlarda ve atamalarda gösterilir.",
+      "email": "E-posta",
+      "emailHelp": "Giriş ve parola sıfırlama için kullanılır.",
+      "saved": "Profil kaydedildi.",
+      "save": "Profili kaydet"
+    },
+    "password": {
+      "title": "Parola",
+      "current": "Mevcut parola",
+      "new": "Yeni parola",
+      "help": "En az {min} karakter.",
+      "confirm": "Yeni parolayı onayla",
+      "saved": "Parola güncellendi. Diğer cihazlarınızdan çıkış yapıldı.",
+      "update": "Parolayı güncelle"
+    },
+    "preferences": {
+      "title": "Tercihler",
+      "language": "Dil",
+      "dateFormat": "Tarih biçimi",
+      "numberFormat": "Sayı biçimi",
+      "numberHelp": "Güç ve diğer sayılar için kullanılır.",
+      "theme": "Tema",
+      "utcNote": "Etkinlik saatleri her zaman 24 saatlik UTC olarak gösterilir.",
+      "saved": "Tercihler kaydedildi.",
+      "save": "Tercihleri kaydet",
+      "themes": {
+        "system": "Cihazımla aynı",
+        "light": "Açık",
+        "dark": "Koyu"
+      },
+      "dates": {
+        "iso": "YYYY-AA-GG (2026-12-04)",
+        "us": "AA/GG/YYYY (12/04/2026)",
+        "eu": "GG/AA/YYYY (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "İki adımlı doğrulama",
+      "enabled": "Açık",
+      "notEnabled": "Kapalı",
+      "intro": "Parolanıza ek olarak her girişte bir doğrulayıcı uygulamadan kod ister.",
+      "newCodes": "Yeni kurtarma kodları oluştur",
+      "turnOff": "Kapat",
+      "codesLeft": "{count, plural, one {{amount} kurtarma kodu kaldı.} other {{amount} kurtarma kodu kaldı.}}",
+      "setUp": "Doğrulayıcı uygulamayı kur",
+      "codesAfter": "Kurtarma kodları, iki adımlı doğrulamayı açtıktan sonra görünür.",
+      "codesIntro": "Doğrulayıcı uygulamanızı kaybederseniz her kod bir kez çalışır. Güvenli bir yerde saklayın. Bir daha gösterilmezler.",
+      "copyCodes": "Kodları kopyala",
+      "copied": "Kopyalandı",
+      "download": "İndir",
+      "savedCodes": "Kodlarımı kaydettim",
+      "isOn": "İki adımlı doğrulama açık",
+      "setupTitle": "İki adımlı doğrulamayı kur",
+      "step1": "1. Doğrulayıcı uygulamanızla tarayın",
+      "qrAlt": "Doğrulayıcı uygulamanız için QR kodu",
+      "cannotScan": "Tarayamıyor musunuz? Bunun yerine bu anahtarı girin:",
+      "step2": "2. Uygulamadaki 6 haneli kodu girin",
+      "afterThis": "Bundan sonra tek kullanımlık kurtarma kodları alacaksınız. Güvenli bir yerde saklayın.",
+      "verify": "Doğrula ve aç",
+      "newCodesTitle": "Yeni kurtarma kodları",
+      "regenerateTitle": "Yeni kurtarma kodları oluştur",
+      "disableTitle": "İki adımlı doğrulamayı kapat",
+      "regenerateBody": "Eski kurtarma kodlarınız çalışmayı bırakır. Devam etmek için parolanızı girin.",
+      "disableBody": "Giriş için yalnızca parolanız gerekecek. Devam etmek için parolanızı girin.",
+      "password": "Parola",
+      "makeCodes": "Yeni kodlar oluştur"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "Kurulmuş ittifaklar arasından seçin",
+      "emailHasAccount": "Bu e-postaya sahip biri zaten bir hesaba sahip",
+      "pendingInvite": "Bu e-postanın bekleyen bir daveti var. Yenisini göndermek için önce onu iptal edin",
+      "onlyOneR5": "Yalnızca bir R5'e izin verilir ve {holder} bu rütbeyi taşıyor",
+      "siteNotSetUp": "Site henüz kurulmadı.",
+      "cannotRemoveSelf": "Kendi erişiminizi kaldıramazsınız.",
+      "needOneAdmin": "En az bir site yöneticisi olmalı.",
+      "leaderGone": "Bu lider artık yok.",
+      "resetSelf": "Kendi parolanızı Hesap sayfasından değiştirin.",
+      "resetEmailFailed": "E-posta gönderilemedi ({error})."
+    },
+    "notices": {
+      "inviteCreated": "Davet bağlantısı oluşturuldu.",
+      "inviteSent": "Davet {email} adresine gönderildi.",
+      "emailFailedShare": "E-posta gönderilemedi ({error}). Bağlantıyı kendiniz paylaşın."
+    },
+    "title": "Yönetim erişimi",
+    "description": "Yalnızca R5 ve R4 giriş yapar. Tek bir R5 vardır; site yöneticisi herhangi bir rütbede olabilir. Şefler kayıt olarak tutulur ve hiçbir zaman hesaba ihtiyaç duymaz.",
+    "invite": "+ Yönetimi davet et",
+    "listTitle": "Yönetim ve davetler",
+    "columns": {
+      "person": "Kişi",
+      "rank": "Rütbe",
+      "siteAdmin": "Site yöneticisi",
+      "manages": "Yönettiği",
+      "expires": "Sona erer",
+      "status": "Durum",
+      "actions": "İşlemler"
+    },
+    "you": "(siz)",
+    "yes": "Evet",
+    "no": "Hayır",
+    "status": {
+      "active": "Etkin",
+      "pending": "Beklemede",
+      "expired": "Süresi doldu"
+    },
+    "manages": "Yönettiği: {alliances}",
+    "expiresLabel": "Sona erer: {when}",
+    "noAlliances": "Yok",
+    "expiry": {
+      "na": "yok",
+      "expired": "süresi doldu",
+      "days": "{count, plural, one {{amount} gün içinde} other {{amount} gün içinde}}",
+      "hours": "{count, plural, one {{amount} saat içinde} other {{amount} saat içinde}}"
+    },
+    "resetPassword": "Parolayı sıfırla",
+    "setUpEmailFirst": "Önce e-postayı ayarlayın",
+    "resetAria": "{name} için parolayı sıfırla",
+    "revoke": "İptal et",
+    "revokeAria": "{target} iptal et",
+    "signUp": {
+      "title": "Yönetim kaydı",
+      "body": "Kayıt yalnızca davetle yapılır: geçerli bir davet bağlantısı gerekir ve her bağlantı bir kez çalışır.",
+      "defaultExpiry": "Varsayılan bağlantı süresi",
+      "startLength": "Yeni davetler bu süreyle başlar.",
+      "saved": "Kaydedildi."
+    },
+    "days": "{count, plural, one {{amount} gün} other {{amount} gün}}",
+    "inviteDialog": {
+      "created": "Davet oluşturuldu",
+      "title": "Yönetimi davet et",
+      "copyLink": "Bağlantıyı kopyala",
+      "email": "E-posta adresi",
+      "emailPlaceholder": "isim@example.com",
+      "displayName": "Görünen ad",
+      "displayNamePlaceholder": "Lider veya subay adı",
+      "rank": "İttifak rütbesi",
+      "r5Taken": "R5 (dolu)",
+      "r5TakenNote": "Yalnızca bir R5'e izin verilir ve {holder} bu rütbeyi taşıyor. Yeni bir R5 davet etmek için önce boşaltın.",
+      "siteAdmin": "Site yöneticisi",
+      "siteAdminBody": "İnsanları davet edebilir, ayarları ve e-postayı düzenleyebilir. Rütbeye bağlı değildir, bu yüzden bir R4 de yönetici olabilir.",
+      "manages": "Yönetebilecekleri ittifaklar",
+      "linkExpires": "Bağlantı süresi",
+      "sendByEmail": "E-postayla gönder",
+      "linkOnly": "Yalnızca bağlantı oluştur",
+      "emailReadyNote": "E-postalar kendi posta kutunuzdan gider. Yalnızca yönetim üyeleri hesap alır.",
+      "emailNotReady": "E-posta henüz ayarlanmadı, bu yüzden yalnızca bağlantı oluşturabilirsiniz. <link>E-postayı ayarla</link>.",
+      "oneUse": "E-posta adresi davete kilitli olduğundan her bağlantı bir kez çalışır."
+    },
+    "resetDialog": {
+      "sentTitle": "Sıfırlama e-postası gönderildi",
+      "sentBody": "Sıfırlama bağlantısı içeren bir e-posta {email} adresine gönderildi.",
+      "title": "{name} için parola sıfırlansın mı?",
+      "body": "Bu işlem {email} adresine yeni parola belirleme bağlantısı gönderir. Bağlantı bir kez çalışır ve {hours, plural, one {{amount} saat} other {{amount} saat}} içinde sona erer. Bağlantıyı göremezsiniz. Kişi bağlantıyı kullanana kadar mevcut parolası çalışmaya devam eder.",
+      "send": "Sıfırlama e-postası gönder"
+    },
+    "revokeDialog": {
+      "inviteTitle": "{email} için davet iptal edilsin mi?",
+      "userTitle": "{name} için erişim kaldırılsın mı?",
+      "inviteBody": "Davet bağlantısı hemen çalışmayı bırakır.",
+      "userBody": "Kişinin oturumu kapatılır ve bir daha giriş yapamaz. Yazdığı notlar şef profillerinde kalır.",
+      "revokeInvite": "Daveti iptal et",
+      "removeAccess": "Erişimi kaldır"
+    },
+    "copy": {
+      "copied": "Kopyalandı",
+      "announceCopied": "Bağlantı kopyalandı",
+      "announceFailed": "Bağlantı kopyalanamadı"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "Bu ittifak kurulmadı",
+      "gameIdExists": "Bu kimliğe sahip bir şef zaten var",
+      "chooseMainAccount": "Bir ana hesap seçin",
+      "hasLinkedFarms": "Bu şefin bağlı çiftlik hesapları var. Önce onları taşıyın veya bağlantısını kaldırın.",
+      "chiefGone": "Bu şef artık yok.",
+      "noteGone": "Bu not artık yok.",
+      "editOwnNotes": "Yalnızca eklediğiniz notları düzenleyebilirsiniz.",
+      "deleteOwnNotes": "Yalnızca eklediğiniz notları silebilirsiniz."
+    },
+    "title": "Şefler",
+    "description": "İki ittifak için tek liste; ittifaka göre etiketlenir. Yalnızca yönetim için: burada şefler kullanıcı değil, kayıttır.",
+    "add": "+ Şef ekle",
+    "emptyFiltered": "Bu filtrelerle eşleşen şef yok.",
+    "emptyNone": "Henüz şef yok.",
+    "emptyFilteredHint": "Bir filtreyi kaldırmayı veya başka bir şey aramayı deneyin.",
+    "emptyNoneHint": "Listeyi oluşturmaya başlamak için ilk şefinizi ekleyin.",
+    "clearFilters": "Filtreleri temizle",
+    "showing": "{total} sonuçtan {from}-{to} gösteriliyor",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "stats": {
+      "total": "Toplam şef",
+      "main": "Ana hesaplar",
+      "farm": "Çiftlik hesapları",
+      "active": "Etkin durum"
+    },
+    "toolbar": {
+      "searchLabel": "Şef ara",
+      "searchPlaceholder": "Şef adı veya kimliğiyle ara",
+      "filters": "Filtreler",
+      "activeCount": ", {count} etkin"
+    },
+    "table": {
+      "chief": "Şef",
+      "chiefId": "Şef kimliği",
+      "rLevel": "R seviyesi",
+      "alliance": "İttifak",
+      "account": "Hesap",
+      "furnace": "Furnace",
+      "power": "Güç",
+      "region": "Bölge",
+      "status": "Durum",
+      "actions": "İşlemler",
+      "edit": "Düzenle",
+      "editAria": "{name} düzenle",
+      "mainLabel": "Ana:",
+      "unlinked": "Bağlı değil"
+    },
+    "filters": {
+      "title": "Filtreler",
+      "close": "Filtreleri kapat",
+      "alliance": "İttifak",
+      "accountType": "Hesap türü",
+      "rLevel": "R seviyesi",
+      "status": "Durum",
+      "region": "Bölge",
+      "furnaceLevel": "Furnace seviyesi",
+      "from": "En az",
+      "to": "En çok",
+      "any": "Herhangi",
+      "power": "Güç",
+      "min": "Min",
+      "max": "Maks",
+      "minPlaceholder": "ör. 100M",
+      "maxPlaceholder": "ör. 500M",
+      "apply": "Filtreleri uygula",
+      "clearAll": "Hepsini temizle"
+    },
+    "form": {
+      "name": "Şef adı",
+      "namePlaceholder": "Oyun içi ad",
+      "gameId": "Şef kimliği",
+      "gameIdPlaceholder": "Oyun içi oyuncu kimliği",
+      "gameIdHelp": "Oyun profilinde gösterilen sayısal kimlik",
+      "rLevel": "R seviyesi",
+      "rLevelHelp": "İttifak rütbesi",
+      "furnace": "Furnace seviyesi",
+      "furnaceHelp": "1-30, sonra FC1-FC10",
+      "power": "Güç seviyesi",
+      "powerPlaceholder": "ör. 120000000",
+      "powerHelp": "Tam sayı veya 312M gibi kısa bir biçim",
+      "region": "Bölge",
+      "alliance": "İttifak",
+      "accountType": "Hesap türü",
+      "linkedMain": "Bağlı ana hesap",
+      "linkedMainHelp": "Çiftlik hesabı için zorunludur. Listede ana hesaba bağlantı olarak görünür.",
+      "selectMain": "Ana şefi seçin...",
+      "status": "Durum",
+      "statusHelp": "Bu şefin ne kadar etkin olduğu. Listeyi filtrelemek için kullanılır.",
+      "save": "Şefi kaydet",
+      "addingFarmTitle": "Çiftlik hesabı mı ekliyorsunuz?",
+      "addingFarmBody": "Hesap türünü Çiftlik yapın ve ana hesabını seçin. Tür Ana olduğunda bağlı ana hesap alanı gizlenir.",
+      "linkedFarmsTitle": "Bu şefe bağlı çiftlik hesapları",
+      "farmEntry": "{name} ({alliance})",
+      "noFarms": "Henüz bağlı çiftlik hesabı yok.",
+      "addFarm": "+ Çiftlik hesabı ekle"
+    },
+    "pages": {
+      "addTitle": "Şef ekle",
+      "editTitle": "Şefi düzenle",
+      "formDescription": "İttifak ve hesap türü ayrıdır: bir çiftlik hesabı iki ittifaktan herhangi birinde olabilir.",
+      "backToChiefs": "Şefler"
+    },
+    "profile": {
+      "fallbackTitle": "Şef",
+      "editChief": "Şefi düzenle",
+      "profile": "Profil",
+      "chiefId": "Şef kimliği",
+      "rLevel": "R seviyesi",
+      "furnace": "Furnace",
+      "power": "Güç",
+      "region": "Bölge",
+      "alliance": "İttifak",
+      "accountType": "Hesap türü",
+      "status": "Durum",
+      "linkedFarms": "BAĞLI ÇİFTLİK HESAPLARI",
+      "mainAccount": "ANA HESAP",
+      "notLinked": "Bir ana hesaba bağlı değil. Bağlamak için bu şefi düzenleyin.",
+      "eventDetails": "Etkinlik ayrıntıları",
+      "noEvents": "Henüz hiçbir etkinliğe bağlı değil.",
+      "formerLeader": "Eski lider"
+    },
+    "remove": {
+      "button": "Şefi kaldır",
+      "title": "{name} kaldırılsın mı?",
+      "body": "Bu işlem şefi, etkinlik atamalarını ve notlarını kalıcı olarak siler.",
+      "farmNote": "Bağlı çiftlik hesapları ({names}) korunur ancak bu ana hesaptan ayrılır.",
+      "irreversible": "Bu işlem geri alınamaz."
+    },
+    "notes": {
+      "title": "Notlar",
+      "adminHint": "Site yöneticisi olduğunuz için her notu düzenleyebilir veya silebilirsiniz.",
+      "memberHint": "Yalnızca eklediğiniz notları düzenleyebilir veya silebilirsiniz.",
+      "addLabel": "Not ekle",
+      "placeholder": "Yalnızca yönetime görünür",
+      "savedWith": "Adınız ve tarihle birlikte kaydedilir.",
+      "addButton": "Not ekle",
+      "editTitle": "Notu düzenle",
+      "noteLabel": "Not",
+      "saveNote": "Notu kaydet",
+      "deleteTitle": "Bu not silinsin mi?",
+      "cannotUndo": "Bu işlem geri alınamaz.",
+      "deleteButton": "Notu sil",
+      "empty": "Henüz not yok.",
+      "editAria": "{when} tarihli notu düzenle",
+      "deleteAria": "{when} tarihli notu sil"
+    },
+    "responsibilities": {
+      "title": "Sorumluluklar",
+      "dialogTitle": "{name} için sorumluluklar",
+      "none": "Henüz sorumluluk yok. Önce <link>bir tane ekleyin</link>.",
+      "editAssignments": "Atamaları düzenle",
+      "noneAssigned": "Atanmış sorumluluk yok.",
+      "leadersOnly": "Yalnızca R5 ve R4 şefler için gösterilir."
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "Bu sorumluluk artık yok.",
+      "nameExists": "Bu adda bir sorumluluk zaten var",
+      "chiefGone": "Bu şef artık yok.",
+      "leadersOnly": "Yalnızca R5 ve R4 şefler sorumluluk taşıyabilir."
+    },
+    "title": "Sorumluluklar",
+    "description": "Her liderin neyi üstlendiğini tanımlayın, sonra R5 ve R4 şefleri atayın. Herhangi bir R5 veya R4 düzenleyebilir.",
+    "add": "+ Sorumluluk ekle",
+    "byResponsibility": "Sorumluluğa göre",
+    "byLeader": "Lidere göre",
+    "emptyTitle": "Henüz sorumluluk yok.",
+    "emptyBody": "İşe alım veya Rally çağrıları gibi bir tane ekleyin, sonra liderleri atayın.",
+    "columns": {
+      "responsibility": "Sorumluluk",
+      "description": "Açıklama",
+      "assignedTo": "Atanan",
+      "actions": "İşlemler"
+    },
+    "editAria": "{name} düzenle",
+    "noLeaders": "Henüz R5 veya R4 şef yok. Şefler sayfasından ekleyin.",
+    "count": "{count, plural, one {{amount} sorumluluk} other {{amount} sorumluluk}}",
+    "dialog": {
+      "addTitle": "Sorumluluk ekle",
+      "editTitle": "Sorumluluğu düzenle",
+      "name": "Ad",
+      "namePlaceholder": "ör. İşe alım",
+      "description": "Açıklama",
+      "assignedLeaders": "Atanan liderler",
+      "leadersOnly": "Yalnızca R5 ve R4 şefler atanabilir."
+    },
+    "delete": {
+      "title": "{name} silinsin mi?",
+      "body": "Bu işlem sorumluluğu ve atamalarını, şef profilleri dahil her liderden kaldırır. Bu işlem geri alınamaz."
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "Bu etkinlik artık yok.",
+      "noFarmAlliance": "Kurulu bir çiftlik ittifakı yok",
+      "slotsChanged": "Düzenlerken zaman dilimleri değişti. Bunu kapatıp tekrar deneyin.",
+      "somethingChanged": "Düzenlerken bir şey değişti. Sayfayı yeniden yükleyip tekrar deneyin."
+    },
+    "title": "Etkinlikler",
+    "description": "İttifakınızın düzenlediği etkinlikler ve üyelerin katılabildiği saatler. Oyundaki en iyi saatleri kaydedin, sonra şefleri onlara uyan saate bağlayın. Saatler 24 saatlik UTC'dir.",
+    "emptyTitle": "Henüz etkinlik yok.",
+    "emptyBody": "İlk etkinliğinizi ekleyin, sonra oyun içi oylamadaki saatleri kaydedin.",
+    "slotCount": "{count, plural, one {{amount} zaman dilimi} other {{amount} zaman dilimi}}",
+    "table": {
+      "event": "Etkinlik",
+      "alliance": "İttifak",
+      "logged": "Kaydedilen saatler (UTC)",
+      "assigned": "Atanan şefler",
+      "regular": "Düzenli katılımcılar"
+    },
+    "new": {
+      "button": "+ Yeni etkinlik",
+      "title": "Yeni etkinlik",
+      "afterSaving": "Kaydettikten sonra şefleri seçtikleri saate bağlayın.",
+      "create": "Etkinlik oluştur"
+    },
+    "edit": {
+      "button": "Etkinliği düzenle",
+      "title": "Etkinliği düzenle",
+      "note": "Bir zaman dilimini kaldırmak, ona bağlı şefleri atamadan çıkarır. Etkinliğin kimler için geçerli olduğunu değiştirmek, kapsam dışındaki şefleri kaldırır.",
+      "save": "Etkinliği kaydet"
+    },
+    "form": {
+      "name": "Etkinlik adı",
+      "namePlaceholder": "ör. Bear Trap",
+      "appliesTo": "Geçerli olduğu"
+    },
+    "slots": {
+      "heading": "Oyundaki en iyi saatler (24 sa UTC)",
+      "hint": "Oyun içi oylamayı kazanan saatleri kaydedin. Oylar isteğe bağlıdır.",
+      "timeAria": "Zaman dilimi {number} saati (UTC)",
+      "timePlaceholder": "24 sa UTC, ör. 20:00",
+      "votesAria": "Zaman dilimi {number} oyun içi oyları",
+      "votesPlaceholder": "Oylar",
+      "removeAria": "{number}. zaman dilimini kaldır",
+      "add": "+ Zaman dilimi ekle"
+    },
+    "chips": {
+      "notRated": "Derecelendirilmedi"
+    },
+    "delete": {
+      "button": "Etkinliği sil",
+      "title": "{name} silinsin mi?",
+      "body": "Bu işlem etkinliği, zaman dilimlerini ve tüm şef atamalarını kalıcı olarak siler. Bu işlem geri alınamaz.",
+      "sectionTitle": "Bu etkinliği kaldır",
+      "sectionBody": "Etkinliği, saatlerini ve tüm şef bağlantılarını siler."
+    },
+    "copy": {
+      "button": "Atanmamışlar listesini kopyala",
+      "copied": "{count, plural, one {{amount} ad kopyalandı} other {{amount} ad kopyalandı}}",
+      "failed": "Kopyalanamadı. Tarayıcınız panoya erişimi engelledi.",
+      "everyoneAssigned": "Herkes atandı"
+    },
+    "detail": {
+      "fallbackTitle": "Etkinlik",
+      "back": "Etkinlikler",
+      "description": "{scope}. Saatler oyun içi oylamadan kaydedilir; şefler elle bağlanır. Katılım, her şefin bu etkinliğe ne sıklıkla katıldığını gösterir.",
+      "assignChiefs": "Şef ata",
+      "bySlot": "Zaman dilimine göre şefler",
+      "topTime": "En iyi saat",
+      "inGameVotes": "{votes} oyun içi oy",
+      "chiefsAssigned": "{count, plural, one {{amount} şef atandı} other {{amount} şef atandı}}",
+      "noneInSlot": "Bu saate henüz bağlı şef yok.",
+      "more": "+ {count} daha",
+      "allChiefs": "Bu etkinliğin tüm şefleri",
+      "noChiefs": "Bu etkinlik için henüz şef yok. Önce listeye şef ekleyin.",
+      "columns": {
+        "chief": "Şef",
+        "alliance": "İttifak",
+        "assignedTime": "Atanan saat",
+        "takesPart": "Katılım"
+      }
+    },
+    "assign": {
+      "title": "Şefleri saatlere ata",
+      "description": "Her şefi oyunda seçtiği zaman dilimine bağlayın. Bu etkinliğe düzenli olarak ne sıklıkla katıldığını ayarlayın.",
+      "back": "{name} dökümü",
+      "howOften": "Ne sıklıkla katılıyorlar",
+      "howOftenAria": "{name} ne sıklıkla katılıyor",
+      "show": "Göster:",
+      "showGroup": "Göster",
+      "all": "Tüm şefler",
+      "unassignedOnly": "Yalnızca atanmamış",
+      "saveAll": "Tümünü kaydet",
+      "noMatch": "Bu görünümle eşleşen şef yok.",
+      "chief": "Şef",
+      "alliance": "İttifak",
+      "timeSlot": "Zaman dilimi",
+      "radioAria": "{name}: {slot}"
+    }
+  },
+  "meta": {
+    "description": "Whiteout Survival yönetimi için kendi sunucunuzda çalışan ittifak yöneticisi.",
+    "signIn": "Giriş yap",
+    "twoFactor": "İki adımlı giriş",
+    "invite": "Yönetim ekibine katılın",
+    "reset": "Parolanızı sıfırlayın",
+    "chiefs": "Şefler",
+    "editChief": "Şefi düzenle",
+    "addChief": "Şef ekle",
+    "responsibilities": "Sorumluluklar",
+    "settings": "İttifaklar ve ayarlar",
+    "email": "E-posta",
+    "account": "Hesap ayarları",
+    "leadership": "Yönetim erişimi",
+    "events": "Etkinlikler",
+    "assign": "Şef ata"
+  },
+  "login": {
+    "title": "Giriş yap",
+    "intro": "Yalnızca yönetim için. Hesabınız yoksa ittifak liderinizden davet isteyin.",
+    "passwordChanged": "Parolanız değiştirildi. Yeni parolayla giriş yapın.",
+    "identifier": "Kullanıcı adı veya e-posta",
+    "password": "Parola",
+    "submit": "Giriş yap"
+  },
+  "verify": {
+    "title": "İki adımlı doğrulama",
+    "intro": "Girişi tamamlamak için kodu girin.",
+    "code": "Kod",
+    "codeHelp": "Doğrulayıcı uygulamanızdaki 6 haneli kod veya bir kurtarma kodu.",
+    "submit": "Doğrula",
+    "backToSignIn": "Girişe dön"
+  },
+  "labels": {
+    "region": {
+      "na_east": "NA Doğu (UTC-5)",
+      "na_west": "NA Batı (UTC-8)",
+      "eu": "AB (UTC+1)",
+      "asia": "Asya (UTC+8)",
+      "sa": "GA (UTC-3)",
+      "oceania": "Okyanusya (UTC+10)"
+    },
+    "status": {
+      "active": "Etkin",
+      "casual": "Ara sıra",
+      "inactive": "Etkin değil",
+      "away": "Uzakta"
+    },
+    "accountType": {
+      "main": "Ana",
+      "farm": "Çiftlik"
+    },
+    "scope": {
+      "both": "Her iki ittifak",
+      "main": "Ana ittifak",
+      "farm": "Çiftlik ittifakı"
+    },
+    "participation": {
+      "always": "Her zaman",
+      "usually": "Genellikle",
+      "sometimes": "Ara sıra",
+      "rarely": "Nadiren"
+    },
+    "scopeShort": {
+      "both": "İkisi",
+      "main": "Ana",
+      "farm": "Çiftlik"
+    }
+  },
+  "email": {
+    "title": "E-posta",
+    "description": "Davetler SMTP ile kendi posta kutunuzdan gönderilir.",
+    "formTitle": "E-posta (posta kutunuz)",
+    "saved": "E-posta ayarları kaydedildi."
+  }
+}

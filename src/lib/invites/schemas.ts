@@ -1,39 +1,45 @@
 import { z } from "zod";
+import type { Validation } from "@/i18n/validation";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/passwordPolicy";
 import { EXPIRY_DAY_OPTIONS } from "./expiry";
 
-export const inviteSchema = z.object({
-  email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address")),
-  displayName: z
+const createDisplayName = (v: Validation) =>
+  z
     .string()
     .trim()
-    .min(1, "Display name is required")
-    .max(40, "At most 40 characters"),
-  rank: z.enum(["R5", "R4"], { message: "Choose a rank" }),
-  isSiteAdmin: z.boolean(),
-  manages: z.array(z.enum(["main", "farm"])).min(1, "Choose at least one alliance"),
-  expiryDays: z.coerce
-    .number()
-    .refine(
-      (days) => (EXPIRY_DAY_OPTIONS as readonly number[]).includes(days),
-      "Choose how long the link lasts",
-    ),
-});
+    .min(1, v("fieldRequired", { field: v("fields.displayName") }))
+    .max(40, v("atMost", { max: 40 }));
 
-export const acceptInviteSchema = z
-  .object({
-    displayName: z
+export const createInviteSchema = (v: Validation) =>
+  z.object({
+    email: z
       .string()
       .trim()
-      .min(1, "Display name is required")
-      .max(40, "At most 40 characters"),
-    password: z
-      .string()
-      .min(MIN_PASSWORD_LENGTH, `At least ${MIN_PASSWORD_LENGTH} characters`)
-      .max(128, "Password must be at most 128 characters"),
-    confirmPassword: z.string(),
-  })
-  .refine((value) => value.password === value.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "Passwords do not match",
+      .toLowerCase()
+      .pipe(z.email(v("invalidEmail"))),
+    displayName: createDisplayName(v),
+    rank: z.enum(["R5", "R4"], { message: v("chooseRank") }),
+    isSiteAdmin: z.boolean(),
+    manages: z.array(z.enum(["main", "farm"])).min(1, v("chooseAlliances")),
+    expiryDays: z.coerce
+      .number()
+      .refine(
+        (days) => (EXPIRY_DAY_OPTIONS as readonly number[]).includes(days),
+        v("chooseExpiry"),
+      ),
   });
+
+export const createAcceptInviteSchema = (v: Validation) =>
+  z
+    .object({
+      displayName: createDisplayName(v),
+      password: z
+        .string()
+        .min(MIN_PASSWORD_LENGTH, v("atLeast", { min: MIN_PASSWORD_LENGTH }))
+        .max(128, v("passwordTooLong", { max: 128 })),
+      confirmPassword: z.string(),
+    })
+    .refine((value) => value.password === value.confirmPassword, {
+      path: ["confirmPassword"],
+      message: v("passwordsDoNotMatch"),
+    });

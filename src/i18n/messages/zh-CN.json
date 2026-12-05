@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "返回",
+    "adminOnlyLabel": "仅限管理员。",
+    "adminOnlyBody": "其他管理层成员无法查看或打开此页面。",
+    "cancel": "取消",
+    "save": "保存",
+    "edit": "编辑",
+    "delete": "删除",
+    "close": "关闭",
+    "utcTime": "{time} UTC",
+    "unassigned": "未分配",
+    "done": "完成"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "领主",
+      "events": "活动",
+      "responsibilities": "职责",
+      "settings": "联盟与设置",
+      "leadership": "管理层权限",
+      "email": "邮箱"
+    },
+    "adminOnlyHeading": "仅限管理员",
+    "mainNavigation": "主要",
+    "viewing": "查看范围",
+    "viewingHeading": "查看范围",
+    "viewingOptions": {
+      "both": "全部",
+      "main": "主号",
+      "farm": "小号"
+    },
+    "accountSettings": "账号设置",
+    "siteAdmin": "站点管理员",
+    "signOut": "退出登录",
+    "openMenu": "打开菜单",
+    "menu": "菜单"
+  },
+  "allianceFields": {
+    "name": "联盟名称",
+    "tag": "标签",
+    "tagPlaceholder": "例如 ABC",
+    "server": "State / 服务器",
+    "serverPlaceholder": "编号"
+  },
+  "smtp": {
+    "host": "SMTP 主机",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "端口",
+    "portPlaceholder": "587",
+    "username": "用户名",
+    "usernamePlaceholder": "you@example.com",
+    "password": "密码",
+    "keepPassword": "留空则保留已保存的密码。",
+    "fromName": "发件人名称",
+    "fromNamePlaceholder": "联盟盟主",
+    "fromAddress": "发件人地址",
+    "fromAddressPlaceholder": "you@example.com",
+    "sending": "发送中...",
+    "sendTest": "发送测试邮件"
+  },
+  "validation": {
+    "enterIdentifier": "请输入用户名或邮箱",
+    "enterPassword": "请输入密码",
+    "enterCurrentPassword": "请输入当前密码",
+    "fieldRequired": "{field}为必填项",
+    "fieldTooLong": "{field}最多 {max} 个字符",
+    "fields": {
+      "displayName": "显示名称",
+      "allianceName": "联盟名称",
+      "tag": "标签",
+      "smtpHost": "SMTP 主机",
+      "fromName": "发件人名称",
+      "chiefName": "领主名称",
+      "eventName": "活动名称",
+      "name": "名称"
+    },
+    "atMost": "最多 {max} 个字符",
+    "atLeast": "至少 {min} 个字符",
+    "passwordTooLong": "密码最多 {max} 个字符",
+    "passwordsDoNotMatch": "两次输入的密码不一致",
+    "usernameFormat": "请使用 3 到 32 个字母、数字、点、短横线或下划线",
+    "invalidEmail": "请输入有效的邮箱地址",
+    "publicUrl": "请输入以 http 或 https 开头的完整地址",
+    "chooseYourRank": "请选择你的阶级",
+    "chooseRank": "请选择阶级",
+    "enterStateNumber": "请输入 State 编号",
+    "wholeNumber": "请输入整数",
+    "validStateNumber": "请输入有效的 State 编号",
+    "enterPort": "请输入端口",
+    "portRange": "请输入 1 到 65535 之间的端口",
+    "enterPower": "请输入战力",
+    "powerFormat": "请输入数字，例如 312000000 或 312M",
+    "gameIdFormat": "请使用游戏资料中的数字 ID",
+    "chooseRLevel": "请选择 R 等级",
+    "chooseFurnaceLevel": "请选择 Furnace 等级",
+    "chooseRegion": "请选择地区",
+    "chooseAlliance": "请选择联盟",
+    "chooseAccountType": "请选择账号类型",
+    "chooseMainChief": "请选择主号领主",
+    "chooseMainForFarm": "请选择此小号所属的主号领主",
+    "chooseStatus": "请选择状态",
+    "writeNoteFirst": "请先写下备注",
+    "noteTooLong": "备注最多 {max} 个字符",
+    "chooseEventScope": "请选择此活动适用的对象",
+    "slotTime": "时段 {number}：请使用 24 小时制 UTC 时间，例如 20:00。",
+    "slotDuplicate": "时段 {number}：{time} 已在列表中。",
+    "slotVotes": "时段 {number}：票数必须是整数。",
+    "needSlot": "请至少添加一个时段。",
+    "chooseAlliances": "请至少选择一个联盟",
+    "chooseExpiry": "请选择链接的有效期",
+    "enterCode": "请输入应用中的 6 位验证码",
+    "discordTooLong": "链接太长",
+    "discordFullLink": "请输入完整链接，例如 https://discord.gg/yourcode",
+    "discordHost": "请使用 discord.gg 或 discord.com 的 https 链接",
+    "logoChoose": "请先选择一张图片。",
+    "logoTooBig": "图片大于 1 MB。",
+    "logoType": "请使用 PNG、JPG 或 SVG 图片。",
+    "logoScripts": "不允许包含脚本或嵌入内容的 SVG 文件。",
+    "fillEmailFirst": "发送测试前，请先填写上方的邮箱设置。"
+  },
+  "mail": {
+    "notSetUp": "邮箱尚未设置。",
+    "sendFailed": "无法发送邮件",
+    "testSubject": "Alliance Tracker 测试邮件",
+    "testBody": "这是来自 Alliance Tracker 的测试邮件。你的邮箱设置可以正常使用。",
+    "inviteSubject": "你被邀请加入 Alliance Tracker",
+    "greeting": "{name}，你好：",
+    "inviteIntro": "{invitedBy} 邀请你以 {rank} 的身份加入 Alliance Tracker 管理层。",
+    "inviteCreate": "请通过此链接创建账号：",
+    "inviteExpiry": "链接仅可使用一次，将于 {date} 失效。",
+    "resetSubject": "重置你的 Alliance Tracker 密码",
+    "resetIntro": "{requestedBy} 向你发送了设置新 Alliance Tracker 密码的链接：",
+    "resetExpiry": "链接仅可使用一次，将在 {hours, plural, other {{amount} 小时}}后失效。",
+    "resetNote": "在你使用链接之前，当前密码仍然有效。如果你没有预期收到这封邮件，可以忽略。"
+  },
+  "settings": {
+    "farmInUse": "小号联盟中仍有 {parts}。请先转移或移除。",
+    "chiefCount": "{count, plural, other {{amount} 位领主}}",
+    "eventCount": "{count, plural, other {{amount} 个活动}}",
+    "testSent": "测试邮件已发送至 {to}。",
+    "title": "联盟与设置",
+    "description": "最多可同时管理两个联盟，通常是一个主联盟和一个小号联盟。",
+    "logo": {
+      "title": "站点标志",
+      "hint": "显示在每个页面的左上角。留空则使用默认图标。",
+      "preview": "预览",
+      "dropTitle": "将图片拖到这里",
+      "orChoose": "或选择文件",
+      "formats": "PNG、JPG 或 SVG。方形效果最佳，最大 1 MB。",
+      "inputAria": "标志图片",
+      "saved": "标志已保存。",
+      "upload": "上传图片",
+      "save": "保存标志",
+      "remove": "移除标志",
+      "adminOnly": "只有站点管理员可以更改标志。"
+    },
+    "discord": {
+      "title": "Discord 邀请链接",
+      "body": "保存你联盟 Discord 的邀请链接，方便任何盟主复制和分享。",
+      "label": "邀请链接",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "复制",
+      "copied": "已复制",
+      "copyFailed": "无法复制。请手动复制。",
+      "saved": "Discord 链接已保存。",
+      "adminOnly": "只有站点管理员可以更改此链接。"
+    },
+    "alliances": {
+      "trackFarm": "同时管理小号联盟",
+      "saved": "联盟已保存。",
+      "save": "保存联盟",
+      "adminOnly": "只有站点管理员可以更改联盟。"
+    }
+  },
+  "auth": {
+    "invalidCredentials": "用户名或密码无效。",
+    "lockedOut": "失败次数过多。请 15 分钟后再试。",
+    "invalidCode": "验证码无效。请重试，或使用恢复码。"
+  },
+  "setup": {
+    "databaseNotReady": "数据库尚未就绪。请先解决上方的状态问题，然后重新加载此页面。",
+    "passwordRequired": "密码为必填项",
+    "headerLabel": "首次设置",
+    "steps": {
+      "database": "数据库",
+      "admin": "管理员账号",
+      "alliances": "联盟",
+      "email": "邮箱",
+      "finish": "完成"
+    },
+    "database": {
+      "title": "欢迎。让我们来设置你的服务器。",
+      "description": "此步骤只运行一次，在任何人登录之前。大约需要几分钟。",
+      "connection": "Postgres 数据库连接",
+      "connected": "已连接",
+      "notConnected": "未连接",
+      "tables": "数据表已创建",
+      "done": "完成",
+      "notReady": "未就绪",
+      "unreachable": "服务器无法连接到 Postgres。请检查服务器设置中的 DATABASE_URL，然后重新加载此页面。",
+      "needsMigration": "可以连接到 Postgres，但数据表尚未创建。请运行数据库迁移，然后重新加载此页面。",
+      "fromSettings": "数据库连接来自服务器设置，而不是此页面。",
+      "publicUrl": "此站点的公开地址",
+      "publicUrlPlaceholder": "https://your-domain",
+      "publicUrlHelp": "用于你发出的注册链接。",
+      "continue": "继续"
+    },
+    "admin": {
+      "title": "创建站点管理员账号",
+      "description": "管理员负责管理邮箱和管理层权限。管理员可以是任何阶级。",
+      "username": "用户名",
+      "displayName": "显示名称",
+      "displayNamePlaceholder": "向其他管理层显示的名称",
+      "email": "邮箱",
+      "emailPlaceholder": "you@example.com",
+      "emailHelp": "用于登录和重置密码。",
+      "password": "密码",
+      "keepPassword": "留空则保留当前密码。",
+      "passwordHelp": "至少 {min} 个字符。",
+      "confirmPassword": "确认密码",
+      "rank": "你在联盟中的阶级",
+      "continue": "继续"
+    },
+    "alliances": {
+      "title": "设置你的联盟",
+      "description": "最多可一起管理两个联盟，通常是一个主联盟和一个小号联盟。",
+      "main": "主联盟",
+      "farm": "小号联盟（可选）",
+      "trackFarm": "同时管理小号联盟",
+      "continue": "继续"
+    },
+    "email": {
+      "title": "连接你的邮箱（可选）",
+      "description": "邀请会从你自己的邮箱发出。你可以先跳过，稍后在“邮箱”中设置，该页面只有管理员可以打开。",
+      "skip": "暂时跳过",
+      "continue": "继续"
+    },
+    "finish": {
+      "title": "检查并完成",
+      "description": "之后你可以在设置中更改所有内容。",
+      "database": "数据库",
+      "databaseValue": "已连接",
+      "admin": "站点管理员（{rank}）",
+      "alliances": "联盟",
+      "mainAndFarm": "主联盟 + 小号联盟",
+      "mainOnly": "仅主联盟",
+      "email": "邮箱",
+      "emailConfigured": "已配置",
+      "emailSkipped": "暂时跳过",
+      "next": "下一步：添加你的领主，然后邀请其他管理层成员。",
+      "submit": "完成设置"
+    }
+  },
+  "invite": {
+    "invalidLink": "此邀请链接已失效。请向联盟盟主索取新的链接。",
+    "accountExists": "已存在使用此邮箱的账号。",
+    "r5Exists": "已经有一位 R5。请向联盟盟主索取新的邀请。",
+    "changed": "创建账号时出现了变化。请重试。",
+    "linkInvalidTitle": "此链接无效或已过期",
+    "linkInvalidBody": "请向联盟盟主索取新的邀请链接。",
+    "title": "加入管理层",
+    "introRank": "你被邀请的阶级是 <strong>{rank}</strong>。",
+    "introAccess": "你被邀请的阶级是 <strong>{rank}</strong>，可访问{alliances, plural, other {<strong>{names}</strong>联盟}}。",
+    "introNote": "阶级和权限由你的邀请决定。",
+    "email": "邮箱",
+    "emailLocked": "已锁定为受邀地址",
+    "displayName": "显示名称",
+    "password": "密码",
+    "passwordHelp": "至少 {min} 个字符。",
+    "confirmPassword": "确认密码",
+    "submit": "创建账号"
+  },
+  "reset": {
+    "invalidLink": "此重置链接已失效。请让站点管理员重新发送。",
+    "title": "设置新密码",
+    "intro": "为 <strong>{name}</strong> 设置。你将在所有设备上退出登录，需要重新登录。",
+    "linkInvalidTitle": "此链接无效或已过期",
+    "linkInvalidBody": "请让站点管理员给你发送新的重置邮件。",
+    "newPassword": "新密码",
+    "passwordHelp": "至少 {min} 个字符。",
+    "confirmPassword": "确认新密码",
+    "submit": "设置新密码"
+  },
+  "account": {
+    "errors": {
+      "locked": "错误密码次数过多。请 15 分钟后再试。",
+      "usernameInUse": "此用户名已被使用",
+      "emailInUse": "此邮箱已被使用",
+      "currentPasswordWrong": "当前密码不正确",
+      "passwordWrong": "密码不正确",
+      "twoFactorAlreadyOn": "双重验证已开启。",
+      "twoFactorNotOn": "双重验证尚未开启。",
+      "startAgain": "请重新开始设置。",
+      "codeWrong": "验证码不正确。请检查应用后重试。"
+    },
+    "title": "账号设置",
+    "description": "这些设置只影响你自己的登录。",
+    "profile": {
+      "title": "个人资料",
+      "username": "用户名",
+      "usernameHelp": "用于登录。",
+      "displayName": "显示名称",
+      "displayNamePlaceholder": "向其他管理层显示的名称",
+      "displayNameHelp": "显示在备注和分配中。",
+      "email": "邮箱",
+      "emailHelp": "用于登录和重置密码。",
+      "saved": "个人资料已保存。",
+      "save": "保存个人资料"
+    },
+    "password": {
+      "title": "密码",
+      "current": "当前密码",
+      "new": "新密码",
+      "help": "至少 {min} 个字符。",
+      "confirm": "确认新密码",
+      "saved": "密码已更新。你的其他设备已退出登录。",
+      "update": "更新密码"
+    },
+    "preferences": {
+      "title": "偏好设置",
+      "language": "语言",
+      "dateFormat": "日期格式",
+      "numberFormat": "数字格式",
+      "numberHelp": "用于战力和其他数字。",
+      "theme": "主题",
+      "utcNote": "活动时间始终以 24 小时制 UTC 显示。",
+      "saved": "偏好设置已保存。",
+      "save": "保存偏好设置",
+      "themes": {
+        "system": "跟随设备",
+        "light": "浅色",
+        "dark": "深色"
+      },
+      "dates": {
+        "iso": "YYYY-MM-DD (2026-12-04)",
+        "us": "MM/DD/YYYY (12/04/2026)",
+        "eu": "DD/MM/YYYY (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "双重验证",
+      "enabled": "已开启",
+      "notEnabled": "未开启",
+      "intro": "除密码外，每次登录还需要验证器应用中的验证码。",
+      "newCodes": "生成新的恢复码",
+      "turnOff": "关闭",
+      "codesLeft": "{count, plural, other {还剩 {amount} 个恢复码。}}",
+      "setUp": "设置验证器应用",
+      "codesAfter": "开启双重验证后会显示恢复码。",
+      "codesIntro": "如果你丢失了验证器应用，每个恢复码可使用一次。请妥善保存，之后不会再次显示。",
+      "copyCodes": "复制恢复码",
+      "copied": "已复制",
+      "download": "下载",
+      "savedCodes": "我已保存恢复码",
+      "isOn": "双重验证已开启",
+      "setupTitle": "设置双重验证",
+      "step1": "1. 使用验证器应用扫描",
+      "qrAlt": "验证器应用的二维码",
+      "cannotScan": "无法扫描？请改为输入此密钥：",
+      "step2": "2. 输入应用中的 6 位验证码",
+      "afterThis": "之后你会获得一次性恢复码。请妥善保存。",
+      "verify": "验证并开启",
+      "newCodesTitle": "新的恢复码",
+      "regenerateTitle": "生成新的恢复码",
+      "disableTitle": "关闭双重验证",
+      "regenerateBody": "旧的恢复码将失效。请输入密码以继续。",
+      "disableBody": "之后登录只需要密码。请输入密码以继续。",
+      "password": "密码",
+      "makeCodes": "生成新恢复码"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "请从已设置的联盟中选择",
+      "emailHasAccount": "已有人使用此邮箱注册了账号",
+      "pendingInvite": "此邮箱已有待处理的邀请。请先撤销，再发送新的邀请",
+      "onlyOneR5": "只允许一位 R5，目前由 {holder} 担任",
+      "siteNotSetUp": "站点尚未设置。",
+      "cannotRemoveSelf": "你不能移除自己的权限。",
+      "needOneAdmin": "至少需要保留一位站点管理员。",
+      "leaderGone": "此盟主已不存在。",
+      "resetSelf": "请在账号页面更改你自己的密码。",
+      "resetEmailFailed": "邮件无法发送（{error}）。"
+    },
+    "notices": {
+      "inviteCreated": "邀请链接已创建。",
+      "inviteSent": "邀请已发送至 {email}。",
+      "emailFailedShare": "邮件无法发送（{error}）。请自行分享链接。"
+    },
+    "title": "管理层权限",
+    "description": "只有 R5 和 R4 可以登录。R5 只有一位；站点管理员可以是任何阶级。领主只作为记录管理，不需要账号。",
+    "invite": "+ 邀请管理层成员",
+    "listTitle": "管理层与邀请",
+    "columns": {
+      "person": "成员",
+      "rank": "阶级",
+      "siteAdmin": "站点管理员",
+      "manages": "管理范围",
+      "expires": "到期",
+      "status": "状态",
+      "actions": "操作"
+    },
+    "you": "（你）",
+    "yes": "是",
+    "no": "否",
+    "status": {
+      "active": "有效",
+      "pending": "待处理",
+      "expired": "已过期"
+    },
+    "manages": "管理 {alliances}",
+    "expiresLabel": "到期时间：{when}",
+    "noAlliances": "无",
+    "expiry": {
+      "na": "不适用",
+      "expired": "已过期",
+      "days": "{count, plural, other {{amount} 天后}}",
+      "hours": "{count, plural, other {{amount} 小时后}}"
+    },
+    "resetPassword": "重置密码",
+    "setUpEmailFirst": "请先设置邮箱",
+    "resetAria": "重置 {name} 的密码",
+    "revoke": "撤销",
+    "revokeAria": "撤销 {target}",
+    "signUp": {
+      "title": "管理层注册",
+      "body": "注册仅限邀请：需要有效的邀请链接，且每个链接只能使用一次。",
+      "defaultExpiry": "链接默认有效期",
+      "startLength": "新邀请将采用此时长。",
+      "saved": "已保存。"
+    },
+    "days": "{count, plural, other {{amount} 天}}",
+    "inviteDialog": {
+      "created": "邀请已创建",
+      "title": "邀请管理层成员",
+      "copyLink": "复制链接",
+      "email": "邮箱地址",
+      "emailPlaceholder": "name@example.com",
+      "displayName": "显示名称",
+      "displayNamePlaceholder": "盟主或官员姓名",
+      "rank": "联盟阶级",
+      "r5Taken": "R5（已有人）",
+      "r5TakenNote": "只允许一位 R5，目前由 {holder} 担任。请先让出该职位，再邀请新的 R5。",
+      "siteAdmin": "站点管理员",
+      "siteAdminBody": "可以邀请他人并编辑设置和邮箱。与阶级无关，因此 R4 也可以成为管理员。",
+      "manages": "可管理的联盟",
+      "linkExpires": "链接有效期",
+      "sendByEmail": "通过邮件发送",
+      "linkOnly": "仅生成链接",
+      "emailReadyNote": "邮件会从你自己的邮箱发出。只有管理层成员才会获得账号。",
+      "emailNotReady": "邮箱尚未设置，因此只能生成链接。<link>设置邮箱</link>。",
+      "oneUse": "每个链接只能使用一次，因为邮箱地址已锁定到该邀请。"
+    },
+    "resetDialog": {
+      "sentTitle": "重置邮件已发送",
+      "sentBody": "包含重置链接的邮件已发送至 {email}。",
+      "title": "重置 {name} 的密码？",
+      "body": "这会向 {email} 发送设置新密码的链接。链接仅可使用一次，将在 {hours, plural, other {{amount} 小时}}后失效。你看不到该链接。对方使用链接之前，当前密码仍然有效。",
+      "send": "发送重置邮件"
+    },
+    "revokeDialog": {
+      "inviteTitle": "撤销发给 {email} 的邀请？",
+      "userTitle": "移除 {name} 的权限？",
+      "inviteBody": "邀请链接会立即失效。",
+      "userBody": "对方会被退出登录，且无法再登录。对方写下的备注会保留在领主资料中。",
+      "revokeInvite": "撤销邀请",
+      "removeAccess": "移除权限"
+    },
+    "copy": {
+      "copied": "已复制",
+      "announceCopied": "链接已复制",
+      "announceFailed": "无法复制链接"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "此联盟尚未设置",
+      "gameIdExists": "已存在相同 ID 的领主",
+      "chooseMainAccount": "请选择主号",
+      "hasLinkedFarms": "此领主有已关联的小号。请先转移或取消关联。",
+      "chiefGone": "此领主已不存在。",
+      "noteGone": "此备注已不存在。",
+      "editOwnNotes": "你只能编辑自己添加的备注。",
+      "deleteOwnNotes": "你只能删除自己添加的备注。"
+    },
+    "title": "领主",
+    "description": "两个联盟共用一份列表，并按联盟标记。仅限管理层：这里的领主只是记录，不是用户。",
+    "add": "+ 添加领主",
+    "emptyFiltered": "没有符合这些筛选条件的领主。",
+    "emptyNone": "还没有领主。",
+    "emptyFilteredHint": "试试移除某个筛选条件，或搜索其他内容。",
+    "emptyNoneHint": "添加你的第一位领主，开始建立名册。",
+    "clearFilters": "清除筛选",
+    "showing": "显示第 {from}-{to} 条，共 {total} 条",
+    "prev": "上一页",
+    "next": "下一页",
+    "stats": {
+      "total": "领主总数",
+      "main": "主号",
+      "farm": "小号",
+      "active": "活跃状态"
+    },
+    "toolbar": {
+      "searchLabel": "搜索领主",
+      "searchPlaceholder": "按领主名称或 ID 搜索",
+      "filters": "筛选",
+      "activeCount": "，已启用 {count} 项"
+    },
+    "table": {
+      "chief": "领主",
+      "chiefId": "领主 ID",
+      "rLevel": "R 等级",
+      "alliance": "联盟",
+      "account": "账号",
+      "furnace": "Furnace",
+      "power": "战力",
+      "region": "地区",
+      "status": "状态",
+      "actions": "操作",
+      "edit": "编辑",
+      "editAria": "编辑 {name}",
+      "mainLabel": "主号：",
+      "unlinked": "未关联"
+    },
+    "filters": {
+      "title": "筛选",
+      "close": "关闭筛选",
+      "alliance": "联盟",
+      "accountType": "账号类型",
+      "rLevel": "R 等级",
+      "status": "状态",
+      "region": "地区",
+      "furnaceLevel": "Furnace 等级",
+      "from": "从",
+      "to": "到",
+      "any": "不限",
+      "power": "战力",
+      "min": "最小",
+      "max": "最大",
+      "minPlaceholder": "例如 100M",
+      "maxPlaceholder": "例如 500M",
+      "apply": "应用筛选",
+      "clearAll": "全部清除"
+    },
+    "form": {
+      "name": "领主名称",
+      "namePlaceholder": "游戏内名称",
+      "gameId": "领主 ID",
+      "gameIdPlaceholder": "游戏内玩家 ID",
+      "gameIdHelp": "游戏资料中显示的数字 ID",
+      "rLevel": "R 等级",
+      "rLevelHelp": "联盟阶级",
+      "furnace": "Furnace 等级",
+      "furnaceHelp": "1-30，然后是 FC1-FC10",
+      "power": "战力",
+      "powerPlaceholder": "例如 120000000",
+      "powerHelp": "完整数字，或简写如 312M",
+      "region": "地区",
+      "alliance": "联盟",
+      "accountType": "账号类型",
+      "linkedMain": "关联的主号",
+      "linkedMainHelp": "小号必填。在名册中显示为指向主号的链接。",
+      "selectMain": "选择主号领主...",
+      "status": "状态",
+      "statusHelp": "此领主的活跃程度。用于筛选名册。",
+      "save": "保存领主",
+      "addingFarmTitle": "要添加小号吗？",
+      "addingFarmBody": "将账号类型设为“小号”并选择其主号。类型为“主号”时，关联主号字段会隐藏。",
+      "linkedFarmsTitle": "与此领主关联的小号",
+      "farmEntry": "{name}（{alliance}）",
+      "noFarms": "还没有关联的小号。",
+      "addFarm": "+ 添加小号"
+    },
+    "pages": {
+      "addTitle": "添加领主",
+      "editTitle": "编辑领主",
+      "formDescription": "联盟和账号类型是相互独立的：小号可以在任一联盟中。",
+      "backToChiefs": "领主"
+    },
+    "profile": {
+      "fallbackTitle": "领主",
+      "editChief": "编辑领主",
+      "profile": "资料",
+      "chiefId": "领主 ID",
+      "rLevel": "R 等级",
+      "furnace": "Furnace",
+      "power": "战力",
+      "region": "地区",
+      "alliance": "联盟",
+      "accountType": "账号类型",
+      "status": "状态",
+      "linkedFarms": "关联的小号",
+      "mainAccount": "主号",
+      "notLinked": "未关联主号。请编辑此领主来关联一个。",
+      "eventDetails": "活动详情",
+      "noEvents": "尚未关联任何活动。",
+      "formerLeader": "前任盟主"
+    },
+    "remove": {
+      "button": "移除领主",
+      "title": "移除 {name}？",
+      "body": "这会永久删除该领主、其活动分配和备注。",
+      "farmNote": "已关联的小号（{names}）会保留，但会与此主号取消关联。",
+      "irreversible": "此操作无法撤销。"
+    },
+    "notes": {
+      "title": "备注",
+      "adminHint": "你是站点管理员，因此可以编辑或删除任何备注。",
+      "memberHint": "你只能编辑或删除自己添加的备注。",
+      "addLabel": "添加备注",
+      "placeholder": "仅管理层可见",
+      "savedWith": "将与你的姓名和日期一起保存。",
+      "addButton": "添加备注",
+      "editTitle": "编辑备注",
+      "noteLabel": "备注",
+      "saveNote": "保存备注",
+      "deleteTitle": "删除此备注？",
+      "cannotUndo": "此操作无法撤销。",
+      "deleteButton": "删除备注",
+      "empty": "还没有备注。",
+      "editAria": "编辑 {when} 的备注",
+      "deleteAria": "删除 {when} 的备注"
+    },
+    "responsibilities": {
+      "title": "职责",
+      "dialogTitle": "{name} 的职责",
+      "none": "还没有职责。请先<link>添加一个</link>。",
+      "editAssignments": "编辑分配",
+      "noneAssigned": "未分配职责。",
+      "leadersOnly": "仅对 R5 和 R4 领主显示。"
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "此职责已不存在。",
+      "nameExists": "已存在同名职责",
+      "chiefGone": "此领主已不存在。",
+      "leadersOnly": "只有 R5 和 R4 领主可以担任职责。"
+    },
+    "title": "职责",
+    "description": "定义每位盟主负责的内容，然后为其分配 R5 和 R4 领主。任何 R5 或 R4 都可以编辑。",
+    "add": "+ 添加职责",
+    "byResponsibility": "按职责",
+    "byLeader": "按盟主",
+    "emptyTitle": "还没有职责。",
+    "emptyBody": "添加一项职责，例如招募或集结召集，然后为其分配盟主。",
+    "columns": {
+      "responsibility": "职责",
+      "description": "说明",
+      "assignedTo": "分配给",
+      "actions": "操作"
+    },
+    "editAria": "编辑 {name}",
+    "noLeaders": "还没有 R5 或 R4 领主。请在“领主”页面添加。",
+    "count": "{count, plural, other {{amount} 项职责}}",
+    "dialog": {
+      "addTitle": "添加职责",
+      "editTitle": "编辑职责",
+      "name": "名称",
+      "namePlaceholder": "例如 招募",
+      "description": "说明",
+      "assignedLeaders": "已分配的盟主",
+      "leadersOnly": "只能分配 R5 和 R4 领主。"
+    },
+    "delete": {
+      "title": "删除 {name}？",
+      "body": "这会从所有盟主处移除该职责及其分配，包括他们的领主资料。此操作无法撤销。"
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "此活动已不存在。",
+      "noFarmAlliance": "尚未设置小号联盟",
+      "slotsChanged": "编辑期间时段发生了变化。请关闭后重试。",
+      "somethingChanged": "编辑期间发生了变化。请重新加载页面后重试。"
+    },
+    "title": "活动",
+    "description": "你的联盟举办的活动，以及成员可以参加的时间。记录游戏中的热门时间，然后把领主关联到适合他们的时间。时间为 24 小时制 UTC。",
+    "emptyTitle": "还没有活动。",
+    "emptyBody": "添加你的第一个活动，然后记录游戏内投票得出的时间。",
+    "slotCount": "{count, plural, other {{amount} 个时段}}",
+    "table": {
+      "event": "活动",
+      "alliance": "联盟",
+      "logged": "已记录时间 (UTC)",
+      "assigned": "已分配领主",
+      "regular": "常规参与者"
+    },
+    "new": {
+      "button": "+ 新建活动",
+      "title": "新建活动",
+      "afterSaving": "保存后，把领主关联到他们选择的时间。",
+      "create": "创建活动"
+    },
+    "edit": {
+      "button": "编辑活动",
+      "title": "编辑活动",
+      "note": "移除时段会取消分配与其关联的领主。更改活动适用对象会移除不在范围内的领主。",
+      "save": "保存活动"
+    },
+    "form": {
+      "name": "活动名称",
+      "namePlaceholder": "例如 Bear Trap",
+      "appliesTo": "适用于"
+    },
+    "slots": {
+      "heading": "游戏中的热门时间（24 小时制 UTC）",
+      "hint": "记录在游戏内投票中胜出的时间。票数为可选项。",
+      "timeAria": "时段 {number} 的时间 (UTC)",
+      "timePlaceholder": "24 小时制 UTC，例如 20:00",
+      "votesAria": "时段 {number} 的游戏内票数",
+      "votesPlaceholder": "票数",
+      "removeAria": "移除时段 {number}",
+      "add": "+ 添加时段"
+    },
+    "chips": {
+      "notRated": "未评级"
+    },
+    "delete": {
+      "button": "删除活动",
+      "title": "删除 {name}？",
+      "body": "这会永久删除该活动、其时段和所有领主分配。此操作无法撤销。",
+      "sectionTitle": "移除此活动",
+      "sectionBody": "删除该活动、其时间以及所有领主关联。"
+    },
+    "copy": {
+      "button": "复制未分配名单",
+      "copied": "{count, plural, other {已复制 {amount} 个名字}}",
+      "failed": "无法复制。你的浏览器阻止了剪贴板访问。",
+      "everyoneAssigned": "所有人都已分配"
+    },
+    "detail": {
+      "fallbackTitle": "活动",
+      "back": "活动",
+      "description": "{scope}。时间来自游戏内投票；领主需手动关联。参与度显示每位领主参加此活动的频率。",
+      "assignChiefs": "分配领主",
+      "bySlot": "按时段查看领主",
+      "topTime": "热门时间",
+      "inGameVotes": "{votes} 个游戏内投票",
+      "chiefsAssigned": "{count, plural, other {已分配 {amount} 位领主}}",
+      "noneInSlot": "还没有领主关联到此时间。",
+      "more": "+ 另有 {count} 位",
+      "allChiefs": "此活动的所有领主",
+      "noChiefs": "还没有适用于此活动的领主。请先把领主添加到名册。",
+      "columns": {
+        "chief": "领主",
+        "alliance": "联盟",
+        "assignedTime": "已分配时间",
+        "takesPart": "参与情况"
+      }
+    },
+    "assign": {
+      "title": "为领主分配时间",
+      "description": "把每位领主关联到他们在游戏中选择的时段。设置他们平时参加此活动的频率。",
+      "back": "{name} 详情",
+      "howOften": "参与频率",
+      "howOftenAria": "{name} 的参与频率",
+      "show": "显示：",
+      "showGroup": "显示",
+      "all": "所有领主",
+      "unassignedOnly": "仅未分配",
+      "saveAll": "全部保存",
+      "noMatch": "没有符合此视图的领主。",
+      "chief": "领主",
+      "alliance": "联盟",
+      "timeSlot": "时段",
+      "radioAria": "{name}：{slot}"
+    }
+  },
+  "meta": {
+    "description": "面向 Whiteout Survival 管理层的自托管联盟管理工具。",
+    "signIn": "登录",
+    "twoFactor": "两步登录",
+    "invite": "加入管理层",
+    "reset": "重置你的密码",
+    "chiefs": "领主",
+    "editChief": "编辑领主",
+    "addChief": "添加领主",
+    "responsibilities": "职责",
+    "settings": "联盟与设置",
+    "email": "邮箱",
+    "account": "账号设置",
+    "leadership": "管理层权限",
+    "events": "活动",
+    "assign": "分配领主"
+  },
+  "login": {
+    "title": "登录",
+    "intro": "仅限管理层。如果你没有账号，请向联盟盟主索取邀请。",
+    "passwordChanged": "你的密码已更改。请使用新密码登录。",
+    "identifier": "用户名或邮箱",
+    "password": "密码",
+    "submit": "登录"
+  },
+  "verify": {
+    "title": "双重验证",
+    "intro": "输入验证码以完成登录。",
+    "code": "验证码",
+    "codeHelp": "验证器应用中的 6 位验证码，或恢复码。",
+    "submit": "验证",
+    "backToSignIn": "返回登录"
+  },
+  "labels": {
+    "region": {
+      "na_east": "北美东部 (UTC-5)",
+      "na_west": "北美西部 (UTC-8)",
+      "eu": "欧洲 (UTC+1)",
+      "asia": "亚洲 (UTC+8)",
+      "sa": "南美 (UTC-3)",
+      "oceania": "大洋洲 (UTC+10)"
+    },
+    "status": {
+      "active": "活跃",
+      "casual": "偶尔",
+      "inactive": "不活跃",
+      "away": "离开"
+    },
+    "accountType": {
+      "main": "主号",
+      "farm": "小号"
+    },
+    "scope": {
+      "both": "两个联盟",
+      "main": "主联盟",
+      "farm": "小号联盟"
+    },
+    "participation": {
+      "always": "总是",
+      "usually": "通常",
+      "sometimes": "有时",
+      "rarely": "很少"
+    },
+    "scopeShort": {
+      "both": "全部",
+      "main": "主号",
+      "farm": "小号"
+    }
+  },
+  "email": {
+    "title": "邮箱",
+    "description": "邀请会通过 SMTP 从你自己的邮箱发出。",
+    "formTitle": "邮箱（你的邮箱账号）",
+    "saved": "邮箱设置已保存。"
+  }
+}

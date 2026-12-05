@@ -1,0 +1,846 @@
+{
+  "common": {
+    "back": "Retour",
+    "adminOnlyLabel": "Réservé à l'administrateur.",
+    "adminOnlyBody": "Les autres membres de la direction ne peuvent ni voir ni ouvrir cette page.",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "close": "Fermer",
+    "utcTime": "{time} UTC",
+    "unassigned": "Non assigné",
+    "done": "Terminé"
+  },
+  "shell": {
+    "nav": {
+      "chiefs": "Chefs",
+      "events": "Événements",
+      "responsibilities": "Responsabilités",
+      "settings": "Alliances et paramètres",
+      "leadership": "Accès de la direction",
+      "email": "E-mail"
+    },
+    "adminOnlyHeading": "ADMINISTRATEUR UNIQUEMENT",
+    "mainNavigation": "Principale",
+    "viewing": "Affichage",
+    "viewingHeading": "AFFICHAGE",
+    "viewingOptions": {
+      "both": "Les deux",
+      "main": "Principale",
+      "farm": "Ferme"
+    },
+    "accountSettings": "Paramètres du compte",
+    "siteAdmin": "Administrateur du site",
+    "signOut": "Se déconnecter",
+    "openMenu": "Ouvrir le menu",
+    "menu": "Menu"
+  },
+  "allianceFields": {
+    "name": "Nom de l'alliance",
+    "tag": "Tag",
+    "tagPlaceholder": "p. ex. ABC",
+    "server": "State / serveur",
+    "serverPlaceholder": "Numéro"
+  },
+  "smtp": {
+    "host": "Hôte SMTP",
+    "hostPlaceholder": "smtp.example.com",
+    "port": "Port",
+    "portPlaceholder": "587",
+    "username": "Nom d'utilisateur",
+    "usernamePlaceholder": "vous@example.com",
+    "password": "Mot de passe",
+    "keepPassword": "Laissez vide pour conserver le mot de passe enregistré.",
+    "fromName": "Nom de l'expéditeur",
+    "fromNamePlaceholder": "Chef d'alliance",
+    "fromAddress": "Adresse de l'expéditeur",
+    "fromAddressPlaceholder": "vous@example.com",
+    "sending": "Envoi...",
+    "sendTest": "Envoyer un e-mail de test"
+  },
+  "validation": {
+    "enterIdentifier": "Saisissez votre nom d'utilisateur ou votre e-mail",
+    "enterPassword": "Saisissez votre mot de passe",
+    "enterCurrentPassword": "Saisissez votre mot de passe actuel",
+    "fieldRequired": "{field} est obligatoire",
+    "fieldTooLong": "{field} doit contenir au maximum {max} caractères",
+    "fields": {
+      "displayName": "Nom affiché",
+      "allianceName": "Nom de l'alliance",
+      "tag": "Tag",
+      "smtpHost": "Hôte SMTP",
+      "fromName": "Nom de l'expéditeur",
+      "chiefName": "Nom du chef",
+      "eventName": "Nom de l'événement",
+      "name": "Nom"
+    },
+    "atMost": "{max} caractères au maximum",
+    "atLeast": "{min} caractères au minimum",
+    "passwordTooLong": "Le mot de passe doit contenir au maximum {max} caractères",
+    "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
+    "usernameFormat": "Utilisez 3 à 32 lettres, chiffres, points, tirets ou tirets bas",
+    "invalidEmail": "Saisissez une adresse e-mail valide",
+    "publicUrl": "Saisissez une adresse complète commençant par http ou https",
+    "chooseYourRank": "Choisissez votre rang",
+    "chooseRank": "Choisissez un rang",
+    "enterStateNumber": "Saisissez un numéro de State",
+    "wholeNumber": "Saisissez un nombre entier",
+    "validStateNumber": "Saisissez un numéro de State valide",
+    "enterPort": "Saisissez un port",
+    "portRange": "Saisissez un port entre 1 et 65535",
+    "enterPower": "Saisissez un niveau de puissance",
+    "powerFormat": "Saisissez un nombre comme 312000000 ou 312M",
+    "gameIdFormat": "Utilisez l'ID numérique du profil du jeu",
+    "chooseRLevel": "Choisissez un niveau R",
+    "chooseFurnaceLevel": "Choisissez un niveau de Furnace",
+    "chooseRegion": "Choisissez une région",
+    "chooseAlliance": "Choisissez une alliance",
+    "chooseAccountType": "Choisissez un type de compte",
+    "chooseMainChief": "Choisissez un chef principal",
+    "chooseMainForFarm": "Choisissez le chef principal auquel appartient ce compte ferme",
+    "chooseStatus": "Choisissez un statut",
+    "writeNoteFirst": "Écrivez d'abord une note",
+    "noteTooLong": "Les notes peuvent contenir au maximum {max} caractères",
+    "chooseEventScope": "Choisissez à qui s'applique cet événement",
+    "slotTime": "Créneau {number} : utilisez une heure UTC sur 24 heures, comme 20:00.",
+    "slotDuplicate": "Créneau {number} : {time} figure déjà dans la liste.",
+    "slotVotes": "Créneau {number} : les votes doivent être un nombre entier.",
+    "needSlot": "Ajoutez au moins un créneau.",
+    "chooseAlliances": "Choisissez au moins une alliance",
+    "chooseExpiry": "Choisissez la durée de validité du lien",
+    "enterCode": "Saisissez le code à 6 chiffres de votre application",
+    "discordTooLong": "Le lien est trop long",
+    "discordFullLink": "Saisissez un lien complet, comme https://discord.gg/yourcode",
+    "discordHost": "Utilisez un lien https de discord.gg ou discord.com",
+    "logoChoose": "Choisissez d'abord une image.",
+    "logoTooBig": "L'image dépasse 1 Mo.",
+    "logoType": "Utilisez une image PNG, JPG ou SVG.",
+    "logoScripts": "Les fichiers SVG contenant des scripts ou du contenu intégré ne sont pas autorisés.",
+    "fillEmailFirst": "Renseignez les paramètres d'e-mail ci-dessus avant d'envoyer un test."
+  },
+  "mail": {
+    "notSetUp": "L'e-mail n'est pas encore configuré.",
+    "sendFailed": "Impossible d'envoyer l'e-mail",
+    "testSubject": "E-mail de test d'Alliance Tracker",
+    "testBody": "Ceci est un e-mail de test d'Alliance Tracker. Vos paramètres d'e-mail fonctionnent.",
+    "inviteSubject": "Vous êtes invité à rejoindre Alliance Tracker",
+    "greeting": "Bonjour {name},",
+    "inviteIntro": "{invitedBy} vous invite à rejoindre la direction d'Alliance Tracker avec le rang {rank}.",
+    "inviteCreate": "Créez votre compte avec ce lien :",
+    "inviteExpiry": "Le lien ne fonctionne qu'une fois et expire le {date}.",
+    "resetSubject": "Réinitialisez votre mot de passe Alliance Tracker",
+    "resetIntro": "{requestedBy} vous a envoyé un lien pour définir un nouveau mot de passe Alliance Tracker :",
+    "resetExpiry": "Le lien ne fonctionne qu'une fois et expire dans {hours, plural, one {{amount} heure} other {{amount} heures}}.",
+    "resetNote": "Votre mot de passe actuel reste valable jusqu'à ce que vous utilisiez le lien. Si vous n'attendiez pas cet e-mail, vous pouvez l'ignorer."
+  },
+  "settings": {
+    "farmInUse": "L'alliance ferme compte encore {parts}. Déplacez-les ou supprimez-les d'abord.",
+    "chiefCount": "{count, plural, one {{amount} chef} other {{amount} chefs}}",
+    "eventCount": "{count, plural, one {{amount} événement} other {{amount} événements}}",
+    "testSent": "E-mail de test envoyé à {to}.",
+    "title": "Alliances et paramètres",
+    "description": "Gérez jusqu'à deux alliances à la fois, en général une principale et une ferme.",
+    "logo": {
+      "title": "Logo du site",
+      "hint": "Affiché en haut à gauche de chaque page. Laissez vide pour utiliser le symbole par défaut.",
+      "preview": "APERÇU",
+      "dropTitle": "Déposez une image ici",
+      "orChoose": "ou choisissez un fichier",
+      "formats": "PNG, JPG ou SVG. Une image carrée donne le meilleur résultat, jusqu'à 1 Mo.",
+      "inputAria": "Image du logo",
+      "saved": "Logo enregistré.",
+      "upload": "Téléverser une image",
+      "save": "Enregistrer le logo",
+      "remove": "Supprimer le logo",
+      "adminOnly": "Seul l'administrateur du site peut modifier le logo."
+    },
+    "discord": {
+      "title": "Lien d'invitation Discord",
+      "body": "Enregistrez le lien d'invitation du Discord de votre alliance pour que chaque responsable puisse le copier et le partager.",
+      "label": "Lien d'invitation",
+      "placeholder": "https://discord.gg/yourcode",
+      "copy": "Copier",
+      "copied": "Copié",
+      "copyFailed": "Impossible de copier. Copiez-le à la main.",
+      "saved": "Lien Discord enregistré.",
+      "adminOnly": "Seul l'administrateur du site peut modifier ce lien."
+    },
+    "alliances": {
+      "trackFarm": "Suivre aussi une alliance ferme",
+      "saved": "Alliances enregistrées.",
+      "save": "Enregistrer les alliances",
+      "adminOnly": "Seul l'administrateur du site peut modifier les alliances."
+    }
+  },
+  "auth": {
+    "invalidCredentials": "Nom d'utilisateur ou mot de passe incorrect.",
+    "lockedOut": "Trop de tentatives échouées. Réessayez dans 15 minutes.",
+    "invalidCode": "Ce code n'est pas valide. Réessayez ou utilisez un code de récupération."
+  },
+  "setup": {
+    "databaseNotReady": "La base de données n'est pas prête. Corrigez l'état ci-dessus, puis rechargez cette page.",
+    "passwordRequired": "Le mot de passe est obligatoire",
+    "headerLabel": "Configuration initiale",
+    "steps": {
+      "database": "Base de données",
+      "admin": "Compte administrateur",
+      "alliances": "Alliances",
+      "email": "E-mail",
+      "finish": "Terminer"
+    },
+    "database": {
+      "title": "Bienvenue. Configurons votre serveur.",
+      "description": "Cette étape ne s'exécute qu'une fois, avant que quiconque se soit connecté. Elle prend quelques minutes.",
+      "connection": "Connexion à la base de données Postgres",
+      "connected": "Connectée",
+      "notConnected": "Non connectée",
+      "tables": "Tables créées",
+      "done": "Fait",
+      "notReady": "Pas prête",
+      "unreachable": "Le serveur ne peut pas joindre Postgres. Vérifiez DATABASE_URL dans les paramètres du serveur, puis rechargez cette page.",
+      "needsMigration": "Postgres est joignable, mais les tables n'existent pas encore. Lancez les migrations de la base de données, puis rechargez cette page.",
+      "fromSettings": "La connexion à la base de données vient des paramètres du serveur, pas de cette page.",
+      "publicUrl": "Adresse publique de ce site",
+      "publicUrlPlaceholder": "https://votre-domaine",
+      "publicUrlHelp": "Utilisée pour les liens d'inscription que vous envoyez.",
+      "continue": "Continuer"
+    },
+    "admin": {
+      "title": "Créez le compte administrateur du site",
+      "description": "L'administrateur gère l'e-mail et l'accès de la direction. Il peut avoir n'importe quel rang.",
+      "username": "Nom d'utilisateur",
+      "displayName": "Nom affiché",
+      "displayNamePlaceholder": "Nom visible par le reste de la direction",
+      "email": "E-mail",
+      "emailPlaceholder": "vous@example.com",
+      "emailHelp": "Sert à vous connecter et à réinitialiser votre mot de passe.",
+      "password": "Mot de passe",
+      "keepPassword": "Laissez vide pour conserver le mot de passe actuel.",
+      "passwordHelp": "{min} caractères au minimum.",
+      "confirmPassword": "Confirmer le mot de passe",
+      "rank": "Votre rang dans l'alliance",
+      "continue": "Continuer"
+    },
+    "alliances": {
+      "title": "Configurez vos alliances",
+      "description": "Gérez jusqu'à deux alliances ensemble, en général une principale et une ferme.",
+      "main": "Alliance principale",
+      "farm": "Alliance ferme (facultatif)",
+      "trackFarm": "Suivre aussi une alliance ferme",
+      "continue": "Continuer"
+    },
+    "email": {
+      "title": "Connectez votre e-mail (facultatif)",
+      "description": "Les invitations partent de votre propre boîte mail. Vous pouvez passer cette étape et la configurer plus tard dans E-mail, accessible uniquement à l'administrateur.",
+      "skip": "Passer pour l'instant",
+      "continue": "Continuer"
+    },
+    "finish": {
+      "title": "Vérifier et terminer",
+      "description": "Vous pourrez tout modifier plus tard dans les paramètres.",
+      "database": "Base de données",
+      "databaseValue": "Connectée",
+      "admin": "Administrateur du site ({rank})",
+      "alliances": "Alliances",
+      "mainAndFarm": "Principale + Ferme",
+      "mainOnly": "Principale uniquement",
+      "email": "E-mail",
+      "emailConfigured": "Configuré",
+      "emailSkipped": "Passé pour l'instant",
+      "next": "Ensuite : ajoutez vos chefs, puis invitez le reste de la direction.",
+      "submit": "Terminer la configuration"
+    }
+  },
+  "invite": {
+    "invalidLink": "Ce lien d'invitation n'est plus valide. Demandez-en un nouveau au chef de l'alliance.",
+    "accountExists": "Un compte existe déjà avec cet e-mail.",
+    "r5Exists": "Il y a déjà un R5. Demandez une nouvelle invitation au chef de l'alliance.",
+    "changed": "Quelque chose a changé pendant la création de votre compte. Veuillez réessayer.",
+    "linkInvalidTitle": "Ce lien est invalide ou a expiré",
+    "linkInvalidBody": "Demandez un nouveau lien d'invitation au chef de l'alliance.",
+    "title": "Rejoindre la direction",
+    "introRank": "Vous êtes invité avec le rang <strong>{rank}</strong>.",
+    "introAccess": "Vous êtes invité avec le rang <strong>{rank}</strong> et un accès {alliances, plural, one {à l'alliance <strong>{names}</strong>} other {aux alliances <strong>{names}</strong>}}.",
+    "introNote": "Le rang et l'accès sont définis par votre invitation.",
+    "email": "E-mail",
+    "emailLocked": "Verrouillé sur l'adresse invitée",
+    "displayName": "Nom affiché",
+    "password": "Mot de passe",
+    "passwordHelp": "{min} caractères au minimum.",
+    "confirmPassword": "Confirmer le mot de passe",
+    "submit": "Créer le compte"
+  },
+  "reset": {
+    "invalidLink": "Ce lien de réinitialisation n'est plus valide. Demandez à l'administrateur du site d'en envoyer un nouveau.",
+    "title": "Définissez un nouveau mot de passe",
+    "intro": "Pour <strong>{name}</strong>. Vous serez déconnecté partout et devrez vous reconnecter.",
+    "linkInvalidTitle": "Ce lien est invalide ou a expiré",
+    "linkInvalidBody": "Demandez à l'administrateur du site de vous envoyer un nouvel e-mail de réinitialisation.",
+    "newPassword": "Nouveau mot de passe",
+    "passwordHelp": "{min} caractères au minimum.",
+    "confirmPassword": "Confirmer le nouveau mot de passe",
+    "submit": "Définir le nouveau mot de passe"
+  },
+  "account": {
+    "errors": {
+      "locked": "Trop de mots de passe incorrects. Réessayez dans 15 minutes.",
+      "usernameInUse": "Ce nom d'utilisateur est déjà utilisé",
+      "emailInUse": "Cet e-mail est déjà utilisé",
+      "currentPasswordWrong": "Le mot de passe actuel est incorrect",
+      "passwordWrong": "Le mot de passe est incorrect",
+      "twoFactorAlreadyOn": "L'authentification à deux facteurs est déjà activée.",
+      "twoFactorNotOn": "L'authentification à deux facteurs n'est pas activée.",
+      "startAgain": "Recommencez la configuration.",
+      "codeWrong": "Ce code n'est pas correct. Vérifiez l'application et réessayez."
+    },
+    "title": "Paramètres du compte",
+    "description": "Ces paramètres n'affectent que votre propre connexion.",
+    "profile": {
+      "title": "Profil",
+      "username": "Nom d'utilisateur",
+      "usernameHelp": "Sert à vous connecter.",
+      "displayName": "Nom affiché",
+      "displayNamePlaceholder": "Nom visible par le reste de la direction",
+      "displayNameHelp": "Affiché sur les notes et les assignations.",
+      "email": "E-mail",
+      "emailHelp": "Sert à la connexion et à la réinitialisation du mot de passe.",
+      "saved": "Profil enregistré.",
+      "save": "Enregistrer le profil"
+    },
+    "password": {
+      "title": "Mot de passe",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "help": "{min} caractères au minimum.",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "saved": "Mot de passe mis à jour. Vos autres appareils ont été déconnectés.",
+      "update": "Mettre à jour le mot de passe"
+    },
+    "preferences": {
+      "title": "Préférences",
+      "language": "Langue",
+      "dateFormat": "Format de date",
+      "numberFormat": "Format des nombres",
+      "numberHelp": "Utilisé pour la puissance et les autres nombres.",
+      "theme": "Thème",
+      "utcNote": "Les heures des événements s'affichent toujours en UTC sur 24 heures.",
+      "saved": "Préférences enregistrées.",
+      "save": "Enregistrer les préférences",
+      "themes": {
+        "system": "Comme mon appareil",
+        "light": "Clair",
+        "dark": "Sombre"
+      },
+      "dates": {
+        "iso": "AAAA-MM-JJ (2026-12-04)",
+        "us": "MM/JJ/AAAA (12/04/2026)",
+        "eu": "JJ/MM/AAAA (04/12/2026)"
+      }
+    },
+    "twoFactor": {
+      "title": "Authentification à deux facteurs",
+      "enabled": "Activée",
+      "notEnabled": "Désactivée",
+      "intro": "Demande un code d'une application d'authentification à chaque connexion, en plus de votre mot de passe.",
+      "newCodes": "Générer de nouveaux codes de récupération",
+      "turnOff": "Désactiver",
+      "codesLeft": "{count, plural, one {{amount} code de récupération restant.} other {{amount} codes de récupération restants.}}",
+      "setUp": "Configurer l'application d'authentification",
+      "codesAfter": "Les codes de récupération apparaissent après l'activation de l'authentification à deux facteurs.",
+      "codesIntro": "Chaque code ne fonctionne qu'une fois si vous perdez votre application d'authentification. Conservez-les en lieu sûr. Ils ne sont plus affichés ensuite.",
+      "copyCodes": "Copier les codes",
+      "copied": "Copié",
+      "download": "Télécharger",
+      "savedCodes": "J'ai enregistré mes codes",
+      "isOn": "L'authentification à deux facteurs est activée",
+      "setupTitle": "Configurer l'authentification à deux facteurs",
+      "step1": "1. Scannez avec votre application d'authentification",
+      "qrAlt": "QR code pour votre application d'authentification",
+      "cannotScan": "Impossible de scanner ? Saisissez plutôt cette clé :",
+      "step2": "2. Saisissez le code à 6 chiffres de l'application",
+      "afterThis": "Vous recevrez ensuite des codes de récupération à usage unique. Conservez-les en lieu sûr.",
+      "verify": "Vérifier et activer",
+      "newCodesTitle": "Nouveaux codes de récupération",
+      "regenerateTitle": "Générer de nouveaux codes de récupération",
+      "disableTitle": "Désactiver l'authentification à deux facteurs",
+      "regenerateBody": "Vos anciens codes de récupération cesseront de fonctionner. Saisissez votre mot de passe pour continuer.",
+      "disableBody": "Vous n'aurez besoin que de votre mot de passe pour vous connecter. Saisissez votre mot de passe pour continuer.",
+      "password": "Mot de passe",
+      "makeCodes": "Générer de nouveaux codes"
+    }
+  },
+  "leadership": {
+    "errors": {
+      "unknownAlliance": "Choisissez parmi les alliances configurées",
+      "emailHasAccount": "Une personne avec cet e-mail a déjà un compte",
+      "pendingInvite": "Cet e-mail a déjà une invitation en attente. Révoquez-la d'abord pour en envoyer une nouvelle",
+      "onlyOneR5": "Un seul R5 est autorisé, et {holder} l'occupe",
+      "siteNotSetUp": "Le site n'est pas encore configuré.",
+      "cannotRemoveSelf": "Vous ne pouvez pas retirer votre propre accès.",
+      "needOneAdmin": "Il doit y avoir au moins un administrateur du site.",
+      "leaderGone": "Ce responsable n'existe plus.",
+      "resetSelf": "Changez votre propre mot de passe sur la page du compte.",
+      "resetEmailFailed": "L'e-mail n'a pas pu être envoyé ({error})."
+    },
+    "notices": {
+      "inviteCreated": "Lien d'invitation créé.",
+      "inviteSent": "Invitation envoyée à {email}.",
+      "emailFailedShare": "L'e-mail n'a pas pu être envoyé ({error}). Partagez le lien vous-même."
+    },
+    "title": "Accès de la direction",
+    "description": "Seuls les R5 et R4 se connectent. Il n'y a qu'un seul R5 ; l'administrateur du site peut avoir n'importe quel rang. Les chefs sont suivis comme des fiches et n'ont jamais besoin de compte.",
+    "invite": "+ Inviter la direction",
+    "listTitle": "Direction et invitations",
+    "columns": {
+      "person": "Personne",
+      "rank": "Rang",
+      "siteAdmin": "Administrateur du site",
+      "manages": "Gère",
+      "expires": "Expire",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "you": "(vous)",
+    "yes": "Oui",
+    "no": "Non",
+    "status": {
+      "active": "Actif",
+      "pending": "En attente",
+      "expired": "Expiré"
+    },
+    "manages": "Gère {alliances}",
+    "expiresLabel": "Expire {when}",
+    "noAlliances": "Aucune",
+    "expiry": {
+      "na": "s.o.",
+      "expired": "expiré",
+      "days": "{count, plural, one {dans {amount} jour} other {dans {amount} jours}}",
+      "hours": "{count, plural, one {dans {amount} heure} other {dans {amount} heures}}"
+    },
+    "resetPassword": "Réinitialiser le mot de passe",
+    "setUpEmailFirst": "Configurez d'abord l'e-mail",
+    "resetAria": "Réinitialiser le mot de passe de {name}",
+    "revoke": "Révoquer",
+    "revokeAria": "Révoquer {target}",
+    "signUp": {
+      "title": "Inscription de la direction",
+      "body": "L'inscription se fait uniquement sur invitation : un lien d'invitation valide est requis et chaque lien ne fonctionne qu'une fois.",
+      "defaultExpiry": "Expiration par défaut du lien",
+      "startLength": "Les nouvelles invitations démarrent avec cette durée.",
+      "saved": "Enregistré."
+    },
+    "days": "{count, plural, one {{amount} jour} other {{amount} jours}}",
+    "inviteDialog": {
+      "created": "Invitation créée",
+      "title": "Inviter la direction",
+      "copyLink": "Copier le lien",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "nom@example.com",
+      "displayName": "Nom affiché",
+      "displayNamePlaceholder": "Nom du responsable ou de l'officier",
+      "rank": "Rang dans l'alliance",
+      "r5Taken": "R5 (pris)",
+      "r5TakenNote": "Un seul R5 est autorisé, et {holder} l'occupe. Libérez-le d'abord pour inviter un nouveau R5.",
+      "siteAdmin": "Administrateur du site",
+      "siteAdminBody": "Peut inviter des personnes et modifier les paramètres et l'e-mail. N'est pas lié au rang, donc un R4 peut être administrateur.",
+      "manages": "Alliances qu'ils peuvent gérer",
+      "linkExpires": "Expiration du lien",
+      "sendByEmail": "Envoyer par e-mail",
+      "linkOnly": "Générer le lien uniquement",
+      "emailReadyNote": "Les e-mails partent de votre propre boîte mail. Seule la direction obtient des comptes.",
+      "emailNotReady": "L'e-mail n'est pas encore configuré, vous ne pouvez donc que générer un lien. <link>Configurer l'e-mail</link>.",
+      "oneUse": "Chaque lien ne fonctionne qu'une fois, car l'adresse e-mail est verrouillée sur l'invitation."
+    },
+    "resetDialog": {
+      "sentTitle": "E-mail de réinitialisation envoyé",
+      "sentBody": "Un e-mail contenant un lien de réinitialisation a été envoyé à {email}.",
+      "title": "Réinitialiser le mot de passe de {name} ?",
+      "body": "Cela envoie à {email} un lien pour définir un nouveau mot de passe. Le lien ne fonctionne qu'une fois et expire dans {hours, plural, one {{amount} heure} other {{amount} heures}}. Vous ne verrez pas le lien. Son mot de passe actuel reste valable jusqu'à ce qu'il l'utilise.",
+      "send": "Envoyer l'e-mail de réinitialisation"
+    },
+    "revokeDialog": {
+      "inviteTitle": "Révoquer l'invitation de {email} ?",
+      "userTitle": "Retirer l'accès de {name} ?",
+      "inviteBody": "Le lien d'invitation cesse de fonctionner immédiatement.",
+      "userBody": "La personne est déconnectée et ne peut plus se connecter. Les notes qu'elle a écrites restent sur les fiches des chefs.",
+      "revokeInvite": "Révoquer l'invitation",
+      "removeAccess": "Retirer l'accès"
+    },
+    "copy": {
+      "copied": "Copié",
+      "announceCopied": "Lien copié",
+      "announceFailed": "Impossible de copier le lien"
+    }
+  },
+  "chiefs": {
+    "errors": {
+      "allianceNotSetUp": "Cette alliance n'est pas configurée",
+      "gameIdExists": "Un chef avec cet ID existe déjà",
+      "chooseMainAccount": "Choisissez un compte principal",
+      "hasLinkedFarms": "Ce chef a des comptes ferme liés. Déplacez-les ou déliez-les d'abord.",
+      "chiefGone": "Ce chef n'existe plus.",
+      "noteGone": "Cette note n'existe plus.",
+      "editOwnNotes": "Vous ne pouvez modifier que les notes que vous avez ajoutées.",
+      "deleteOwnNotes": "Vous ne pouvez supprimer que les notes que vous avez ajoutées."
+    },
+    "title": "Chefs",
+    "description": "Une seule liste pour les deux alliances, avec un tag par alliance. Réservé à la direction : ici, les chefs sont des fiches, pas des utilisateurs.",
+    "add": "+ Ajouter un chef",
+    "emptyFiltered": "Aucun chef ne correspond à ces filtres.",
+    "emptyNone": "Aucun chef pour l'instant.",
+    "emptyFilteredHint": "Essayez de retirer un filtre ou de chercher autre chose.",
+    "emptyNoneHint": "Ajoutez votre premier chef pour commencer à constituer la liste.",
+    "clearFilters": "Effacer les filtres",
+    "showing": "Affichage de {from} à {to} sur {total}",
+    "prev": "Préc.",
+    "next": "Suiv.",
+    "stats": {
+      "total": "Total des chefs",
+      "main": "Comptes principaux",
+      "farm": "Comptes ferme",
+      "active": "Statut actif"
+    },
+    "toolbar": {
+      "searchLabel": "Rechercher des chefs",
+      "searchPlaceholder": "Rechercher par nom ou ID de chef",
+      "filters": "Filtres",
+      "activeCount": ", {count} actifs"
+    },
+    "table": {
+      "chief": "Chef",
+      "chiefId": "ID du chef",
+      "rLevel": "Niveau R",
+      "alliance": "Alliance",
+      "account": "Compte",
+      "furnace": "Furnace",
+      "power": "Puissance",
+      "region": "Région",
+      "status": "Statut",
+      "actions": "Actions",
+      "edit": "Modifier",
+      "editAria": "Modifier {name}",
+      "mainLabel": "Principal :",
+      "unlinked": "Non lié"
+    },
+    "filters": {
+      "title": "Filtres",
+      "close": "Fermer les filtres",
+      "alliance": "Alliance",
+      "accountType": "Type de compte",
+      "rLevel": "Niveau R",
+      "status": "Statut",
+      "region": "Région",
+      "furnaceLevel": "Niveau de Furnace",
+      "from": "De",
+      "to": "À",
+      "any": "Tous",
+      "power": "Puissance",
+      "min": "Min",
+      "max": "Max",
+      "minPlaceholder": "p. ex. 100M",
+      "maxPlaceholder": "p. ex. 500M",
+      "apply": "Appliquer les filtres",
+      "clearAll": "Tout effacer"
+    },
+    "form": {
+      "name": "Nom du chef",
+      "namePlaceholder": "Nom en jeu",
+      "gameId": "ID du chef",
+      "gameIdPlaceholder": "ID de joueur en jeu",
+      "gameIdHelp": "ID numérique affiché dans le profil du jeu",
+      "rLevel": "Niveau R",
+      "rLevelHelp": "Rang dans l'alliance",
+      "furnace": "Niveau de Furnace",
+      "furnaceHelp": "1-30, puis FC1-FC10",
+      "power": "Niveau de puissance",
+      "powerPlaceholder": "p. ex. 120000000",
+      "powerHelp": "Le nombre complet ou une forme courte comme 312M",
+      "region": "Région",
+      "alliance": "Alliance",
+      "accountType": "Type de compte",
+      "linkedMain": "Compte principal lié",
+      "linkedMainHelp": "Obligatoire pour un compte ferme. Apparaît dans la liste comme un lien vers le principal.",
+      "selectMain": "Sélectionner le chef principal...",
+      "status": "Statut",
+      "statusHelp": "Niveau d'activité de ce chef. Sert à filtrer la liste.",
+      "save": "Enregistrer le chef",
+      "addingFarmTitle": "Vous ajoutez un compte ferme ?",
+      "addingFarmBody": "Réglez le type de compte sur Ferme et choisissez son principal. Quand le type est Principal, le champ du compte principal lié est masqué.",
+      "linkedFarmsTitle": "Comptes ferme liés à ce chef",
+      "farmEntry": "{name} ({alliance})",
+      "noFarms": "Aucun compte ferme lié pour l'instant.",
+      "addFarm": "+ Ajouter un compte ferme"
+    },
+    "pages": {
+      "addTitle": "Ajouter un chef",
+      "editTitle": "Modifier le chef",
+      "formDescription": "L'alliance et le type de compte sont indépendants : un compte ferme peut se trouver dans l'une ou l'autre alliance.",
+      "backToChiefs": "Chefs"
+    },
+    "profile": {
+      "fallbackTitle": "Chef",
+      "editChief": "Modifier le chef",
+      "profile": "Profil",
+      "chiefId": "ID du chef",
+      "rLevel": "Niveau R",
+      "furnace": "Furnace",
+      "power": "Puissance",
+      "region": "Région",
+      "alliance": "Alliance",
+      "accountType": "Type de compte",
+      "status": "Statut",
+      "linkedFarms": "COMPTES FERME LIÉS",
+      "mainAccount": "COMPTE PRINCIPAL",
+      "notLinked": "Non lié à un compte principal. Modifiez ce chef pour en lier un.",
+      "eventDetails": "Détails des événements",
+      "noEvents": "Lié à aucun événement pour l'instant.",
+      "formerLeader": "Ancien responsable"
+    },
+    "remove": {
+      "button": "Supprimer le chef",
+      "title": "Supprimer {name} ?",
+      "body": "Cela supprime définitivement le chef, ses assignations d'événements et ses notes.",
+      "farmNote": "Les comptes ferme liés ({names}) sont conservés mais déliés de ce principal.",
+      "irreversible": "Cette action est irréversible."
+    },
+    "notes": {
+      "title": "Notes",
+      "adminHint": "Vous êtes administrateur du site, vous pouvez donc modifier ou supprimer n'importe quelle note.",
+      "memberHint": "Vous ne pouvez modifier ou supprimer que les notes que vous avez ajoutées.",
+      "addLabel": "Ajouter une note",
+      "placeholder": "Visible uniquement par la direction",
+      "savedWith": "Enregistrée avec votre nom et la date.",
+      "addButton": "Ajouter la note",
+      "editTitle": "Modifier la note",
+      "noteLabel": "Note",
+      "saveNote": "Enregistrer la note",
+      "deleteTitle": "Supprimer cette note ?",
+      "cannotUndo": "Cette action est irréversible.",
+      "deleteButton": "Supprimer la note",
+      "empty": "Aucune note pour l'instant.",
+      "editAria": "Modifier la note du {when}",
+      "deleteAria": "Supprimer la note du {when}"
+    },
+    "responsibilities": {
+      "title": "Responsabilités",
+      "dialogTitle": "Responsabilités de {name}",
+      "none": "Il n'y a pas encore de responsabilités. <link>Ajoutez-en une</link> d'abord.",
+      "editAssignments": "Modifier les assignations",
+      "noneAssigned": "Aucune responsabilité assignée.",
+      "leadersOnly": "Affiché uniquement pour les chefs R5 et R4."
+    }
+  },
+  "responsibilities": {
+    "errors": {
+      "gone": "Cette responsabilité n'existe plus.",
+      "nameExists": "Une responsabilité portant ce nom existe déjà",
+      "chiefGone": "Ce chef n'existe plus.",
+      "leadersOnly": "Seuls les chefs R5 et R4 peuvent avoir des responsabilités."
+    },
+    "title": "Responsabilités",
+    "description": "Définissez ce que chaque responsable gère, puis assignez-y des chefs R5 et R4. Tout R5 ou R4 peut modifier.",
+    "add": "+ Ajouter une responsabilité",
+    "byResponsibility": "Par responsabilité",
+    "byLeader": "Par responsable",
+    "emptyTitle": "Aucune responsabilité pour l'instant.",
+    "emptyBody": "Ajoutez-en une, comme Recrutement ou Appels de rally, puis assignez-lui des responsables.",
+    "columns": {
+      "responsibility": "Responsabilité",
+      "description": "Description",
+      "assignedTo": "Assignée à",
+      "actions": "Actions"
+    },
+    "editAria": "Modifier {name}",
+    "noLeaders": "Aucun chef R5 ou R4 pour l'instant. Ajoutez-les sur la page Chefs.",
+    "count": "{count, plural, one {{amount} responsabilité} other {{amount} responsabilités}}",
+    "dialog": {
+      "addTitle": "Ajouter une responsabilité",
+      "editTitle": "Modifier la responsabilité",
+      "name": "Nom",
+      "namePlaceholder": "p. ex. Recrutement",
+      "description": "Description",
+      "assignedLeaders": "Responsables assignés",
+      "leadersOnly": "Seuls les chefs R5 et R4 peuvent être assignés."
+    },
+    "delete": {
+      "title": "Supprimer {name} ?",
+      "body": "Cela retire la responsabilité et ses assignations de chaque responsable, y compris de leurs fiches de chef. Cette action est irréversible."
+    }
+  },
+  "events": {
+    "errors": {
+      "gone": "Cet événement n'existe plus.",
+      "noFarmAlliance": "Aucune alliance ferme n'est configurée",
+      "slotsChanged": "Les créneaux ont changé pendant votre modification. Fermez cette fenêtre et réessayez.",
+      "somethingChanged": "Quelque chose a changé pendant votre modification. Rechargez la page et réessayez."
+    },
+    "title": "Événements",
+    "description": "Les événements que votre alliance organise et les horaires auxquels les membres peuvent y participer. Notez les meilleurs horaires du jeu, puis liez les chefs à l'horaire qui leur convient. Les heures sont en UTC sur 24 heures.",
+    "emptyTitle": "Aucun événement pour l'instant.",
+    "emptyBody": "Ajoutez votre premier événement, puis notez les horaires issus du vote en jeu.",
+    "slotCount": "{count, plural, one {{amount} créneau} other {{amount} créneaux}}",
+    "table": {
+      "event": "Événement",
+      "alliance": "Alliance",
+      "logged": "Horaires notés (UTC)",
+      "assigned": "Chefs assignés",
+      "regular": "Participants réguliers"
+    },
+    "new": {
+      "button": "+ Nouvel événement",
+      "title": "Nouvel événement",
+      "afterSaving": "Après l'enregistrement, liez les chefs à l'horaire qu'ils ont choisi.",
+      "create": "Créer l'événement"
+    },
+    "edit": {
+      "button": "Modifier l'événement",
+      "title": "Modifier l'événement",
+      "note": "Supprimer un créneau retire l'assignation des chefs qui y sont liés. Changer à qui s'applique l'événement retire les chefs qui n'en font plus partie.",
+      "save": "Enregistrer l'événement"
+    },
+    "form": {
+      "name": "Nom de l'événement",
+      "namePlaceholder": "p. ex. Bear Trap",
+      "appliesTo": "S'applique à"
+    },
+    "slots": {
+      "heading": "Meilleurs horaires du jeu (24 h UTC)",
+      "hint": "Notez les horaires qui ont gagné le vote en jeu. Les votes sont facultatifs.",
+      "timeAria": "Heure du créneau {number} (UTC)",
+      "timePlaceholder": "24 h UTC, p. ex. 20:00",
+      "votesAria": "Votes en jeu du créneau {number}",
+      "votesPlaceholder": "Votes",
+      "removeAria": "Supprimer le créneau {number}",
+      "add": "+ Ajouter un créneau"
+    },
+    "chips": {
+      "notRated": "Non évalué"
+    },
+    "delete": {
+      "button": "Supprimer l'événement",
+      "title": "Supprimer {name} ?",
+      "body": "Cela supprime définitivement l'événement, ses créneaux et toutes les assignations de chefs. Cette action est irréversible.",
+      "sectionTitle": "Supprimer cet événement",
+      "sectionBody": "Supprime l'événement, ses horaires et tous les liens avec les chefs."
+    },
+    "copy": {
+      "button": "Copier la liste des non assignés",
+      "copied": "{count, plural, one {{amount} nom copié} other {{amount} noms copiés}}",
+      "failed": "Impossible de copier. Votre navigateur a bloqué l'accès au presse-papiers.",
+      "everyoneAssigned": "Tout le monde est assigné"
+    },
+    "detail": {
+      "fallbackTitle": "Événement",
+      "back": "Événements",
+      "description": "{scope}. Les horaires proviennent du vote en jeu ; les chefs sont liés à la main. La participation indique à quelle fréquence chaque chef prend part à cet événement.",
+      "assignChiefs": "Assigner des chefs",
+      "bySlot": "Chefs par créneau",
+      "topTime": "Meilleur horaire",
+      "inGameVotes": "{votes} votes en jeu",
+      "chiefsAssigned": "{count, plural, one {{amount} chef assigné} other {{amount} chefs assignés}}",
+      "noneInSlot": "Aucun chef lié à cet horaire pour l'instant.",
+      "more": "+ {count} de plus",
+      "allChiefs": "Tous les chefs de cet événement",
+      "noChiefs": "Aucun chef ne participe encore à cet événement. Ajoutez d'abord des chefs à la liste.",
+      "columns": {
+        "chief": "Chef",
+        "alliance": "Alliance",
+        "assignedTime": "Horaire assigné",
+        "takesPart": "Participe"
+      }
+    },
+    "assign": {
+      "title": "Assigner des chefs aux horaires",
+      "description": "Liez chaque chef au créneau qu'il a choisi en jeu. Indiquez à quelle fréquence il participe habituellement à cet événement.",
+      "back": "Détail de {name}",
+      "howOften": "Fréquence de participation",
+      "howOftenAria": "Fréquence de participation de {name}",
+      "show": "Afficher :",
+      "showGroup": "Afficher",
+      "all": "Tous les chefs",
+      "unassignedOnly": "Non assignés uniquement",
+      "saveAll": "Tout enregistrer",
+      "noMatch": "Aucun chef ne correspond à cette vue.",
+      "chief": "Chef",
+      "alliance": "Alliance",
+      "timeSlot": "Créneau",
+      "radioAria": "{name} : {slot}"
+    }
+  },
+  "meta": {
+    "description": "Gestionnaire d'alliance auto-hébergé pour la direction de Whiteout Survival.",
+    "signIn": "Se connecter",
+    "twoFactor": "Connexion en deux étapes",
+    "invite": "Rejoindre la direction",
+    "reset": "Réinitialisez votre mot de passe",
+    "chiefs": "Chefs",
+    "editChief": "Modifier le chef",
+    "addChief": "Ajouter un chef",
+    "responsibilities": "Responsabilités",
+    "settings": "Alliances et paramètres",
+    "email": "E-mail",
+    "account": "Paramètres du compte",
+    "leadership": "Accès de la direction",
+    "events": "Événements",
+    "assign": "Assigner des chefs"
+  },
+  "login": {
+    "title": "Se connecter",
+    "intro": "Réservé à la direction. Demandez une invitation au chef de votre alliance si vous n'avez pas de compte.",
+    "passwordChanged": "Votre mot de passe a été modifié. Connectez-vous avec le nouveau.",
+    "identifier": "Nom d'utilisateur ou e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter"
+  },
+  "verify": {
+    "title": "Authentification à deux facteurs",
+    "intro": "Saisissez le code pour terminer la connexion.",
+    "code": "Code",
+    "codeHelp": "Le code à 6 chiffres de votre application d'authentification, ou un code de récupération.",
+    "submit": "Vérifier",
+    "backToSignIn": "Retour à la connexion"
+  },
+  "labels": {
+    "region": {
+      "na_east": "NA Est (UTC-5)",
+      "na_west": "NA Ouest (UTC-8)",
+      "eu": "UE (UTC+1)",
+      "asia": "Asie (UTC+8)",
+      "sa": "AS (UTC-3)",
+      "oceania": "Océanie (UTC+10)"
+    },
+    "status": {
+      "active": "Actif",
+      "casual": "Occasionnel",
+      "inactive": "Inactif",
+      "away": "Absent"
+    },
+    "accountType": {
+      "main": "Principal",
+      "farm": "Ferme"
+    },
+    "scope": {
+      "both": "Les deux alliances",
+      "main": "Alliance principale",
+      "farm": "Alliance ferme"
+    },
+    "participation": {
+      "always": "Toujours",
+      "usually": "Généralement",
+      "sometimes": "Parfois",
+      "rarely": "Rarement"
+    },
+    "scopeShort": {
+      "both": "Les deux",
+      "main": "Principale",
+      "farm": "Ferme"
+    }
+  },
+  "email": {
+    "title": "E-mail",
+    "description": "Les invitations partent de votre propre boîte mail via SMTP.",
+    "formTitle": "E-mail (votre boîte mail)",
+    "saved": "Paramètres d'e-mail enregistrés."
+  }
+}

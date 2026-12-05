@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { chiefSchema, noteTextSchema } from "./schemas";
+import { createChiefSchema, createNoteTextSchema } from "./schemas";
 import { firstFieldErrors } from "@/lib/setup/schemas";
+import { englishValidation } from "@/i18n/testing";
+
+const chiefSchema = createChiefSchema(englishValidation);
+const noteTextSchema = createNoteTextSchema(englishValidation);
 
 const valid = {
   name: " Chief_A ",

@@ -1,7 +1,7 @@
 import "server-only";
 import { decrypt } from "@/lib/crypto";
 import { prisma } from "@/lib/prisma";
-import { describeExpiry } from "./expiry";
+import { describeExpiry, type ExpiryInfo } from "./expiry";
 import { hashToken } from "@/lib/auth/token";
 import { inviteUrl } from "./token";
 
@@ -13,8 +13,8 @@ export interface LeadershipRow {
   email: string;
   rank: "R5" | "R4";
   isSiteAdmin: boolean;
-  manages: string;
-  expires: string;
+  manages: ("main" | "farm")[];
+  expires: ExpiryInfo | null;
   status: "active" | "pending" | "expired";
   link: string | null;
   isSelf: boolean;
@@ -29,8 +29,6 @@ export async function listLeadership(selfId: string): Promise<LeadershipRow[]> {
     prisma.alliance.findMany({ select: { kind: true } }),
     prisma.site.findUnique({ where: { id: "site" } }),
   ]);
-  const kindLabel = (kinds: string[]) =>
-    kinds.map((kind) => (kind === "main" ? "Main" : "Farm")).join(", ") || "None";
   const allKinds = alliances.map((alliance) => alliance.kind);
 
   const userRows: LeadershipRow[] = users
@@ -42,8 +40,8 @@ export async function listLeadership(selfId: string): Promise<LeadershipRow[]> {
       email: user.email,
       rank: user.rank,
       isSiteAdmin: user.isSiteAdmin,
-      manages: kindLabel(user.isSiteAdmin ? allKinds : user.manages),
-      expires: "n/a",
+      manages: user.isSiteAdmin ? allKinds : user.manages,
+      expires: null,
       status: "active" as const,
       link: null,
       isSelf: user.id === selfId,
@@ -60,7 +58,7 @@ export async function listLeadership(selfId: string): Promise<LeadershipRow[]> {
       email: invite.email,
       rank: invite.rank,
       isSiteAdmin: invite.isSiteAdmin,
-      manages: kindLabel(invite.manages),
+      manages: invite.manages,
       expires: describeExpiry(invite.expiresAt, now),
       status: expired ? "expired" : "pending",
       link: expired || !site ? null : inviteUrl(site.publicUrl, decrypt(invite.tokenEncrypted)),

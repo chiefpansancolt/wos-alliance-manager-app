@@ -1,27 +1,29 @@
+type NavItemId = "chiefs" | "events" | "responsibilities" | "settings" | "leadership" | "email";
+
 interface NavItem {
-  label: string;
+  id: NavItemId;
   href: string;
 }
 
 export interface NavGroup {
-  heading?: string;
+  isAdminOnly?: boolean;
   items: NavItem[];
 }
 
 const LEADERSHIP_ITEMS: NavItem[] = [
-  { label: "Chiefs", href: "/chiefs" },
-  { label: "Events", href: "/events" },
-  { label: "Responsibilities", href: "/responsibilities" },
-  { label: "Alliances & settings", href: "/settings" },
+  { id: "chiefs", href: "/chiefs" },
+  { id: "events", href: "/events" },
+  { id: "responsibilities", href: "/responsibilities" },
+  { id: "settings", href: "/settings" },
 ];
 
 const ADMIN_ITEMS: NavItem[] = [
-  { label: "Leadership access", href: "/admin/leadership" },
-  { label: "Email", href: "/admin/email" },
+  { id: "leadership", href: "/admin/leadership" },
+  { id: "email", href: "/admin/email" },
 ];
 
 export function navigationFor(isSiteAdmin: boolean): NavGroup[] {
   const groups: NavGroup[] = [{ items: LEADERSHIP_ITEMS }];
-  if (isSiteAdmin) groups.push({ heading: "ADMIN ONLY", items: ADMIN_ITEMS });
+  if (isSiteAdmin) groups.push({ isAdminOnly: true, items: ADMIN_ITEMS });
   return groups;
 }

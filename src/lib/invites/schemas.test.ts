@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { acceptInviteSchema, inviteSchema } from "./schemas";
+import { createAcceptInviteSchema, createInviteSchema } from "./schemas";
+import { englishValidation } from "@/i18n/testing";
+
+const acceptInviteSchema = createAcceptInviteSchema(englishValidation);
+const inviteSchema = createInviteSchema(englishValidation);
 
 const validInvite = {
   email: " Officer@Example.com ",

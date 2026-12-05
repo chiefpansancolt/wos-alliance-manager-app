@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useTranslations } from "next-intl";
 import { Field } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
@@ -13,43 +14,44 @@ export function ProfileForm({
 }: {
   initial: { username: string; displayName: string; email: string };
 }) {
+  const t = useTranslations("account.profile");
   const [state, formAction] = useActionState(saveProfile, initialFormState);
 
   return (
     <Panel as="section" className="p-5">
       <form action={formAction} noValidate className="flex flex-col gap-4">
-        <h2 className="text-lg font-semibold">Profile</h2>
+        <h2 className="text-lg font-semibold">{t("title")}</h2>
         <Field
           name="username"
-          label="Username"
+          label={t("username")}
           autoComplete="username"
           initialValue={initial.username}
-          helperText="Used to sign in."
+          helperText={t("usernameHelp")}
           state={state}
           required
         />
         <Field
           name="displayName"
-          label="Display name"
-          placeholder="Name shown to other leadership"
+          label={t("displayName")}
+          placeholder={t("displayNamePlaceholder")}
           initialValue={initial.displayName}
-          helperText="Shown on notes and assignments."
+          helperText={t("displayNameHelp")}
           state={state}
           required
         />
         <Field
           name="email"
           type="email"
-          label="Email"
+          label={t("email")}
           autoComplete="email"
           initialValue={initial.email}
-          helperText="Used for sign-in and password reset."
+          helperText={t("emailHelp")}
           state={state}
           required
         />
-        {state.saved && <Alert severity="success">Profile saved.</Alert>}
+        {state.saved && <Alert severity="success">{t("saved")}</Alert>}
         <div>
-          <SubmitButton>Save profile</SubmitButton>
+          <SubmitButton>{t("save")}</SubmitButton>
         </div>
       </form>
     </Panel>

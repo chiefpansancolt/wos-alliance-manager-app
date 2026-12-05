@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
-  adminSchema,
-  allianceSchema,
-  databaseSchema,
-  emailSchema,
+  createAdminSchema,
+  createAllianceSchema,
+  createDatabaseSchema,
+  createEmailSchema,
   firstFieldErrors,
 } from "./schemas";
+import { englishValidation } from "@/i18n/testing";
+
+const adminSchema = createAdminSchema(englishValidation);
+const allianceSchema = createAllianceSchema(englishValidation);
+const databaseSchema = createDatabaseSchema(englishValidation);
+const emailSchema = createEmailSchema(englishValidation);
 
 const validAdmin = {
   username: "Leader_One",

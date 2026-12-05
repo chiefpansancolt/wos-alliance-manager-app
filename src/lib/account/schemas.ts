@@ -1,56 +1,66 @@
 import { z } from "zod";
+import { SUPPORTED_LOCALES } from "@/i18n/locales";
+import type { Validation } from "@/i18n/validation";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/passwordPolicy";
 import { DATE_FORMATS, NUMBER_FORMATS, THEMES } from "@/lib/preferences";
 
-export const profileSchema = z.object({
-  username: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .regex(/^[a-z0-9._-]{3,32}$/, "Use 3 to 32 letters, numbers, dots, dashes, or underscores"),
-  displayName: z
-    .string()
-    .trim()
-    .min(1, "Display name is required")
-    .max(40, "At most 40 characters"),
-  email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address")),
-});
-
-export const passwordChangeSchema = z
-  .object({
-    currentPassword: z.string().min(1, "Enter your current password").max(128),
-    newPassword: z
+export const createProfileSchema = (v: Validation) =>
+  z.object({
+    username: z
       .string()
-      .min(MIN_PASSWORD_LENGTH, `At least ${MIN_PASSWORD_LENGTH} characters`)
-      .max(128, "Password must be at most 128 characters"),
-    confirmPassword: z.string(),
-  })
-  .refine((value) => value.newPassword === value.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "Passwords do not match",
+      .trim()
+      .toLowerCase()
+      .regex(/^[a-z0-9._-]{3,32}$/, v("usernameFormat")),
+    displayName: z
+      .string()
+      .trim()
+      .min(1, v("fieldRequired", { field: v("fields.displayName") }))
+      .max(40, v("atMost", { max: 40 })),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .pipe(z.email(v("invalidEmail"))),
   });
 
 export const preferencesSchema = z.object({
-  language: z.literal("en", { message: "Only English is available so far" }),
+  language: z.enum(SUPPORTED_LOCALES),
   theme: z.enum(THEMES),
   dateFormat: z.enum(DATE_FORMATS),
   numberFormat: z.enum(NUMBER_FORMATS),
 });
 
-export const twoFactorCodeSchema = z
-  .string()
-  .transform((value) => value.replace(/\s/g, ""))
-  .pipe(z.string().regex(/^\d{6}$/, "Enter the 6-digit code from your app"));
+export const createTwoFactorCodeSchema = (v: Validation) =>
+  z
+    .string()
+    .transform((value) => value.replace(/\s/g, ""))
+    .pipe(z.string().regex(/^\d{6}$/, v("enterCode")));
 
-export const resetPasswordSchema = z
-  .object({
-    newPassword: z
-      .string()
-      .min(MIN_PASSWORD_LENGTH, `At least ${MIN_PASSWORD_LENGTH} characters`)
-      .max(128, "Password must be at most 128 characters"),
-    confirmPassword: z.string(),
-  })
-  .refine((value) => value.newPassword === value.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "Passwords do not match",
-  });
+export const createResetPasswordSchema = (v: Validation) =>
+  z
+    .object({
+      newPassword: z
+        .string()
+        .min(MIN_PASSWORD_LENGTH, v("atLeast", { min: MIN_PASSWORD_LENGTH }))
+        .max(128, v("passwordTooLong", { max: 128 })),
+      confirmPassword: z.string(),
+    })
+    .refine((value) => value.newPassword === value.confirmPassword, {
+      path: ["confirmPassword"],
+      message: v("passwordsDoNotMatch"),
+    });
+
+export const createPasswordChangeSchema = (v: Validation) =>
+  z
+    .object({
+      currentPassword: z.string().min(1, v("enterCurrentPassword")).max(128),
+      newPassword: z
+        .string()
+        .min(MIN_PASSWORD_LENGTH, v("atLeast", { min: MIN_PASSWORD_LENGTH }))
+        .max(128, v("passwordTooLong", { max: 128 })),
+      confirmPassword: z.string(),
+    })
+    .refine((value) => value.newPassword === value.confirmPassword, {
+      path: ["confirmPassword"],
+      message: v("passwordsDoNotMatch"),
+    });
