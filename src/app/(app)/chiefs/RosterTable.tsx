@@ -14,6 +14,8 @@ import type { NumberFormat } from "@/lib/preferences";
 import type { ChiefStatusValue, RLevelValue } from "@/lib/chiefs/labels";
 import { AllianceChip, RLevelChip, StatusChip } from "./chips";
 import { ChiefAvatar } from "./ChiefAvatar";
+import { ROSTER_COLUMNS } from "./columns";
+import { RosterSort } from "./RosterSort";
 
 export interface RosterRow {
   id: string;
@@ -100,18 +102,6 @@ function RosterCard({ row, numberFormat }: { row: RosterRow; numberFormat: Numbe
   );
 }
 
-const HEADERS = [
-  { label: "chief", sortKey: "name" },
-  { label: "chiefId", sortKey: "gameId" },
-  { label: "rLevel", sortKey: "rLevel" },
-  { label: "alliance", sortKey: "alliance" },
-  { label: "account", sortKey: "accountType" },
-  { label: "furnace", sortKey: "furnaceLevel" },
-  { label: "power", sortKey: "power" },
-  { label: "region", sortKey: null },
-  { label: "status", sortKey: "status" },
-] as const;
-
 function SortHeader({
   label,
   sortKey,
@@ -161,7 +151,7 @@ export function RosterTable({
         <table className="w-full min-w-[1040px] border-collapse text-sm">
           <thead>
             <tr className="bg-subtle">
-              {HEADERS.map(({ label, sortKey }) =>
+              {ROSTER_COLUMNS.map(({ label, sortKey }) =>
                 sortKey ? (
                   <SortHeader key={label} label={t(label)} sortKey={sortKey} filters={filters} />
                 ) : (
@@ -226,6 +216,7 @@ export function RosterTable({
         </table>
       </Panel>
       <div className="flex flex-col gap-3 md:hidden">
+        <RosterSort filters={filters} />
         {rows.map((row) => (
           <RosterCard key={row.id} row={row} numberFormat={numberFormat} />
         ))}

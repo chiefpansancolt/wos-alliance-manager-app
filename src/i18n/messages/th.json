@@ -525,6 +525,9 @@
       "edit": "แก้ไข",
       "editAria": "แก้ไข {name}",
       "sortBy": "เรียงตาม {column}",
+      "sortLabel": "เรียงตาม",
+      "ascending": "น้อยไปมาก",
+      "descending": "มากไปน้อย",
       "mainLabel": "หลัก:",
       "unlinked": "ยังไม่เชื่อมโยง"
     },

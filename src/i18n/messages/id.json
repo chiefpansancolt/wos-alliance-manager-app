@@ -525,6 +525,9 @@
       "edit": "Ubah",
       "editAria": "Ubah {name}",
       "sortBy": "Urutkan menurut {column}",
+      "sortLabel": "Urutkan menurut",
+      "ascending": "Naik",
+      "descending": "Turun",
       "mainLabel": "Utama:",
       "unlinked": "Belum tertaut"
     },

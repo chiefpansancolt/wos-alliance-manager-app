@@ -525,6 +525,9 @@
       "edit": "Düzenle",
       "editAria": "{name} düzenle",
       "sortBy": "{column} sütununa göre sırala",
+      "sortLabel": "Sırala",
+      "ascending": "Artan",
+      "descending": "Azalan",
       "mainLabel": "Ana:",
       "unlinked": "Bağlı değil"
     },

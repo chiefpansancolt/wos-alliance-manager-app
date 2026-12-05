@@ -525,6 +525,9 @@
       "edit": "Bearbeiten",
       "editAria": "{name} bearbeiten",
       "sortBy": "Nach {column} sortieren",
+      "sortLabel": "Sortieren nach",
+      "ascending": "Aufsteigend",
+      "descending": "Absteigend",
       "mainLabel": "Haupt:",
       "unlinked": "Nicht verknüpft"
     },

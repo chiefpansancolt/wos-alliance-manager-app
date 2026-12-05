@@ -525,6 +525,9 @@
       "edit": "Sửa",
       "editAria": "Sửa {name}",
       "sortBy": "Sắp xếp theo {column}",
+      "sortLabel": "Sắp xếp theo",
+      "ascending": "Tăng dần",
+      "descending": "Giảm dần",
       "mainLabel": "Chính:",
       "unlinked": "Chưa liên kết"
     },

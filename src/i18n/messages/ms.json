@@ -525,6 +525,9 @@
       "edit": "Edit",
       "editAria": "Edit {name}",
       "sortBy": "Isih mengikut {column}",
+      "sortLabel": "Isih mengikut",
+      "ascending": "Menaik",
+      "descending": "Menurun",
       "mainLabel": "Utama:",
       "unlinked": "Tidak dipautkan"
     },

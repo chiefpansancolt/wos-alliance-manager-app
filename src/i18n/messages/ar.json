@@ -525,6 +525,9 @@
       "edit": "تعديل",
       "editAria": "تعديل {name}",
       "sortBy": "الترتيب حسب {column}",
+      "sortLabel": "الترتيب حسب",
+      "ascending": "تصاعدي",
+      "descending": "تنازلي",
       "mainLabel": "الرئيسي:",
       "unlinked": "غير مرتبط"
     },

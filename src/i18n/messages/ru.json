@@ -525,6 +525,9 @@
       "edit": "Изменить",
       "editAria": "Изменить: {name}",
       "sortBy": "Сортировать по: {column}",
+      "sortLabel": "Сортировка",
+      "ascending": "По возрастанию",
+      "descending": "По убыванию",
       "mainLabel": "Основной:",
       "unlinked": "Не привязан"
     },

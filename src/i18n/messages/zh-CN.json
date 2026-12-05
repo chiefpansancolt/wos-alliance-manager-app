@@ -525,6 +525,9 @@
       "edit": "编辑",
       "editAria": "编辑 {name}",
       "sortBy": "按{column}排序",
+      "sortLabel": "排序方式",
+      "ascending": "升序",
+      "descending": "降序",
       "mainLabel": "主号：",
       "unlinked": "未关联"
     },
