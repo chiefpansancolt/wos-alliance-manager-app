@@ -38,7 +38,10 @@ function initialsOf(name: string): string {
 }
 
 const NAV_LINK =
-  "flex min-h-11 w-full items-center rounded-md px-3 text-left text-sm text-navy-fg hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "flex min-h-11 w-full items-center rounded-md px-3 text-start text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/** Idle sidebar text. It is kept apart from NAV_LINK so a link can set its own color without a clash. */
+const NAV_IDLE = "text-navy-fg hover:bg-accent/10";
 
 function SidebarContent({
   user,
@@ -72,7 +75,7 @@ function SidebarContent({
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={clsx(
                   NAV_LINK,
-                  isActive(item.href) && "bg-accent font-semibold text-accent-ink hover:bg-accent",
+                  isActive(item.href) ? "bg-accent font-semibold text-accent-ink" : NAV_IDLE,
                 )}
               >
                 {t(`nav.${item.id}`)}
@@ -85,8 +88,7 @@ function SidebarContent({
         <Link
           href="/account"
           onClick={onNavigate}
-          aria-label={t("accountSettings")}
-          className={clsx(NAV_LINK, "min-h-13 gap-3 px-2 py-1.5")}
+          className={clsx(NAV_LINK, NAV_IDLE, "min-h-13 gap-3 px-2 py-1.5")}
         >
           <span
             aria-hidden="true"
@@ -100,12 +102,13 @@ function SidebarContent({
               {user.rank}
               {user.isSiteAdmin ? ` · ${t("siteAdmin")}` : ""}
             </span>
+            <span className="sr-only">{t("accountSettings")}</span>
           </span>
         </Link>
         <form action={signOut}>
           <button
             type="submit"
-            className={clsx(NAV_LINK, "cursor-pointer text-[13px] text-accent")}
+            className={clsx(NAV_LINK, "cursor-pointer text-[13px] text-accent hover:bg-accent/10")}
           >
             {t("signOut")}
           </button>
@@ -121,6 +124,12 @@ export function AppShell({ children, ...sidebarProps }: AppShellProps) {
 
   return (
     <div className="flex min-h-screen">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-fg focus:outline-2 focus:outline-primary"
+      >
+        {t("skipToContent")}
+      </a>
       <aside className="sticky top-0 hidden h-dvh w-62 flex-none overflow-y-auto md:block">
         <SidebarContent {...sidebarProps} />
       </aside>
@@ -131,6 +140,7 @@ export function AppShell({ children, ...sidebarProps }: AppShellProps) {
           <button
             type="button"
             aria-label={t("openMenu")}
+            aria-haspopup="dialog"
             onClick={() => setMenuOpen(true)}
             className="flex size-11 cursor-pointer items-center justify-center rounded-md text-navy-fg hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent"
           >
@@ -150,7 +160,9 @@ export function AppShell({ children, ...sidebarProps }: AppShellProps) {
           <SidebarContent {...sidebarProps} onNavigate={() => setMenuOpen(false)} />
         </SideSheet>
 
-        <main className="min-w-0 flex-1 p-4 sm:p-7">{children}</main>
+        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 p-4 outline-none sm:p-7">
+          {children}
+        </main>
       </div>
     </div>
   );

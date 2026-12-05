@@ -35,7 +35,8 @@
     "siteAdmin": "網站管理員",
     "signOut": "登出",
     "openMenu": "開啟選單",
-    "menu": "選單"
+    "menu": "選單",
+    "skipToContent": "跳到主要內容"
   },
   "allianceFields": {
     "name": "聯盟名稱",

@@ -185,6 +185,12 @@ you change authentication, sessions, redirects, uploads, or headers.
 
 - Prettier enforces formatting (`.prettierrc.json`). Run `pnpm format` instead of hand-formatting.
 - Icons are inline SVG components in `src/app/_shared/ui/icons.tsx`. Never use a Unicode glyph as an icon.
+- Accessibility. Every page has one `main` landmark and one `h1`. The app shell has a skip link to
+  `#main-content`. A control with `aria-label` must contain its visible text in that name. Text must meet
+  4.5:1 contrast in light and dark, so never put two `text-*` color classes on one element (the later rule
+  in the stylesheet wins, not the later class). Field errors use `role="alert"`. Interactive targets are
+  at least 44px. Run axe (WCAG 2.2 A and AA) over the changed pages in both color schemes before calling
+  UI work done.
 - No hover-only interactions. Every hover action needs a tap equivalent.
 - No em dashes in comments, docs, or user-facing strings. Use a comma, colon, period, or semicolon.
 - Default to no comment. Comment only a non-obvious constraint, and explain why, not what.

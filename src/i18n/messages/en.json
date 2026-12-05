@@ -35,7 +35,8 @@
     "siteAdmin": "Site admin",
     "signOut": "Sign out",
     "openMenu": "Open menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "skipToContent": "Skip to main content"
   },
   "allianceFields": {
     "name": "Alliance name",

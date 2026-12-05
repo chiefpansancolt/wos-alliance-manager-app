@@ -34,7 +34,11 @@ function FieldFrame({
       </label>
       {children}
       {message && (
-        <p id={messageId} className={clsx("text-xs", isError ? "text-danger" : "text-muted")}>
+        <p
+          id={messageId}
+          role={isError ? "alert" : undefined}
+          className={clsx("text-xs", isError ? "text-danger" : "text-muted")}
+        >
           {message}
         </p>
       )}

@@ -35,7 +35,8 @@
     "siteAdmin": "مشرف الموقع",
     "signOut": "تسجيل الخروج",
     "openMenu": "فتح القائمة",
-    "menu": "القائمة"
+    "menu": "القائمة",
+    "skipToContent": "تخطَّ إلى المحتوى الرئيسي"
   },
   "allianceFields": {
     "name": "اسم التحالف",

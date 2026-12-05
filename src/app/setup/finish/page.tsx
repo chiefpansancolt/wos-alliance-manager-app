@@ -10,7 +10,7 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4 rounded-md border border-line px-4 py-2.5">
       <span>{label}</span>
-      <strong className="text-right">{value}</strong>
+      <strong className="text-end">{value}</strong>
     </div>
   );
 }

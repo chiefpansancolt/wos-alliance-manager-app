@@ -34,7 +34,7 @@ export function EventsTable({ rows }: { rows: EventRow[] }) {
                 <th
                   key={header}
                   scope="col"
-                  className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
+                  className="border-b-2 border-line px-3 py-2.5 text-start text-xs font-semibold text-muted"
                 >
                   {t(`table.${header}`)}
                 </th>

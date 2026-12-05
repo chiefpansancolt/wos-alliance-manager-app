@@ -157,13 +157,13 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
                 <tr className="bg-subtle">
                   <th
                     scope="col"
-                    className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
+                    className="border-b-2 border-line px-3 py-2.5 text-start text-xs font-semibold text-muted"
                   >
                     {t("chief")}
                   </th>
                   <th
                     scope="col"
-                    className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
+                    className="border-b-2 border-line px-3 py-2.5 text-start text-xs font-semibold text-muted"
                   >
                     {t("alliance")}
                   </th>
@@ -184,7 +184,7 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
                   </th>
                   <th
                     scope="col"
-                    className="border-b-2 border-line px-3 py-2.5 text-left text-xs font-semibold text-muted"
+                    className="border-b-2 border-line px-3 py-2.5 text-start text-xs font-semibold text-muted"
                   >
                     {t("howOften")}
                   </th>
@@ -195,7 +195,7 @@ export function AssignForm({ eventId, slots, chiefs, showAllianceFilters }: Assi
                   <tr key={chief.id} className="[&:last-child>td]:border-b-0">
                     <th
                       scope="row"
-                      className="border-b border-line px-3 py-2 text-left font-semibold"
+                      className="border-b border-line px-3 py-2 text-start font-semibold"
                     >
                       {chief.name}
                     </th>

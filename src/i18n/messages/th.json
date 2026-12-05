@@ -35,7 +35,8 @@
     "siteAdmin": "ผู้ดูแลเว็บไซต์",
     "signOut": "ออกจากระบบ",
     "openMenu": "เปิดเมนู",
-    "menu": "เมนู"
+    "menu": "เมนู",
+    "skipToContent": "ข้ามไปยังเนื้อหาหลัก"
   },
   "allianceFields": {
     "name": "ชื่อพันธมิตร",

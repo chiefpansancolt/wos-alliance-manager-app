@@ -35,7 +35,8 @@
     "siteAdmin": "Quản trị viên trang",
     "signOut": "Đăng xuất",
     "openMenu": "Mở menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "skipToContent": "Chuyển đến nội dung chính"
   },
   "allianceFields": {
     "name": "Tên liên minh",

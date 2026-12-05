@@ -35,7 +35,8 @@
     "siteAdmin": "Site yöneticisi",
     "signOut": "Çıkış yap",
     "openMenu": "Menüyü aç",
-    "menu": "Menü"
+    "menu": "Menü",
+    "skipToContent": "Ana içeriğe geç"
   },
   "allianceFields": {
     "name": "İttifak adı",

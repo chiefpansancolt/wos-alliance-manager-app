@@ -35,7 +35,8 @@
     "siteAdmin": "站点管理员",
     "signOut": "退出登录",
     "openMenu": "打开菜单",
-    "menu": "菜单"
+    "menu": "菜单",
+    "skipToContent": "跳到主要内容"
   },
   "allianceFields": {
     "name": "联盟名称",

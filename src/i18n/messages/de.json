@@ -35,7 +35,8 @@
     "siteAdmin": "Website-Admin",
     "signOut": "Abmelden",
     "openMenu": "Menü öffnen",
-    "menu": "Menü"
+    "menu": "Menü",
+    "skipToContent": "Zum Hauptinhalt springen"
   },
   "allianceFields": {
     "name": "Allianzname",

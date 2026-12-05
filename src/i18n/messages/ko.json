@@ -35,7 +35,8 @@
     "siteAdmin": "사이트 관리자",
     "signOut": "로그아웃",
     "openMenu": "메뉴 열기",
-    "menu": "메뉴"
+    "menu": "메뉴",
+    "skipToContent": "본문으로 건너뛰기"
   },
   "allianceFields": {
     "name": "연맹 이름",

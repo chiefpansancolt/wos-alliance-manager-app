@@ -35,7 +35,8 @@
     "siteAdmin": "サイト管理者",
     "signOut": "ログアウト",
     "openMenu": "メニューを開く",
-    "menu": "メニュー"
+    "menu": "メニュー",
+    "skipToContent": "メインコンテンツへ移動"
   },
   "allianceFields": {
     "name": "同盟名",
