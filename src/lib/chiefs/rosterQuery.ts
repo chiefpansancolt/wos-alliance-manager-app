@@ -26,7 +26,7 @@ const ROSTER_SORT_KEYS = [
 export type RosterSortKey = (typeof ROSTER_SORT_KEYS)[number];
 type SortDirection = "asc" | "desc";
 
-const DEFAULT_SORT: RosterSortKey = "name";
+const DEFAULT_SORT: RosterSortKey = "rLevel";
 const DEFAULT_DIRECTION: SortDirection = "asc";
 
 type AllianceValue = "main" | "farm";

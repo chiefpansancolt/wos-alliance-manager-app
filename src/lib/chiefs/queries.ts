@@ -35,7 +35,9 @@ function rosterWhere(filters: RosterFilters, viewing: Viewing): Prisma.ChiefWher
 
 function rosterOrderBy({ sort, dir }: RosterFilters): Prisma.ChiefOrderByWithRelationInput[] {
   const primary: Prisma.ChiefOrderByWithRelationInput = { [sort]: dir };
-  return sort === "name" ? [primary, { id: "asc" }] : [primary, { name: "asc" }, { id: "asc" }];
+  if (sort === "name") return [primary, { id: "asc" }];
+  if (sort === "rLevel") return [primary, { power: "desc" }, { name: "asc" }, { id: "asc" }];
+  return [primary, { name: "asc" }, { id: "asc" }];
 }
 
 export async function listRoster(filters: RosterFilters, viewing: Viewing) {

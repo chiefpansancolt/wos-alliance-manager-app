@@ -35,9 +35,9 @@ describe("parseRosterQuery", () => {
     expect(parseRosterQuery({ page: "3" }).page).toBe(3);
   });
 
-  it("sorts by name ascending when no sort is given", () => {
+  it("sorts by R level ascending when no sort is given", () => {
     const filters = parseRosterQuery({});
-    expect(filters.sort).toBe("name");
+    expect(filters.sort).toBe("rLevel");
     expect(filters.dir).toBe("asc");
   });
 
@@ -49,7 +49,7 @@ describe("parseRosterQuery", () => {
 
   it("ignores an unknown sort column or direction", () => {
     const filters = parseRosterQuery({ sort: "region", dir: "sideways" });
-    expect(filters.sort).toBe("name");
+    expect(filters.sort).toBe("rLevel");
     expect(filters.dir).toBe("asc");
   });
 
@@ -85,7 +85,10 @@ describe("rosterQueryString", () => {
   it("keeps a non-default sort in the URL and leaves out the default", () => {
     const sorted = parseRosterQuery({ sort: "furnaceLevel", dir: "desc" });
     expect(rosterQueryString(sorted)).toBe("sort=furnaceLevel&dir=desc");
-    expect(rosterQueryString(parseRosterQuery({ sort: "name", dir: "asc" }))).toBe("");
+    expect(rosterQueryString(parseRosterQuery({ sort: "rLevel", dir: "asc" }))).toBe("");
+    expect(rosterQueryString(parseRosterQuery({ sort: "name", dir: "asc" }))).toBe(
+      "sort=name&dir=asc",
+    );
   });
 
   it("leaves out empty filters and page 1", () => {
