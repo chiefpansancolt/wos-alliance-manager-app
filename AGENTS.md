@@ -54,8 +54,11 @@ pnpm db:generate    # regenerate the Prisma client after a schema change
   client components; shared constants live in `src/lib/auth/passwordPolicy.ts`.
 - Validation: `zod` schemas in `src/lib/setup/schemas.ts`. Server actions return field errors and never
   echo password fields back.
-- Planned, not installed yet: `node-cron` for in-process jobs. Add the dependency in the change that
-  first uses it.
+- Scheduled jobs: `node-cron`, registered in-process by `registerJobs` (`src/lib/jobs/register.ts`) from
+  `src/instrumentation.ts`, which only runs on the Node runtime. Each server process runs its own copy, so
+  jobs must be safe to repeat. `removeStaleRecords` runs at startup and hourly: it deletes sessions idle
+  for 7 days, invites expired for 30 days, and password reset links as soon as they expire. Jobs log to
+  stdout and never block startup.
 - Languages: `next-intl` with no locale routing. The 19 languages are listed in `src/i18n/locales.ts`;
   the locale comes from the `wos_locale` cookie (set at sign-in and when preferences are saved), then
   the `Accept-Language` header. English is the source (`src/i18n/messages/en.json`), and a key a
