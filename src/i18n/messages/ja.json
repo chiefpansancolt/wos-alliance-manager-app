@@ -811,14 +811,6 @@
     "backToSignIn": "ログインに戻る"
   },
   "labels": {
-    "region": {
-      "na_east": "北米東部 (UTC-5)",
-      "na_west": "北米西部 (UTC-8)",
-      "eu": "欧州 (UTC+1)",
-      "asia": "アジア (UTC+8)",
-      "sa": "南米 (UTC-3)",
-      "oceania": "オセアニア (UTC+10)"
-    },
     "status": {
       "active": "アクティブ",
       "casual": "ときどき",

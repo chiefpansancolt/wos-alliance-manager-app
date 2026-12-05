@@ -5,6 +5,7 @@ import { PageHeader } from "@/app/_shared/PageHeader";
 import { TextLink } from "@/app/_shared/ui/Button";
 import { BackArrowIcon } from "@/app/_shared/ui/icons";
 import { pageTitle } from "@/i18n/metadata";
+import { DEFAULT_TIME_ZONE } from "@/lib/timeZones";
 import { getChief, listAllianceKinds, listMainChiefs } from "@/lib/chiefs/queries";
 import { getViewing } from "@/lib/viewing";
 import { ChiefForm, type ChiefFormValues } from "../ChiefForm";
@@ -32,7 +33,7 @@ export default async function NewChiefPage({
     rLevel: "R1",
     furnaceLevel: "30",
     power: "",
-    region: "na_east",
+    region: DEFAULT_TIME_ZONE,
     alliance: linkedMain?.alliance ?? (viewing === "farm" ? "farm" : "main"),
     accountType: linkedMain ? "farm" : "main",
     mainChiefId: linkedMain?.id ?? "",

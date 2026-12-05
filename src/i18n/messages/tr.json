@@ -811,14 +811,6 @@
     "backToSignIn": "Girişe dön"
   },
   "labels": {
-    "region": {
-      "na_east": "NA Doğu (UTC-5)",
-      "na_west": "NA Batı (UTC-8)",
-      "eu": "AB (UTC+1)",
-      "asia": "Asya (UTC+8)",
-      "sa": "GA (UTC-3)",
-      "oceania": "Okyanusya (UTC+10)"
-    },
     "status": {
       "active": "Etkin",
       "casual": "Ara sıra",

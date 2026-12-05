@@ -28,7 +28,7 @@ TOTP secret encrypted with `APP_ENCRYPTION_KEY`, an enabled flag, and the last a
 code works only once. `RecoveryCode` keeps a SHA-256 hash of each one-time code and when it was used.
 
 `Chief` is a record, not a login: name, game chief ID (unique), R level (`R1` to `R5`), furnace level,
-power, region, status (`active`, `casual`, `inactive`, `away`), alliance, account type (`main` or
+power, region (an IANA time zone ID such as `America/New_York`), avatar URL, status (`active`, `casual`, `inactive`, `away`), alliance, account type (`main` or
 `farm`), and a nullable link to a main chief. Furnace level is stored as 1 to 40, where 31 to 40 mean
 `FC1` to `FC10`. The link is required when saving a farm account, but the column stays nullable so a
 farm account survives its main being removed. `ChiefNote` holds free-text notes per chief with the

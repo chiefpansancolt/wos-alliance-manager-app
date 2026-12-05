@@ -811,14 +811,6 @@
     "backToSignIn": "Torna all'accesso"
   },
   "labels": {
-    "region": {
-      "na_east": "NA Est (UTC-5)",
-      "na_west": "NA Ovest (UTC-8)",
-      "eu": "UE (UTC+1)",
-      "asia": "Asia (UTC+8)",
-      "sa": "SA (UTC-3)",
-      "oceania": "Oceania (UTC+10)"
-    },
     "status": {
       "active": "Attivo",
       "casual": "Occasionale",

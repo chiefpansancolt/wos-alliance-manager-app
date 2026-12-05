@@ -811,14 +811,6 @@
     "backToSignIn": "返回登入"
   },
   "labels": {
-    "region": {
-      "na_east": "北美東部 (UTC-5)",
-      "na_west": "北美西部 (UTC-8)",
-      "eu": "歐洲 (UTC+1)",
-      "asia": "亞洲 (UTC+8)",
-      "sa": "南美 (UTC-3)",
-      "oceania": "大洋洲 (UTC+10)"
-    },
     "status": {
       "active": "活躍",
       "casual": "偶爾",

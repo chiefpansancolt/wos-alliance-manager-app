@@ -811,14 +811,6 @@
     "backToSignIn": "로그인으로 돌아가기"
   },
   "labels": {
-    "region": {
-      "na_east": "북미 동부 (UTC-5)",
-      "na_west": "북미 서부 (UTC-8)",
-      "eu": "유럽 (UTC+1)",
-      "asia": "아시아 (UTC+8)",
-      "sa": "남미 (UTC-3)",
-      "oceania": "오세아니아 (UTC+10)"
-    },
     "status": {
       "active": "활성",
       "casual": "가끔",

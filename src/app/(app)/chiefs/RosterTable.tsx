@@ -1,9 +1,10 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { timeZoneLabel } from "@/lib/timeZones";
 import { Panel } from "@/app/_shared/ui/Panel";
 import { TextLink } from "@/app/_shared/ui/Button";
 import { formatFurnace, formatPower } from "@/lib/chiefs/labels";
 import type { NumberFormat } from "@/lib/preferences";
-import type { ChiefStatusValue, RegionValue, RLevelValue } from "@/lib/chiefs/labels";
+import type { ChiefStatusValue, RLevelValue } from "@/lib/chiefs/labels";
 import { AllianceChip, RLevelChip, StatusChip } from "./chips";
 import { ChiefAvatar } from "./ChiefAvatar";
 
@@ -18,7 +19,7 @@ export interface RosterRow {
   mainChief: { id: string; name: string } | null;
   furnaceLevel: number;
   power: number;
-  region: RegionValue;
+  region: string;
   status: ChiefStatusValue;
 }
 
@@ -45,12 +46,12 @@ function AccountCell({ row }: { row: RosterRow }) {
 
 function RosterCard({ row, numberFormat }: { row: RosterRow; numberFormat: NumberFormat }) {
   const t = useTranslations("chiefs.table");
-  const regions = useTranslations("labels.region");
+  const locale = useLocale();
   const details = [
     ["chiefId", row.gameId],
     ["furnace", formatFurnace(row.furnaceLevel)],
     ["power", formatPower(row.power, numberFormat)],
-    ["region", regions(row.region)],
+    ["region", timeZoneLabel(row.region, locale)],
   ] as const;
   return (
     <Panel className="p-4">
@@ -112,7 +113,7 @@ export function RosterTable({
   numberFormat: NumberFormat;
 }) {
   const t = useTranslations("chiefs.table");
-  const regions = useTranslations("labels.region");
+  const locale = useLocale();
   return (
     <>
       <Panel className="relative hidden overflow-x-auto md:block">
@@ -160,7 +161,9 @@ export function RosterTable({
                 <td className="border-b border-line px-3 py-3">
                   {formatPower(row.power, numberFormat)}
                 </td>
-                <td className="border-b border-line px-3 py-3">{regions(row.region)}</td>
+                <td className="border-b border-line px-3 py-3">
+                  {timeZoneLabel(row.region, locale)}
+                </td>
                 <td className="border-b border-line px-3 py-3">
                   <StatusChip status={row.status} />
                 </td>

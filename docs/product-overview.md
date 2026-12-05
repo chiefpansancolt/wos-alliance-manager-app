@@ -17,7 +17,7 @@ the access model simple.
 ## What it does
 
 The Chiefs roster is the center of the app. Each chief has a name, an in-game chief ID, an R level
-(R1 to R5), a furnace level (1 to 30, then FC1 to FC10), power, a region, an activity status
+(R1 to R5), a furnace level (1 to 30, then FC1 to FC10), power, a region (a time zone from a curated list), an activity status
 (Active, Casual, Inactive, Away), and an alliance. Alliance and account type are separate: a farm
 account can sit in either alliance, and a farm account links back to its main chief.
 

@@ -90,6 +90,9 @@ Viewing cookie. Furnace level is stored 1 to 40 (31 to 40 are FC1 to FC10); powe
 the database and a number in the app. Every chief action checks the signed-in user on the server.
 Notes can be changed by their author or the site admin, and that check lives in the action, not in
 the buttons. A farm account needs a main on save, but removing a main only unlinks its farms.
+A chief's region is an IANA time zone ID from the curated `TIME_ZONES` list (`src/lib/timeZones.ts`);
+`timeZoneLabel` builds the label, such as "(UTC-05:00) Eastern Time (New York)", with `Intl`, so the
+offset follows daylight saving and the zone name follows the viewer's language.
 "Refresh from game" (`refreshChiefsFromGame`) looks up every chief in the current Viewing scope by
 game ID in batches of 50 and updates only name, power, furnace level and avatar. The game reports a raw
 furnace level, and `furnaceFromGameLevel` turns it into a whole FC level (FC5-1 is stored as FC5). It
@@ -146,7 +149,7 @@ sign-in lockout.
 No user-visible text in code. Components call `useTranslations("<namespace>")` (also in non-async server
 components); async pages and actions call `getTranslations`. Validation schemas are factories that take
 the `validation` translator (`createChiefSchema(v)`), because their messages must follow the person's
-language. Labels for enums are catalog keys (`labels.region.eu`), never module-level text. Plurals pass
+language. Labels for enums are catalog keys (`labels.status.active`), never module-level text. Plurals pass
 the count for the plural choice and a formatted `amount` for display; never use `#`. Use logical Tailwind
 classes (`ms-*`, `text-start`, `end-0`) so Arabic mirrors. `pnpm i18n:check` lists hardcoded text and
 must print 0. To add or change a language, run `pnpm i18n:catalog flatten` for the numbered English

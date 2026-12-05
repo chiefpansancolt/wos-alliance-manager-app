@@ -3,14 +3,13 @@ import {
   CHIEF_STATUSES,
   MAX_FURNACE_LEVEL,
   MIN_FURNACE_LEVEL,
-  REGIONS,
   R_LEVELS,
   parsePower,
   type AccountTypeValue,
   type ChiefStatusValue,
   type RLevelValue,
-  type RegionValue,
 } from "./labels";
+import { TIME_ZONES, type TimeZoneId } from "@/lib/timeZones";
 
 export const ROSTER_PAGE_SIZE = 25;
 
@@ -23,7 +22,7 @@ export interface RosterFilters {
   accountType: AccountTypeValue[];
   rLevel: RLevelValue[];
   status: ChiefStatusValue[];
-  region: RegionValue[];
+  region: TimeZoneId[];
   furnaceFrom?: number;
   furnaceTo?: number;
   powerMin?: number;
@@ -63,7 +62,7 @@ export function parseRosterQuery(params: SearchParamsInput): RosterFilters {
     accountType: pickAllowed(params.type, ACCOUNT_TYPES),
     rLevel: pickAllowed(params.r, R_LEVELS),
     status: pickAllowed(params.status, CHIEF_STATUSES),
-    region: pickAllowed(params.region, REGIONS),
+    region: pickAllowed(params.region, TIME_ZONES),
     furnaceFrom: furnaceLevel(params.furnaceFrom),
     furnaceTo: furnaceLevel(params.furnaceTo),
     powerMin: power(params.powerMin),

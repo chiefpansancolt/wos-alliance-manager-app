@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { timeZoneLabel } from "@/lib/timeZones";
 import { LinkButton, TextLink } from "@/app/_shared/ui/Button";
 import { BackArrowIcon } from "@/app/_shared/ui/icons";
 import { Panel } from "@/app/_shared/ui/Panel";
@@ -38,10 +39,11 @@ function ProfileField({ label, value }: { label: string; value: string }) {
 
 export default async function ChiefProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [t, common, labels, user, chief] = await Promise.all([
+  const [t, common, labels, locale, user, chief] = await Promise.all([
     getTranslations("chiefs.profile"),
     getTranslations("common"),
     getTranslations("labels"),
+    getLocale(),
     requireUser(),
     getChief(id),
   ]);
@@ -85,7 +87,7 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
           <ProfileField label={t("rLevel")} value={chief.rLevel} />
           <ProfileField label={t("furnace")} value={formatFurnace(chief.furnaceLevel)} />
           <ProfileField label={t("power")} value={formatPower(chief.power, numberFormat)} />
-          <ProfileField label={t("region")} value={labels(`region.${chief.region}`)} />
+          <ProfileField label={t("region")} value={timeZoneLabel(chief.region, locale)} />
           <ProfileField label={t("alliance")} value={labels(`scope.${chief.alliance}`)} />
           <ProfileField
             label={t("accountType")}

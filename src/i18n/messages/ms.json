@@ -811,14 +811,6 @@
     "backToSignIn": "Kembali ke log masuk"
   },
   "labels": {
-    "region": {
-      "na_east": "NA Timur (UTC-5)",
-      "na_west": "NA Barat (UTC-8)",
-      "eu": "Eropah (UTC+1)",
-      "asia": "Asia (UTC+8)",
-      "sa": "Amerika Selatan (UTC-3)",
-      "oceania": "Oceania (UTC+10)"
-    },
     "status": {
       "active": "Aktif",
       "casual": "Sekali-sekala",

@@ -77,15 +77,6 @@ enum NumberFormatPref {
   space
 }
 
-enum Region {
-  na_east
-  na_west
-  eu
-  asia
-  sa
-  oceania
-}
-
 /// Singleton row, one per instance.
 model Site {
   id               String    @id @default("site")
@@ -181,7 +172,8 @@ model Chief {
   avatarUrl                 String?
   /// When "Refresh from game" last matched this chief to a game profile.
   gameSyncedAt              DateTime?
-  region                    Region
+  /// An IANA time zone ID from `TIME_ZONES` in `src/lib/timeZones.ts`.
+  region                    String
   alliance                  AllianceKind
   accountType               AccountType
   /// Set for farm accounts. Cleared when the linked main chief is removed.

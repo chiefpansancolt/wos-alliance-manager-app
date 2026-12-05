@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Field, SelectField } from "@/app/_shared/forms/Field";
 import { SubmitButton } from "@/app/_shared/forms/FormFooter";
 import { initialFormState } from "@/app/_shared/forms/formState";
@@ -9,7 +9,8 @@ import { Alert } from "@/app/_shared/ui/Alert";
 import { LinkButton } from "@/app/_shared/ui/Button";
 import { Choice, ChoiceGroup } from "@/app/_shared/ui/Choice";
 import { Panel } from "@/app/_shared/ui/Panel";
-import { CHIEF_STATUSES, REGIONS, R_LEVELS, furnaceOptions } from "@/lib/chiefs/labels";
+import { CHIEF_STATUSES, R_LEVELS, furnaceOptions } from "@/lib/chiefs/labels";
+import { TIME_ZONES, timeZoneLabel } from "@/lib/timeZones";
 import { createChief, updateChief } from "./actions";
 
 export interface ChiefFormValues {
@@ -49,6 +50,7 @@ export function ChiefForm({
   const t = useTranslations("chiefs.form");
   const labels = useTranslations("labels");
   const common = useTranslations("common");
+  const locale = useLocale();
   const [state, formAction] = useActionState(
     mode === "create" ? createChief : updateChief,
     initialFormState,
@@ -136,9 +138,9 @@ export function ChiefForm({
             state={state}
             required
           >
-            {REGIONS.map((region) => (
+            {TIME_ZONES.map((region) => (
               <option key={region} value={region}>
-                {labels(`region.${region}`)}
+                {timeZoneLabel(region, locale)}
               </option>
             ))}
           </SelectField>

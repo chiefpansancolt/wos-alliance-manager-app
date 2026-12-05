@@ -5,10 +5,10 @@ import {
   CHIEF_STATUSES,
   MAX_FURNACE_LEVEL,
   MIN_FURNACE_LEVEL,
-  REGIONS,
   R_LEVELS,
   parsePower,
 } from "./labels";
+import { TIME_ZONES } from "@/lib/timeZones";
 
 const MAX_POWER = 1_000_000_000_000;
 
@@ -45,7 +45,7 @@ export const createChiefSchema = (v: Validation) =>
         .min(MIN_FURNACE_LEVEL, v("chooseFurnaceLevel"))
         .max(MAX_FURNACE_LEVEL, v("chooseFurnaceLevel")),
       power: createPowerSchema(v),
-      region: z.enum(REGIONS, { message: v("chooseRegion") }),
+      region: z.enum(TIME_ZONES, { message: v("chooseRegion") }),
       alliance: z.enum(["main", "farm"], { message: v("chooseAlliance") }),
       accountType: z.enum(ACCOUNT_TYPES, { message: v("chooseAccountType") }),
       mainChiefId: z

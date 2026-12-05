@@ -3,12 +3,10 @@ import { decimalSeparator, type NumberFormat } from "@/lib/preferences";
 export const R_LEVELS = ["R5", "R4", "R3", "R2", "R1"] as const;
 export const ACCOUNT_TYPES = ["main", "farm"] as const;
 export const CHIEF_STATUSES = ["active", "casual", "inactive", "away"] as const;
-export const REGIONS = ["na_east", "na_west", "eu", "asia", "sa", "oceania"] as const;
 
 export type RLevelValue = (typeof R_LEVELS)[number];
 export type AccountTypeValue = (typeof ACCOUNT_TYPES)[number];
 export type ChiefStatusValue = (typeof CHIEF_STATUSES)[number];
-export type RegionValue = (typeof REGIONS)[number];
 
 export const MIN_FURNACE_LEVEL = 1;
 export const MAX_FURNACE_LEVEL = 40;

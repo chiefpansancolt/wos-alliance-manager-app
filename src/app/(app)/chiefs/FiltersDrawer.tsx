@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/app/_shared/ui/Button";
 import { Choice, ChoiceGroup } from "@/app/_shared/ui/Choice";
 import { SideSheet } from "@/app/_shared/ui/Dialog";
@@ -11,11 +11,11 @@ import { INPUT_CLASS, LABEL_CLASS } from "@/app/_shared/ui/inputStyles";
 import {
   ACCOUNT_TYPES,
   CHIEF_STATUSES,
-  REGIONS,
   R_LEVELS,
   furnaceOptions,
   parsePower,
 } from "@/lib/chiefs/labels";
+import { TIME_ZONES, timeZoneLabel } from "@/lib/timeZones";
 import { rosterQueryString, type RosterFilters } from "@/lib/chiefs/rosterQuery";
 
 interface Option {
@@ -121,6 +121,7 @@ function FiltersForm({
 }) {
   const t = useTranslations("chiefs.filters");
   const labels = useTranslations("labels");
+  const locale = useLocale();
   const router = useRouter();
   const [alliance, setAlliance] = useState<string[]>(filters.alliance);
   const [accountType, setAccountType] = useState<string[]>(filters.accountType);
@@ -202,7 +203,7 @@ function FiltersForm({
         />
         <CheckboxGroup
           legend={t("region")}
-          options={REGIONS.map((value) => ({ value, label: labels(`region.${value}`) }))}
+          options={TIME_ZONES.map((value) => ({ value, label: timeZoneLabel(value, locale) }))}
           selected={region}
           onChange={setRegion}
         />

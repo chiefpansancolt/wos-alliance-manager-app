@@ -12,7 +12,7 @@ const valid = {
   rLevel: "R5",
   furnaceLevel: "35",
   power: "312M",
-  region: "na_east",
+  region: "America/New_York",
   alliance: "main",
   accountType: "main",
   mainChiefId: "",
@@ -26,6 +26,12 @@ describe("chiefSchema", () => {
     expect(result.furnaceLevel).toBe(35);
     expect(result.power).toBe(312_000_000);
     expect(result.mainChiefId).toBeUndefined();
+  });
+
+  it("only accepts a listed time zone as the region", () => {
+    expect(chiefSchema.safeParse({ ...valid, region: "Asia/Tokyo" }).success).toBe(true);
+    expect(chiefSchema.safeParse({ ...valid, region: "na_east" }).success).toBe(false);
+    expect(chiefSchema.safeParse({ ...valid, region: "Mars/Olympus_Mons" }).success).toBe(false);
   });
 
   it("accepts a main account when the linked-main field is not submitted at all", () => {

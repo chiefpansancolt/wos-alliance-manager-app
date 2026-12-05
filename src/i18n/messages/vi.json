@@ -811,14 +811,6 @@
     "backToSignIn": "Quay lại đăng nhập"
   },
   "labels": {
-    "region": {
-      "na_east": "Bắc Mỹ Đông (UTC-5)",
-      "na_west": "Bắc Mỹ Tây (UTC-8)",
-      "eu": "Châu Âu (UTC+1)",
-      "asia": "Châu Á (UTC+8)",
-      "sa": "Nam Mỹ (UTC-3)",
-      "oceania": "Châu Đại Dương (UTC+10)"
-    },
     "status": {
       "active": "Hoạt động",
       "casual": "Thỉnh thoảng",

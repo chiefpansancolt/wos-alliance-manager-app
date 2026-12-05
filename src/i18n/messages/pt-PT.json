@@ -811,14 +811,6 @@
     "backToSignIn": "Voltar ao início de sessão"
   },
   "labels": {
-    "region": {
-      "na_east": "NA Este (UTC-5)",
-      "na_west": "NA Oeste (UTC-8)",
-      "eu": "UE (UTC+1)",
-      "asia": "Ásia (UTC+8)",
-      "sa": "AS (UTC-3)",
-      "oceania": "Oceânia (UTC+10)"
-    },
     "status": {
       "active": "Ativo",
       "casual": "Ocasional",
