@@ -5,10 +5,12 @@ import { formatFurnace, formatPower } from "@/lib/chiefs/labels";
 import type { NumberFormat } from "@/lib/preferences";
 import type { ChiefStatusValue, RegionValue, RLevelValue } from "@/lib/chiefs/labels";
 import { AllianceChip, RLevelChip, StatusChip } from "./chips";
+import { ChiefAvatar } from "./ChiefAvatar";
 
 export interface RosterRow {
   id: string;
   name: string;
+  avatarUrl: string | null;
   gameId: string;
   rLevel: RLevelValue;
   alliance: "main" | "farm";
@@ -53,9 +55,12 @@ function RosterCard({ row, numberFormat }: { row: RosterRow; numberFormat: Numbe
   return (
     <Panel className="p-4">
       <div className="flex items-center justify-between gap-2">
-        <TextLink href={`/chiefs/${row.id}`} className="text-base font-semibold">
-          {row.name}
-        </TextLink>
+        <span className="flex min-w-0 items-center gap-2.5">
+          <ChiefAvatar url={row.avatarUrl} name={row.name} />
+          <TextLink href={`/chiefs/${row.id}`} className="text-base font-semibold">
+            {row.name}
+          </TextLink>
+        </span>
         <TextLink
           href={`/chiefs/${row.id}/edit`}
           aria-label={t("editAria", { name: row.name })}
@@ -132,9 +137,12 @@ export function RosterTable({
             {rows.map((row) => (
               <tr key={row.id} className="align-top [&:last-child>td]:border-b-0">
                 <td className="border-b border-line px-3 py-3">
-                  <TextLink href={`/chiefs/${row.id}`} className="font-semibold">
-                    {row.name}
-                  </TextLink>
+                  <span className="flex items-center gap-2.5">
+                    <ChiefAvatar url={row.avatarUrl} name={row.name} />
+                    <TextLink href={`/chiefs/${row.id}`} className="font-semibold">
+                      {row.name}
+                    </TextLink>
+                  </span>
                 </td>
                 <td className="border-b border-line px-3 py-3">{row.gameId}</td>
                 <td className="border-b border-line px-3 py-3">

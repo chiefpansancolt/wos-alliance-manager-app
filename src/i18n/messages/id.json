@@ -629,6 +629,16 @@
       "editAssignments": "Ubah penugasan",
       "noneAssigned": "Belum ada tanggung jawab yang ditugaskan.",
       "leadersOnly": "Hanya ditampilkan untuk chief R5 dan R4."
+    },
+    "refresh": {
+      "button": "Segarkan dari game",
+      "running": "Menyegarkan...",
+      "needsKey": "Tambahkan FROSTY_KEY ke pengaturan server terlebih dahulu.",
+      "done": "{checked} diperiksa. {updated} diperbarui. {missing} tidak ditemukan.",
+      "pending": "Masih memuat, coba lagi sebentar lagi: {count}.",
+      "rateLimited": "Batas layanan data game tercapai. Coba lagi dalam satu menit.",
+      "rejected": "Layanan data game menolak kunci. Periksa FROSTY_KEY.",
+      "unreachable": "Tidak dapat menjangkau layanan data game."
     }
   },
   "responsibilities": {

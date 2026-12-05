@@ -629,6 +629,16 @@
       "editAssignments": "배정 수정",
       "noneAssigned": "배정된 담당 업무가 없습니다.",
       "leadersOnly": "R5와 R4 영주에게만 표시됩니다."
+    },
+    "refresh": {
+      "button": "게임에서 새로고침",
+      "running": "새로고침 중...",
+      "needsKey": "먼저 서버 설정에 FROSTY_KEY를 추가하세요.",
+      "done": "{checked}명 확인, {updated}명 업데이트, {missing}명 찾을 수 없음.",
+      "pending": "아직 불러오는 중입니다. 잠시 후 다시 시도하세요: {count}명.",
+      "rateLimited": "게임 데이터 서비스 한도에 도달했습니다. 1분 후에 다시 시도하세요.",
+      "rejected": "게임 데이터 서비스가 키를 거부했습니다. FROSTY_KEY를 확인하세요.",
+      "unreachable": "게임 데이터 서비스에 연결할 수 없습니다."
     }
   },
   "responsibilities": {

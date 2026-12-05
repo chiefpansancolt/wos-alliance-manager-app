@@ -629,6 +629,16 @@
       "editAssignments": "編輯指派",
       "noneAssigned": "未指派職責。",
       "leadersOnly": "僅對 R5 和 R4 領主顯示。"
+    },
+    "refresh": {
+      "button": "從遊戲重新整理",
+      "running": "正在重新整理...",
+      "needsKey": "請先在伺服器設定中新增 FROSTY_KEY。",
+      "done": "已檢查 {checked} 個，更新 {updated} 個，找不到 {missing} 個。",
+      "pending": "仍在載入，請稍後再試：{count} 個。",
+      "rateLimited": "已達到遊戲資料服務的限制。請 1 分鐘後再試。",
+      "rejected": "遊戲資料服務拒絕了該金鑰。請檢查 FROSTY_KEY。",
+      "unreachable": "無法連線到遊戲資料服務。"
     }
   },
   "responsibilities": {

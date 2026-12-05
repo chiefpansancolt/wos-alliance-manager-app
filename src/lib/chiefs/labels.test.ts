@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatFurnace, formatPower, furnaceOptions, parsePower } from "./labels";
+import {
+  formatFurnace,
+  formatPower,
+  furnaceFromGameLevel,
+  furnaceOptions,
+  parsePower,
+} from "./labels";
 
 describe("formatFurnace", () => {
   it("shows plain levels up to 30 and FC levels above", () => {
@@ -52,5 +58,26 @@ describe("parsePower", () => {
     expect(parsePower("lots")).toBeNull();
     expect(parsePower("-5")).toBeNull();
     expect(parsePower("12X")).toBeNull();
+  });
+});
+
+describe("furnaceFromGameLevel", () => {
+  it("keeps plain levels", () => {
+    expect(furnaceFromGameLevel(1)).toBe(1);
+    expect(furnaceFromGameLevel(30)).toBe(30);
+  });
+
+  it("maps game levels to whole FC levels", () => {
+    expect(furnaceFromGameLevel(31)).toBe(30);
+    expect(furnaceFromGameLevel(34)).toBe(30);
+    expect(furnaceFromGameLevel(35)).toBe(31);
+    expect(furnaceFromGameLevel(49)).toBe(33);
+    expect(furnaceFromGameLevel(56)).toBe(35);
+    expect(furnaceFromGameLevel(75)).toBe(39);
+    expect(furnaceFromGameLevel(80)).toBe(40);
+  });
+
+  it("stops at FC10", () => {
+    expect(furnaceFromGameLevel(95)).toBe(40);
   });
 });

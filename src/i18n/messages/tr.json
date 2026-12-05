@@ -629,6 +629,16 @@
       "editAssignments": "Atamaları düzenle",
       "noneAssigned": "Atanmış sorumluluk yok.",
       "leadersOnly": "Yalnızca R5 ve R4 şefler için gösterilir."
+    },
+    "refresh": {
+      "button": "Oyundan yenile",
+      "running": "Yenileniyor...",
+      "needsKey": "Önce sunucu ayarlarına FROSTY_KEY ekleyin.",
+      "done": "{checked} kontrol edildi. {updated} güncellendi. {missing} bulunamadı.",
+      "pending": "Hâlâ yükleniyor, birazdan tekrar deneyin: {count}.",
+      "rateLimited": "Oyun veri hizmetinin sınırına ulaşıldı. Bir dakika sonra tekrar deneyin.",
+      "rejected": "Oyun veri hizmeti anahtarı reddetti. FROSTY_KEY değerini kontrol edin.",
+      "unreachable": "Oyun veri hizmetine ulaşılamadı."
     }
   },
   "responsibilities": {

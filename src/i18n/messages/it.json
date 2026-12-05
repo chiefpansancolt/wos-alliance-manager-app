@@ -629,6 +629,16 @@
       "editAssignments": "Modifica assegnazioni",
       "noneAssigned": "Nessuna responsabilità assegnata.",
       "leadersOnly": "Mostrato solo per i capi R5 e R4."
+    },
+    "refresh": {
+      "button": "Aggiorna dal gioco",
+      "running": "Aggiornamento...",
+      "needsKey": "Aggiungi prima FROSTY_KEY alle impostazioni del server.",
+      "done": "{checked} controllati. {updated} aggiornati. {missing} non trovati.",
+      "pending": "Ancora in caricamento, riprova tra poco: {count}.",
+      "rateLimited": "Raggiunto il limite del servizio di dati del gioco. Riprova tra un minuto.",
+      "rejected": "Il servizio di dati del gioco ha rifiutato la chiave. Controlla FROSTY_KEY.",
+      "unreachable": "Impossibile raggiungere il servizio di dati del gioco."
     }
   },
   "responsibilities": {

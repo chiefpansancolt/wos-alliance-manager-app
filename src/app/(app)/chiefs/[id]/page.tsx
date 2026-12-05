@@ -15,6 +15,7 @@ import { ParticipationChip, ScopeChip } from "../../events/chips";
 import { formatUtcTimestamp } from "@/lib/formatDate";
 import { readPreferences } from "@/lib/preferencesServer";
 import { AllianceChip, RLevelChip, StatusChip } from "../chips";
+import { ChiefAvatar } from "../ChiefAvatar";
 import { ChiefResponsibilities } from "../ChiefResponsibilities";
 import { NotesSection, type NoteView } from "../NotesSection";
 
@@ -68,6 +69,7 @@ export default async function ChiefProfilePage({ params }: { params: Promise<{ i
       </TextLink>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
+          <ChiefAvatar url={chief.avatarUrl} name={chief.name} size={48} />
           <h1 className="text-[26px] leading-tight font-semibold">{chief.name}</h1>
           <AllianceChip kind={chief.alliance} />
           <RLevelChip level={chief.rLevel} />

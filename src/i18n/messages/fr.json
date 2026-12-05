@@ -629,6 +629,16 @@
       "editAssignments": "Modifier les assignations",
       "noneAssigned": "Aucune responsabilité assignée.",
       "leadersOnly": "Affiché uniquement pour les chefs R5 et R4."
+    },
+    "refresh": {
+      "button": "Actualiser depuis le jeu",
+      "running": "Actualisation...",
+      "needsKey": "Ajoutez d'abord FROSTY_KEY aux paramètres du serveur.",
+      "done": "{checked} vérifiés. {updated} mis à jour. {missing} introuvables.",
+      "pending": "Encore en chargement, réessayez dans un instant : {count}.",
+      "rateLimited": "La limite du service de données du jeu est atteinte. Réessayez dans une minute.",
+      "rejected": "Le service de données du jeu a refusé la clé. Vérifiez FROSTY_KEY.",
+      "unreachable": "Impossible de joindre le service de données du jeu."
     }
   },
   "responsibilities": {

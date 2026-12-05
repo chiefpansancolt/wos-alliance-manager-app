@@ -90,6 +90,11 @@ Viewing cookie. Furnace level is stored 1 to 40 (31 to 40 are FC1 to FC10); powe
 the database and a number in the app. Every chief action checks the signed-in user on the server.
 Notes can be changed by their author or the site admin, and that check lives in the action, not in
 the buttons. A farm account needs a main on save, but removing a main only unlinks its farms.
+"Refresh from game" (`refreshChiefsFromGame`) looks up every chief in the current Viewing scope by
+game ID in batches of 50 and updates only name, power, furnace level and avatar. The game reports a raw
+furnace level, and `furnaceFromGameLevel` turns it into a whole FC level (FC5-1 is stored as FC5). It
+stops at the first rate limit or failure and reports what it did. Avatars are `https` URLs only, and the
+hosts are allowed in the CSP in `next.config.ts`.
 
 ## Events
 
@@ -157,7 +162,8 @@ checks every language has the English keys and formats without errors.
   pages are admin only.
 - Every non-admin page must work at a phone width (about 375 to 428px). A page is not done until it
   has been checked there.
-- No game API integration. All data is entered by hand.
+- Chief data is entered by hand. The only game data source is the optional "Refresh from game" button
+  (`src/lib/gameStats`), which needs `FROSTY_KEY` and never blocks the rest of the app.
 
 ## Code style
 

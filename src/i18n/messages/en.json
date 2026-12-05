@@ -629,6 +629,16 @@
       "editAssignments": "Edit assignments",
       "noneAssigned": "No responsibilities assigned.",
       "leadersOnly": "Shown for R5 and R4 chiefs only."
+    },
+    "refresh": {
+      "button": "Refresh from game",
+      "running": "Refreshing...",
+      "needsKey": "Add FROSTY_KEY to the server settings first.",
+      "done": "Checked {checked}. Updated {updated}. Not found {missing}.",
+      "pending": "Still loading, try again shortly: {count}.",
+      "rateLimited": "The game data service limit was reached. Try again in a minute.",
+      "rejected": "The game data service rejected the key. Check FROSTY_KEY.",
+      "unreachable": "Could not reach the game data service."
     }
   },
   "responsibilities": {

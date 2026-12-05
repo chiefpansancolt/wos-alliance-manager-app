@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
               `default-src 'self'; script-src 'self' 'unsafe-inline'${
                 process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : ""
               }; ` +
-              "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; " +
+              "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gof-formal-avatar.akamaized.net https://api.whiteoutstats.com; connect-src 'self'; " +
               "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
           },
         ],

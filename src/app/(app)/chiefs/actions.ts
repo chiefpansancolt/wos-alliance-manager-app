@@ -7,6 +7,10 @@ import { z } from "zod";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { requireUser } from "@/lib/auth/guards";
 import { createChiefSchema, createNoteTextSchema } from "@/lib/chiefs/schemas";
+import { differsFromGame } from "@/lib/gameStats/changes";
+import { lookupPlayers, isGameLookupConfigured } from "@/lib/gameStats/client";
+import { getViewing } from "@/lib/viewing";
+import { listAllianceKinds } from "@/lib/chiefs/queries";
 import { isLeaderLevel } from "@/lib/responsibilities/leaders";
 import { prisma } from "@/lib/prisma";
 import { firstFieldErrors } from "@/lib/setup/schemas";
@@ -116,6 +120,70 @@ export async function removeChief(formData: FormData): Promise<void> {
     await prisma.chief.deleteMany({ where: { id: id.data } });
   }
   redirect("/chiefs");
+}
+
+export interface RefreshState extends FormState {
+  summary?: string;
+}
+
+/** Updates name, power, furnace level and avatar from the game for every chief in the current view. */
+export async function refreshChiefsFromGame(): Promise<RefreshState> {
+  await requireUser();
+  const t = await getTranslations("chiefs.refresh");
+  if (!isGameLookupConfigured()) return { error: t("needsKey") };
+
+  const hasFarmAlliance = (await listAllianceKinds()).includes("farm");
+  const viewing = await getViewing(hasFarmAlliance);
+  const chiefs = await prisma.chief.findMany({
+    where: viewing === "both" ? {} : { alliance: viewing },
+    select: {
+      id: true,
+      gameId: true,
+      name: true,
+      power: true,
+      furnaceLevel: true,
+      avatarUrl: true,
+    },
+  });
+  const lookup = await lookupPlayers(chiefs.map((chief) => chief.gameId));
+
+  const byGameId = new Map(lookup.players.map((player) => [player.gameId, player]));
+  const syncedAt = new Date();
+  let updated = 0;
+  const writes = chiefs.flatMap((chief) => {
+    const player = byGameId.get(chief.gameId);
+    if (!player) return [];
+    if (differsFromGame(chief, player)) updated += 1;
+    return [
+      prisma.chief.update({
+        where: { id: chief.id },
+        data: {
+          name: player.name,
+          power: BigInt(player.power),
+          furnaceLevel: player.furnaceLevel,
+          avatarUrl: player.avatarUrl,
+          gameSyncedAt: syncedAt,
+        },
+      }),
+    ];
+  });
+  await prisma.$transaction(writes);
+  revalidatePath("/chiefs", "layout");
+
+  const summary = [
+    t("done", {
+      checked: String(chiefs.length),
+      updated: String(updated),
+      missing: String(lookup.notFound.length),
+    }),
+    lookup.pending.length > 0 ? t("pending", { count: String(lookup.pending.length) }) : null,
+  ]
+    .filter((part) => part !== null)
+    .join(" ");
+  if (lookup.stoppedBecause) {
+    return { error: `${summary} ${t(lookup.stoppedBecause)}`.trim(), summary };
+  }
+  return { saved: true, summary };
 }
 
 export async function addNote(_prev: FormState, formData: FormData): Promise<FormState> {

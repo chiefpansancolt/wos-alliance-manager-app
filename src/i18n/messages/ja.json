@@ -629,6 +629,16 @@
       "editAssignments": "割り当てを編集",
       "noneAssigned": "割り当てられた担当はありません。",
       "leadersOnly": "R5とR4のチーフにのみ表示されます。"
+    },
+    "refresh": {
+      "button": "ゲームから更新",
+      "running": "更新中...",
+      "needsKey": "先にサーバー設定へFROSTY_KEYを追加してください。",
+      "done": "{checked}件を確認、{updated}件を更新、{missing}件が見つかりませんでした。",
+      "pending": "まだ読み込み中です。しばらくしてからもう一度お試しください: {count}件。",
+      "rateLimited": "ゲームデータサービスの上限に達しました。1分後にもう一度お試しください。",
+      "rejected": "ゲームデータサービスがキーを拒否しました。FROSTY_KEYを確認してください。",
+      "unreachable": "ゲームデータサービスに接続できませんでした。"
     }
   },
   "responsibilities": {

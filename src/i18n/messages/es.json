@@ -629,6 +629,16 @@
       "editAssignments": "Editar asignaciones",
       "noneAssigned": "Sin responsabilidades asignadas.",
       "leadersOnly": "Solo se muestra para jefes R5 y R4."
+    },
+    "refresh": {
+      "button": "Actualizar desde el juego",
+      "running": "Actualizando...",
+      "needsKey": "Añade FROSTY_KEY a los ajustes del servidor primero.",
+      "done": "Revisados {checked}. Actualizados {updated}. No encontrados {missing}.",
+      "pending": "Aún cargando, inténtalo en un momento: {count}.",
+      "rateLimited": "Se alcanzó el límite del servicio de datos del juego. Inténtalo de nuevo en un minuto.",
+      "rejected": "El servicio de datos del juego rechazó la clave. Revisa FROSTY_KEY.",
+      "unreachable": "No se pudo conectar con el servicio de datos del juego."
     }
   },
   "responsibilities": {

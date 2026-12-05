@@ -629,6 +629,16 @@
       "editAssignments": "Sửa phân công",
       "noneAssigned": "Chưa phân công nhiệm vụ nào.",
       "leadersOnly": "Chỉ hiển thị cho thủ lĩnh R5 và R4."
+    },
+    "refresh": {
+      "button": "Làm mới từ game",
+      "running": "Đang làm mới...",
+      "needsKey": "Hãy thêm FROSTY_KEY vào cài đặt máy chủ trước.",
+      "done": "Đã kiểm tra {checked}. Đã cập nhật {updated}. Không tìm thấy {missing}.",
+      "pending": "Vẫn đang tải, hãy thử lại sau ít phút: {count}.",
+      "rateLimited": "Đã chạm giới hạn của dịch vụ dữ liệu game. Hãy thử lại sau 1 phút.",
+      "rejected": "Dịch vụ dữ liệu game từ chối khóa. Hãy kiểm tra FROSTY_KEY.",
+      "unreachable": "Không thể kết nối với dịch vụ dữ liệu game."
     }
   },
   "responsibilities": {

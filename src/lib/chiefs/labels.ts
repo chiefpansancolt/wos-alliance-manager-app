@@ -14,6 +14,16 @@ export const MIN_FURNACE_LEVEL = 1;
 export const MAX_FURNACE_LEVEL = 40;
 const LAST_PLAIN_FURNACE_LEVEL = 30;
 
+/**
+ * The game reports the furnace as a raw level: 35 is FC1 and each FC step adds 5, with four
+ * sub-steps between (56 is FC5-1). The roster keeps whole FC levels only.
+ */
+export function furnaceFromGameLevel(gameLevel: number): number {
+  if (gameLevel <= LAST_PLAIN_FURNACE_LEVEL) return Math.max(MIN_FURNACE_LEVEL, gameLevel);
+  const fireCrystal = Math.floor(gameLevel / 5) - 6;
+  return Math.min(MAX_FURNACE_LEVEL, LAST_PLAIN_FURNACE_LEVEL + Math.max(0, fireCrystal));
+}
+
 /** Furnace levels run 1 to 30, then FC1 to FC10, stored as 31 to 40. */
 export function formatFurnace(level: number): string {
   return level <= LAST_PLAIN_FURNACE_LEVEL

@@ -629,6 +629,16 @@
       "editAssignments": "Zuweisungen bearbeiten",
       "noneAssigned": "Keine Zuständigkeiten zugewiesen.",
       "leadersOnly": "Nur für R5- und R4-Häuptlinge sichtbar."
+    },
+    "refresh": {
+      "button": "Aus dem Spiel aktualisieren",
+      "running": "Wird aktualisiert...",
+      "needsKey": "Füge zuerst FROSTY_KEY zu den Servereinstellungen hinzu.",
+      "done": "{checked} geprüft. {updated} aktualisiert. {missing} nicht gefunden.",
+      "pending": "Lädt noch, versuche es gleich erneut: {count}.",
+      "rateLimited": "Das Limit des Spieldatendienstes wurde erreicht. Versuche es in einer Minute erneut.",
+      "rejected": "Der Spieldatendienst hat den Schlüssel abgelehnt. Prüfe FROSTY_KEY.",
+      "unreachable": "Der Spieldatendienst ist nicht erreichbar."
     }
   },
   "responsibilities": {

@@ -177,6 +177,10 @@ model Chief {
   /// 1 to 30, then 31 to 40 for FC1 to FC10.
   furnaceLevel              Int
   power                     BigInt
+  /// Picture from the game, set by "Refresh from game". Null until then.
+  avatarUrl                 String?
+  /// When "Refresh from game" last matched this chief to a game profile.
+  gameSyncedAt              DateTime?
   region                    Region
   alliance                  AllianceKind
   accountType               AccountType

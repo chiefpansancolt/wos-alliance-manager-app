@@ -629,6 +629,16 @@
       "editAssignments": "Editar atribuições",
       "noneAssigned": "Nenhuma responsabilidade atribuída.",
       "leadersOnly": "Mostrado apenas para chefes R5 e R4."
+    },
+    "refresh": {
+      "button": "Atualizar a partir do jogo",
+      "running": "A atualizar...",
+      "needsKey": "Adicione primeiro FROSTY_KEY às definições do servidor.",
+      "done": "{checked} verificados. {updated} atualizados. {missing} não encontrados.",
+      "pending": "Ainda a carregar, tente novamente dentro de instantes: {count}.",
+      "rateLimited": "Foi atingido o limite do serviço de dados do jogo. Tente novamente dentro de um minuto.",
+      "rejected": "O serviço de dados do jogo recusou a chave. Verifique FROSTY_KEY.",
+      "unreachable": "Não foi possível aceder ao serviço de dados do jogo."
     }
   },
   "responsibilities": {

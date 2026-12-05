@@ -629,6 +629,16 @@
       "editAssignments": "Edit tugasan",
       "noneAssigned": "Tiada tanggungjawab ditugaskan.",
       "leadersOnly": "Hanya dipaparkan untuk chief R5 dan R4."
+    },
+    "refresh": {
+      "button": "Muat semula dari permainan",
+      "running": "Memuat semula...",
+      "needsKey": "Tambah FROSTY_KEY pada tetapan pelayan dahulu.",
+      "done": "{checked} disemak. {updated} dikemas kini. {missing} tidak ditemui.",
+      "pending": "Masih dimuatkan, cuba lagi sebentar lagi: {count}.",
+      "rateLimited": "Had perkhidmatan data permainan dicapai. Cuba lagi dalam seminit.",
+      "rejected": "Perkhidmatan data permainan menolak kunci. Semak FROSTY_KEY.",
+      "unreachable": "Tidak dapat mencapai perkhidmatan data permainan."
     }
   },
   "responsibilities": {

@@ -132,8 +132,9 @@ set through `DATABASE_URL`. There is no Docker image.
 
 ## Out of scope
 
-No self-service sign-up: leadership joins by invite link only. No game API integration: all data is
-entered by hand. Chiefs never sign in.
+No self-service sign-up: leadership joins by invite link only. Chief data is entered by hand; the only game data
+source is the optional "Refresh from game" button on the Chiefs page, which fills name, power, furnace
+level and avatar from the Whiteout Stats API when `FROSTY_KEY` is set. Chiefs never sign in.
 
 ## Open questions
 

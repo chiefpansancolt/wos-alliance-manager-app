@@ -11,6 +11,7 @@ import {
   ROSTER_PAGE_SIZE,
   type SearchParamsInput,
 } from "@/lib/chiefs/rosterQuery";
+import { isGameLookupConfigured } from "@/lib/gameStats/client";
 import { readPreferences } from "@/lib/preferencesServer";
 import { getViewing } from "@/lib/viewing";
 import { RosterStats } from "./RosterStats";
@@ -52,7 +53,11 @@ export default async function ChiefsPage({
         }
       />
       <RosterStats stats={stats} />
-      <RosterToolbar filters={filters} showAllianceFilter={viewing === "both" && hasFarmAlliance} />
+      <RosterToolbar
+        filters={filters}
+        showAllianceFilter={viewing === "both" && hasFarmAlliance}
+        canRefreshFromGame={isGameLookupConfigured()}
+      />
       {rows.length === 0 ? (
         <Panel className="p-8 text-center">
           <p className="font-semibold">{isFiltered ? t("emptyFiltered") : t("emptyNone")}</p>

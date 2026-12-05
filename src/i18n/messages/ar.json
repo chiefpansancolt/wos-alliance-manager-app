@@ -629,6 +629,16 @@
       "editAssignments": "تعديل التعيينات",
       "noneAssigned": "لم تُعيَّن أي مسؤوليات.",
       "leadersOnly": "يظهر لقادة R5 وR4 فقط."
+    },
+    "refresh": {
+      "button": "تحديث من اللعبة",
+      "running": "جارٍ التحديث...",
+      "needsKey": "أضف FROSTY_KEY إلى إعدادات الخادم أولًا.",
+      "done": "تم فحص {checked}. تم تحديث {updated}. لم يُعثر على {missing}.",
+      "pending": "لا يزال قيد التحميل، حاول بعد قليل: {count}.",
+      "rateLimited": "تم بلوغ حد خدمة بيانات اللعبة. حاول مرة أخرى بعد دقيقة.",
+      "rejected": "رفضت خدمة بيانات اللعبة المفتاح. تحقق من FROSTY_KEY.",
+      "unreachable": "تعذر الوصول إلى خدمة بيانات اللعبة."
     }
   },
   "responsibilities": {

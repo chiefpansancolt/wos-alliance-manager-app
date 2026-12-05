@@ -7,15 +7,18 @@ import { Button } from "@/app/_shared/ui/Button";
 import { INPUT_CLASS } from "@/app/_shared/ui/inputStyles";
 import { activeFilterCount, rosterQueryString, type RosterFilters } from "@/lib/chiefs/rosterQuery";
 import { FiltersDrawer } from "./FiltersDrawer";
+import { RefreshFromGame } from "./RefreshFromGame";
 
 const SEARCH_DEBOUNCE_MS = 350;
 
 export function RosterToolbar({
   filters,
   showAllianceFilter,
+  canRefreshFromGame,
 }: {
   filters: RosterFilters;
   showAllianceFilter: boolean;
+  canRefreshFromGame: boolean;
 }) {
   const t = useTranslations("chiefs.toolbar");
   const router = useRouter();
@@ -59,6 +62,7 @@ export function RosterToolbar({
           </span>
         )}
       </div>
+      <RefreshFromGame enabled={canRefreshFromGame} />
       <FiltersDrawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
