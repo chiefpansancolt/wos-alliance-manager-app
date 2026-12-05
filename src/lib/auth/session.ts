@@ -32,9 +32,18 @@ export async function createSession(userId: string): Promise<void> {
   const ipAddress =
     h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? h.get("x-real-ip") ?? undefined;
 
-  const dbSession = await prisma.userSession.create({ data: { userId, device, ipAddress } });
-
   const cookieSession = await getCookieSession();
+  const previousSessionId = cookieSession.sessionId;
+
+  const dbSession = await prisma.userSession.create({ data: { userId, device, ipAddress } });
+  // A new sign-in must not leave the browser's earlier session alive.
+  if (previousSessionId) {
+    await prisma.userSession.updateMany({
+      where: { id: previousSessionId },
+      data: { revoked: true },
+    });
+  }
+
   cookieSession.sessionId = dbSession.id;
   await cookieSession.save();
 

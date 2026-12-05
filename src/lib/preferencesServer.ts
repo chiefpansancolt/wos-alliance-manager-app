@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { PREFERENCE_COOKIE_OPTIONS } from "@/lib/cookieOptions";
 import { LOCALE_COOKIE, type Locale } from "@/i18n/locales";
 import {
   PREFERENCES_COOKIE,
@@ -13,19 +14,13 @@ export async function readPreferences(): Promise<Preferences> {
 }
 
 export async function writePreferencesCookie(preferences: Preferences): Promise<void> {
-  (await cookies()).set(PREFERENCES_COOKIE, serializePreferences(preferences), {
-    path: "/",
-    httpOnly: true,
-    sameSite: "lax",
-    maxAge: 60 * 60 * 24 * 365,
-  });
+  (await cookies()).set(
+    PREFERENCES_COOKIE,
+    serializePreferences(preferences),
+    PREFERENCE_COOKIE_OPTIONS,
+  );
 }
 
 export async function writeLocaleCookie(locale: Locale): Promise<void> {
-  (await cookies()).set(LOCALE_COOKIE, locale, {
-    path: "/",
-    httpOnly: true,
-    sameSite: "lax",
-    maxAge: 60 * 60 * 24 * 365,
-  });
+  (await cookies()).set(LOCALE_COOKIE, locale, PREFERENCE_COOKIE_OPTIONS);
 }

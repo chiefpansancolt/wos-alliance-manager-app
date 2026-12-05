@@ -4,3 +4,5 @@ allowBuilds:
   "@swc/core": false
   argon2: true
   prisma: true
+overrides:
+  effect: "^3.22.1"

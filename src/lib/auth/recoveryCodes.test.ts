@@ -11,7 +11,7 @@ describe("recovery codes", () => {
     const { codes, hashes } = generateRecoveryCodes();
     expect(codes).toHaveLength(10);
     expect(new Set(codes).size).toBe(10);
-    for (const code of codes) expect(code).toMatch(/^[0-9a-f]{6}-[0-9a-f]{6}$/);
+    for (const code of codes) expect(code).toMatch(/^[0-9a-f]{5}(-[0-9a-f]{5}){3}$/);
     expect(hashes).toEqual(codes.map(hashRecoveryCode));
   });
 
@@ -21,6 +21,7 @@ describe("recovery codes", () => {
   });
 
   it("tells a recovery code from an authenticator code", () => {
+    expect(looksLikeRecoveryCode("abc12-3def4-56789-abcde")).toBe(true);
     expect(looksLikeRecoveryCode("abc123-def456")).toBe(true);
     expect(looksLikeRecoveryCode("123456")).toBe(false);
     expect(looksLikeRecoveryCode("not a code")).toBe(false);

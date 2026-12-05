@@ -11,16 +11,16 @@ export function hashRecoveryCode(input: string): string {
   return createHash("sha256").update(normalizeRecoveryCode(input)).digest("hex");
 }
 
-/** Ten codes shown as two groups of six hex characters. The database keeps only their hashes. */
+/** Ten codes of 80 random bits, shown as four groups of five hex characters. The database keeps only hashes. */
 export function generateRecoveryCodes(): { codes: string[]; hashes: string[] } {
   const codes = Array.from({ length: CODE_COUNT }, () => {
-    const hex = randomBytes(6).toString("hex");
-    return `${hex.slice(0, 6)}-${hex.slice(6)}`;
+    const hex = randomBytes(10).toString("hex");
+    return hex.match(/.{5}/g)!.join("-");
   });
   return { codes, hashes: codes.map(hashRecoveryCode) };
 }
 
-/** A recovery code is 12 hex characters. A TOTP code is 6 digits. */
+/** A recovery code is 20 hex characters, or 12 for a code made before they were lengthened. A TOTP code is 6 digits. */
 export function looksLikeRecoveryCode(input: string): boolean {
-  return /^[0-9a-f]{12}$/.test(normalizeRecoveryCode(input));
+  return /^(?:[0-9a-f]{20}|[0-9a-f]{12})$/.test(normalizeRecoveryCode(input));
 }

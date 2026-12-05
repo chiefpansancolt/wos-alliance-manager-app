@@ -18,6 +18,18 @@ describe("safeNextPath", () => {
     expect(safeNextPath("javascript:alert(1)")).toBe("/");
   });
 
+  it("rejects control characters that a browser removes from a URL", () => {
+    expect(safeNextPath("/\t/evil.example")).toBe("/");
+    expect(safeNextPath("/\n/evil.example")).toBe("/");
+    expect(safeNextPath("/\r/evil.example")).toBe("/");
+    expect(safeNextPath("/\\\t/evil.example")).toBe("/");
+    expect(safeNextPath("/events/\u0000")).toBe("/");
+  });
+
+  it("still keeps an encoded path", () => {
+    expect(safeNextPath("/chiefs?q=a%20b")).toBe("/chiefs?q=a%20b");
+  });
+
   it("does not loop back to the sign-in page", () => {
     expect(safeNextPath("/login")).toBe("/");
     expect(safeNextPath("/login?next=/chiefs")).toBe("/");

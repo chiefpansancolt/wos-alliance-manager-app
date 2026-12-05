@@ -48,7 +48,7 @@ function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void 
       <p className="text-sm text-muted">{t("codesIntro")}</p>
       <ul
         dir="ltr"
-        className="m-0 grid list-none grid-cols-2 gap-2 rounded-md border border-line bg-subtle p-4 font-mono text-sm"
+        className="m-0 grid list-none grid-cols-1 gap-2 rounded-md border border-line bg-subtle p-4 font-mono text-sm sm:grid-cols-2"
       >
         {codes.map((code) => (
           <li key={code}>{code}</li>
