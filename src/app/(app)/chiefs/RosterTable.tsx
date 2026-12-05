@@ -1,8 +1,15 @@
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { timeZoneLabel } from "@/lib/timeZones";
 import { Panel } from "@/app/_shared/ui/Panel";
 import { TextLink } from "@/app/_shared/ui/Button";
 import { formatFurnace, formatPower } from "@/lib/chiefs/labels";
+import {
+  rosterQueryString,
+  sortedBy,
+  type RosterFilters,
+  type RosterSortKey,
+} from "@/lib/chiefs/rosterQuery";
 import type { NumberFormat } from "@/lib/preferences";
 import type { ChiefStatusValue, RLevelValue } from "@/lib/chiefs/labels";
 import { AllianceChip, RLevelChip, StatusChip } from "./chips";
@@ -94,22 +101,56 @@ function RosterCard({ row, numberFormat }: { row: RosterRow; numberFormat: Numbe
 }
 
 const HEADERS = [
-  "chief",
-  "chiefId",
-  "rLevel",
-  "alliance",
-  "account",
-  "furnace",
-  "power",
-  "region",
-  "status",
+  { label: "chief", sortKey: "name" },
+  { label: "chiefId", sortKey: "gameId" },
+  { label: "rLevel", sortKey: "rLevel" },
+  { label: "alliance", sortKey: "alliance" },
+  { label: "account", sortKey: "accountType" },
+  { label: "furnace", sortKey: "furnaceLevel" },
+  { label: "power", sortKey: "power" },
+  { label: "region", sortKey: null },
+  { label: "status", sortKey: "status" },
 ] as const;
+
+function SortHeader({
+  label,
+  sortKey,
+  filters,
+}: {
+  label: string;
+  sortKey: RosterSortKey;
+  filters: RosterFilters;
+}) {
+  const t = useTranslations("chiefs.table");
+  const isSorted = filters.sort === sortKey;
+  const qs = rosterQueryString(sortedBy(filters, sortKey));
+  return (
+    <th
+      scope="col"
+      aria-sort={isSorted ? (filters.dir === "asc" ? "ascending" : "descending") : undefined}
+      className="border-b-2 border-line px-3 py-2.5 text-start text-xs font-semibold text-muted"
+    >
+      <Link
+        href={qs ? `/chiefs?${qs}` : "/chiefs"}
+        aria-label={t("sortBy", { column: label })}
+        className="inline-flex items-center gap-1 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        {label}
+        <span aria-hidden="true" className={isSorted ? "text-fg" : "opacity-40"}>
+          {isSorted ? (filters.dir === "asc" ? "▲" : "▼") : "↕"}
+        </span>
+      </Link>
+    </th>
+  );
+}
 
 export function RosterTable({
   rows,
+  filters,
   numberFormat,
 }: {
   rows: RosterRow[];
+  filters: RosterFilters;
   numberFormat: NumberFormat;
 }) {
   const t = useTranslations("chiefs.table");
@@ -120,15 +161,19 @@ export function RosterTable({
         <table className="w-full min-w-[1040px] border-collapse text-sm">
           <thead>
             <tr className="bg-subtle">
-              {HEADERS.map((header) => (
-                <th
-                  key={header}
-                  scope="col"
-                  className="border-b-2 border-line px-3 py-2.5 text-start text-xs font-semibold text-muted"
-                >
-                  {t(header)}
-                </th>
-              ))}
+              {HEADERS.map(({ label, sortKey }) =>
+                sortKey ? (
+                  <SortHeader key={label} label={t(label)} sortKey={sortKey} filters={filters} />
+                ) : (
+                  <th
+                    key={label}
+                    scope="col"
+                    className="border-b-2 border-line px-3 py-2.5 text-start text-xs font-semibold text-muted"
+                  >
+                    {t(label)}
+                  </th>
+                ),
+              )}
               <th scope="col" className="border-b-2 border-line px-3 py-2.5">
                 <span className="sr-only">{t("actions")}</span>
               </th>

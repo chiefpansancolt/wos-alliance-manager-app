@@ -13,6 +13,22 @@ import { TIME_ZONES, type TimeZoneId } from "@/lib/timeZones";
 
 export const ROSTER_PAGE_SIZE = 25;
 
+const ROSTER_SORT_KEYS = [
+  "name",
+  "gameId",
+  "rLevel",
+  "alliance",
+  "accountType",
+  "furnaceLevel",
+  "power",
+  "status",
+] as const;
+export type RosterSortKey = (typeof ROSTER_SORT_KEYS)[number];
+type SortDirection = "asc" | "desc";
+
+const DEFAULT_SORT: RosterSortKey = "name";
+const DEFAULT_DIRECTION: SortDirection = "asc";
+
 type AllianceValue = "main" | "farm";
 const ALLIANCES: readonly AllianceValue[] = ["main", "farm"];
 
@@ -27,6 +43,8 @@ export interface RosterFilters {
   furnaceTo?: number;
   powerMin?: number;
   powerMax?: number;
+  sort: RosterSortKey;
+  dir: SortDirection;
   page: number;
 }
 
@@ -54,6 +72,10 @@ function power(value: string | string[] | undefined): number | undefined {
   return parsePower(first(value)) ?? undefined;
 }
 
+function sortKey(value: string | string[] | undefined): RosterSortKey {
+  return ROSTER_SORT_KEYS.find((key) => key === first(value)) ?? DEFAULT_SORT;
+}
+
 export function parseRosterQuery(params: SearchParamsInput): RosterFilters {
   const page = Number(first(params.page));
   return {
@@ -67,6 +89,8 @@ export function parseRosterQuery(params: SearchParamsInput): RosterFilters {
     furnaceTo: furnaceLevel(params.furnaceTo),
     powerMin: power(params.powerMin),
     powerMax: power(params.powerMax),
+    sort: sortKey(params.sort),
+    dir: first(params.dir) === "desc" ? "desc" : DEFAULT_DIRECTION,
     page: Number.isInteger(page) && page > 0 ? page : 1,
   };
 }
@@ -105,6 +129,19 @@ export function rosterQueryString(filters: Partial<RosterFilters>): string {
   if (filters.furnaceTo !== undefined) params.set("furnaceTo", String(filters.furnaceTo));
   if (filters.powerMin !== undefined) params.set("powerMin", String(filters.powerMin));
   if (filters.powerMax !== undefined) params.set("powerMax", String(filters.powerMax));
+  const isDefaultSort =
+    (filters.sort ?? DEFAULT_SORT) === DEFAULT_SORT &&
+    (filters.dir ?? DEFAULT_DIRECTION) === DEFAULT_DIRECTION;
+  if (!isDefaultSort) {
+    params.set("sort", filters.sort ?? DEFAULT_SORT);
+    params.set("dir", filters.dir ?? DEFAULT_DIRECTION);
+  }
   if (filters.page && filters.page > 1) params.set("page", String(filters.page));
   return params.toString();
+}
+
+/** Clicking the sorted column flips its direction; any other column starts ascending. */
+export function sortedBy(filters: RosterFilters, key: RosterSortKey): RosterFilters {
+  const flip = filters.sort === key && filters.dir === "asc";
+  return { ...filters, sort: key, dir: flip ? "desc" : "asc", page: 1 };
 }

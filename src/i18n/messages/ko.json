@@ -524,6 +524,7 @@
       "actions": "작업",
       "edit": "수정",
       "editAria": "{name} 수정",
+      "sortBy": "{column} 기준으로 정렬",
       "mainLabel": "메인:",
       "unlinked": "연결 안 됨"
     },

@@ -33,6 +33,11 @@ function rosterWhere(filters: RosterFilters, viewing: Viewing): Prisma.ChiefWher
   };
 }
 
+function rosterOrderBy({ sort, dir }: RosterFilters): Prisma.ChiefOrderByWithRelationInput[] {
+  const primary: Prisma.ChiefOrderByWithRelationInput = { [sort]: dir };
+  return sort === "name" ? [primary, { id: "asc" }] : [primary, { name: "asc" }, { id: "asc" }];
+}
+
 export async function listRoster(filters: RosterFilters, viewing: Viewing) {
   const where = rosterWhere(filters, viewing);
   const scope: Prisma.ChiefWhereInput = viewing === "both" ? {} : { alliance: viewing };
@@ -49,7 +54,7 @@ export async function listRoster(filters: RosterFilters, viewing: Viewing) {
   const page = Math.min(filters.page, pageCount);
   const chiefs = await prisma.chief.findMany({
     where,
-    orderBy: [{ name: "asc" }, { id: "asc" }],
+    orderBy: rosterOrderBy(filters),
     skip: (page - 1) * ROSTER_PAGE_SIZE,
     take: ROSTER_PAGE_SIZE,
     include: { mainChief: { select: { id: true, name: true } } },

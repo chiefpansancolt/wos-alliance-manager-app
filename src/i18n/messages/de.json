@@ -524,6 +524,7 @@
       "actions": "Aktionen",
       "edit": "Bearbeiten",
       "editAria": "{name} bearbeiten",
+      "sortBy": "Nach {column} sortieren",
       "mainLabel": "Haupt:",
       "unlinked": "Nicht verknüpft"
     },

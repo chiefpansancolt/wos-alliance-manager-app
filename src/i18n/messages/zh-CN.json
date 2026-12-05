@@ -524,6 +524,7 @@
       "actions": "操作",
       "edit": "编辑",
       "editAria": "编辑 {name}",
+      "sortBy": "按{column}排序",
       "mainLabel": "主号：",
       "unlinked": "未关联"
     },

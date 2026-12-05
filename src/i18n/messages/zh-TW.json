@@ -524,6 +524,7 @@
       "actions": "操作",
       "edit": "編輯",
       "editAria": "編輯 {name}",
+      "sortBy": "依{column}排序",
       "mainLabel": "主帳：",
       "unlinked": "未連結"
     },

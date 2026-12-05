@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeFilterCount, parseRosterQuery, rosterQueryString } from "./rosterQuery";
+import { activeFilterCount, parseRosterQuery, rosterQueryString, sortedBy } from "./rosterQuery";
 
 describe("parseRosterQuery", () => {
   it("returns empty filters and page 1 for no params", () => {
@@ -35,6 +35,28 @@ describe("parseRosterQuery", () => {
     expect(parseRosterQuery({ page: "3" }).page).toBe(3);
   });
 
+  it("sorts by name ascending when no sort is given", () => {
+    const filters = parseRosterQuery({});
+    expect(filters.sort).toBe("name");
+    expect(filters.dir).toBe("asc");
+  });
+
+  it("reads a known sort column and direction", () => {
+    const filters = parseRosterQuery({ sort: "power", dir: "desc" });
+    expect(filters.sort).toBe("power");
+    expect(filters.dir).toBe("desc");
+  });
+
+  it("ignores an unknown sort column or direction", () => {
+    const filters = parseRosterQuery({ sort: "region", dir: "sideways" });
+    expect(filters.sort).toBe("name");
+    expect(filters.dir).toBe("asc");
+  });
+
+  it("does not count the sort as a filter", () => {
+    expect(activeFilterCount(parseRosterQuery({ sort: "power", dir: "desc" }))).toBe(0);
+  });
+
   it("counts a range as one filter", () => {
     const filters = parseRosterQuery({
       r: "R5",
@@ -60,8 +82,32 @@ describe("rosterQueryString", () => {
     expect(parseRosterQuery(params)).toEqual(filters);
   });
 
+  it("keeps a non-default sort in the URL and leaves out the default", () => {
+    const sorted = parseRosterQuery({ sort: "furnaceLevel", dir: "desc" });
+    expect(rosterQueryString(sorted)).toBe("sort=furnaceLevel&dir=desc");
+    expect(rosterQueryString(parseRosterQuery({ sort: "name", dir: "asc" }))).toBe("");
+  });
+
   it("leaves out empty filters and page 1", () => {
     expect(rosterQueryString(parseRosterQuery({}))).toBe("");
     expect(rosterQueryString({ q: "a", page: 1 })).toBe("q=a");
+  });
+});
+
+describe("sortedBy", () => {
+  it("starts a new column ascending and returns to page 1", () => {
+    const next = sortedBy(parseRosterQuery({ sort: "power", dir: "desc", page: "3" }), "status");
+    expect(next).toMatchObject({ sort: "status", dir: "asc", page: 1 });
+  });
+
+  it("flips the direction of the sorted column", () => {
+    const asc = parseRosterQuery({ sort: "power", dir: "asc" });
+    expect(sortedBy(asc, "power").dir).toBe("desc");
+    expect(sortedBy(sortedBy(asc, "power"), "power").dir).toBe("asc");
+  });
+
+  it("keeps the filters", () => {
+    const filters = parseRosterQuery({ r: "R5", q: "ab" });
+    expect(sortedBy(filters, "power")).toMatchObject({ rLevel: ["R5"], q: "ab" });
   });
 });

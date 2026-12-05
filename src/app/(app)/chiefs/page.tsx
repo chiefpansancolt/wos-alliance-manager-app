@@ -80,7 +80,7 @@ export default async function ChiefsPage({
         </Panel>
       ) : (
         <>
-          <RosterTable rows={rows} numberFormat={numberFormat} />
+          <RosterTable rows={rows} filters={filters} numberFormat={numberFormat} />
           <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
             <span>
               {t("showing", {

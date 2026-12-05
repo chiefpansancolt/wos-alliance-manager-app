@@ -524,6 +524,7 @@
       "actions": "İşlemler",
       "edit": "Düzenle",
       "editAria": "{name} düzenle",
+      "sortBy": "{column} sütununa göre sırala",
       "mainLabel": "Ana:",
       "unlinked": "Bağlı değil"
     },

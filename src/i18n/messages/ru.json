@@ -524,6 +524,7 @@
       "actions": "Действия",
       "edit": "Изменить",
       "editAria": "Изменить: {name}",
+      "sortBy": "Сортировать по: {column}",
       "mainLabel": "Основной:",
       "unlinked": "Не привязан"
     },

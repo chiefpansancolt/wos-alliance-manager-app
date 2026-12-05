@@ -134,7 +134,7 @@ function FiltersForm({
   const [powerMax, setPowerMax] = useState(String(filters.powerMax ?? ""));
 
   function go(next: Partial<RosterFilters>) {
-    const qs = rosterQueryString({ q: filters.q, ...next });
+    const qs = rosterQueryString({ q: filters.q, sort: filters.sort, dir: filters.dir, ...next });
     router.push(qs ? `/chiefs?${qs}` : "/chiefs");
     onClose();
   }
