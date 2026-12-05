@@ -29,9 +29,9 @@ export function RosterSort({ filters }: { filters: RosterFilters }) {
           onChange={(event) => go({ sort: event.target.value as RosterSortKey, dir: "asc" })}
           className={INPUT_CLASS}
         >
-          {SORTABLE_COLUMNS.map(({ label, sortKey }) => (
+          {SORTABLE_COLUMNS.map(({ messageKey, sortKey }) => (
             <option key={sortKey} value={sortKey}>
-              {t(label)}
+              {t(messageKey)}
             </option>
           ))}
         </select>

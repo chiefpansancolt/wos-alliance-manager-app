@@ -1,17 +1,17 @@
 import type { RosterSortKey } from "@/lib/chiefs/rosterQuery";
 
 export const ROSTER_COLUMNS = [
-  { label: "chief", sortKey: "name" },
-  { label: "chiefId", sortKey: "gameId" },
-  { label: "rLevel", sortKey: "rLevel" },
-  { label: "alliance", sortKey: "alliance" },
-  { label: "account", sortKey: "accountType" },
-  { label: "furnace", sortKey: "furnaceLevel" },
-  { label: "power", sortKey: "power" },
-  { label: "region", sortKey: null },
-  { label: "status", sortKey: "status" },
-] as const satisfies readonly { label: string; sortKey: RosterSortKey | null }[];
+  { messageKey: "chief", sortKey: "name" },
+  { messageKey: "chiefId", sortKey: "gameId" },
+  { messageKey: "rLevel", sortKey: "rLevel" },
+  { messageKey: "alliance", sortKey: "alliance" },
+  { messageKey: "account", sortKey: "accountType" },
+  { messageKey: "furnace", sortKey: "furnaceLevel" },
+  { messageKey: "power", sortKey: "power" },
+  { messageKey: "region", sortKey: null },
+  { messageKey: "status", sortKey: "status" },
+] as const satisfies readonly { messageKey: string; sortKey: RosterSortKey | null }[];
 
-export const SORTABLE_COLUMNS = ROSTER_COLUMNS.flatMap(({ label, sortKey }) =>
-  sortKey ? [{ label, sortKey }] : [],
+export const SORTABLE_COLUMNS = ROSTER_COLUMNS.flatMap(({ messageKey, sortKey }) =>
+  sortKey ? [{ messageKey, sortKey }] : [],
 );

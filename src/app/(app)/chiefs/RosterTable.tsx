@@ -151,16 +151,21 @@ export function RosterTable({
         <table className="w-full min-w-[1040px] border-collapse text-sm">
           <thead>
             <tr className="bg-subtle">
-              {ROSTER_COLUMNS.map(({ label, sortKey }) =>
+              {ROSTER_COLUMNS.map(({ messageKey, sortKey }) =>
                 sortKey ? (
-                  <SortHeader key={label} label={t(label)} sortKey={sortKey} filters={filters} />
+                  <SortHeader
+                    key={messageKey}
+                    label={t(messageKey)}
+                    sortKey={sortKey}
+                    filters={filters}
+                  />
                 ) : (
                   <th
-                    key={label}
+                    key={messageKey}
                     scope="col"
                     className="border-b-2 border-line px-3 py-2.5 text-start text-xs font-semibold text-muted"
                   >
-                    {t(label)}
+                    {t(messageKey)}
                   </th>
                 ),
               )}
