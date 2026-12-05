@@ -19,7 +19,8 @@
       "responsibilities": "担当",
       "settings": "同盟と設定",
       "leadership": "幹部のアクセス",
-      "email": "メール"
+      "email": "メール",
+      "messages": "メッセージ"
     },
     "adminOnlyHeading": "管理者専用",
     "mainNavigation": "メイン",
@@ -73,7 +74,9 @@
       "fromName": "送信者名",
       "chiefName": "チーフ名",
       "eventName": "イベント名",
-      "name": "名前"
+      "name": "名前",
+      "title": "タイトル",
+      "message": "メッセージ"
     },
     "atMost": "{max}文字以内",
     "atLeast": "{min}文字以上",
@@ -792,7 +795,8 @@
     "account": "アカウント設定",
     "leadership": "幹部のアクセス",
     "events": "イベント",
-    "assign": "チーフを割り当て"
+    "assign": "チーフを割り当て",
+    "messages": "定型メッセージ"
   },
   "login": {
     "title": "ログイン",
@@ -843,5 +847,33 @@
     "description": "招待はSMTP経由で、あなた自身のメールボックスから送信されます。",
     "formTitle": "メール（あなたのメールボックス）",
     "saved": "メール設定を保存しました。"
+  },
+  "messages": {
+    "title": "定型メッセージ",
+    "description": "勧誘の投稿やイベントのリマインダーなど、よく送るメッセージです。カードからそのままコピーできます。",
+    "add": "+ メッセージを追加",
+    "emptyTitle": "定型メッセージはまだありません。",
+    "emptyBody": "勧誘の投稿やイベントのリマインダーなど、最初の1件を追加しましょう。",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "copyFailed": "コピーできませんでした。手動でコピーしてください。",
+    "copyAria": "{title}をコピー",
+    "editAria": "{title}を編集",
+    "dialog": {
+      "addTitle": "定型メッセージを追加",
+      "editTitle": "定型メッセージを編集",
+      "titleLabel": "タイトル",
+      "titlePlaceholder": "例: 勧誘の投稿",
+      "bodyLabel": "メッセージ",
+      "bodyHint": "{max}文字以内。"
+    },
+    "delete": {
+      "title": "{title}を削除しますか？",
+      "body": "すべてのリーダーからこのメッセージが削除されます。この操作は元に戻せません。"
+    },
+    "errors": {
+      "gone": "このメッセージはもう存在しません。"
+    },
+    "counter": "{count} / {max}"
   }
 }

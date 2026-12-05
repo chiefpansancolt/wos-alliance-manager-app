@@ -49,6 +49,8 @@ rating, or both. No row means unassigned and not rated. It is deleted with the e
 is deleted with either side. Only chiefs rated R5 or R4 can be assigned; the server checks this on every
 save, and lowering a chief below R4 removes their assignments.
 
+`StockMessage` is a title and a body of at most 250 characters, shared by every leader.
+
 `PasswordResetToken` holds the SHA-256 hash of a one-time reset link, its owner, and its expiry. There is at
 most one per leader, and the link itself exists only in the email.
 

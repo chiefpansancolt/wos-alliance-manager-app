@@ -19,7 +19,8 @@
       "responsibilities": "Nhiệm vụ",
       "settings": "Liên minh và cài đặt",
       "leadership": "Quyền truy cập của ban lãnh đạo",
-      "email": "Email"
+      "email": "Email",
+      "messages": "Tin nhắn"
     },
     "adminOnlyHeading": "CHỈ DÀNH CHO QUẢN TRỊ VIÊN",
     "mainNavigation": "Chính",
@@ -73,7 +74,9 @@
       "fromName": "Tên người gửi",
       "chiefName": "Tên thủ lĩnh",
       "eventName": "Tên sự kiện",
-      "name": "Tên"
+      "name": "Tên",
+      "title": "Tiêu đề",
+      "message": "Tin nhắn"
     },
     "atMost": "Tối đa {max} ký tự",
     "atLeast": "Tối thiểu {min} ký tự",
@@ -792,7 +795,8 @@
     "account": "Cài đặt tài khoản",
     "leadership": "Quyền truy cập của ban lãnh đạo",
     "events": "Sự kiện",
-    "assign": "Phân công thủ lĩnh"
+    "assign": "Phân công thủ lĩnh",
+    "messages": "Tin nhắn soạn sẵn"
   },
   "login": {
     "title": "Đăng nhập",
@@ -843,5 +847,33 @@
     "description": "Lời mời được gửi từ hộp thư của chính bạn qua SMTP.",
     "formTitle": "Email (hộp thư của bạn)",
     "saved": "Đã lưu cài đặt email."
+  },
+  "messages": {
+    "title": "Tin nhắn soạn sẵn",
+    "description": "Các tin nhắn bạn hay gửi, như bài tuyển người hoặc nhắc sự kiện. Sao chép bất kỳ tin nào ngay từ thẻ của nó.",
+    "add": "+ Thêm tin nhắn",
+    "emptyTitle": "Chưa có tin nhắn soạn sẵn nào.",
+    "emptyBody": "Hãy thêm tin đầu tiên, chẳng hạn bài tuyển người hoặc lời nhắc sự kiện.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyFailed": "Không thể sao chép. Hãy sao chép thủ công.",
+    "copyAria": "Sao chép {title}",
+    "editAria": "Sửa {title}",
+    "dialog": {
+      "addTitle": "Thêm tin nhắn soạn sẵn",
+      "editTitle": "Sửa tin nhắn soạn sẵn",
+      "titleLabel": "Tiêu đề",
+      "titlePlaceholder": "ví dụ: Bài tuyển người",
+      "bodyLabel": "Tin nhắn",
+      "bodyHint": "Tối đa {max} ký tự."
+    },
+    "delete": {
+      "title": "Xóa {title}?",
+      "body": "Việc này xóa tin nhắn khỏi mọi thủ lĩnh. Không thể hoàn tác thao tác này."
+    },
+    "errors": {
+      "gone": "Tin nhắn này không còn tồn tại."
+    },
+    "counter": "{count} / {max}"
   }
 }

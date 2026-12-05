@@ -19,7 +19,8 @@
       "responsibilities": "Zuständigkeiten",
       "settings": "Allianzen & Einstellungen",
       "leadership": "Zugang der Führung",
-      "email": "E-Mail"
+      "email": "E-Mail",
+      "messages": "Nachrichten"
     },
     "adminOnlyHeading": "NUR FÜR ADMINS",
     "mainNavigation": "Haupt",
@@ -73,7 +74,9 @@
       "fromName": "Absendername",
       "chiefName": "Häuptlingsname",
       "eventName": "Eventname",
-      "name": "Name"
+      "name": "Name",
+      "title": "Titel",
+      "message": "Nachricht"
     },
     "atMost": "Höchstens {max} Zeichen",
     "atLeast": "Mindestens {min} Zeichen",
@@ -792,7 +795,8 @@
     "account": "Kontoeinstellungen",
     "leadership": "Zugang der Führung",
     "events": "Events",
-    "assign": "Häuptlinge zuweisen"
+    "assign": "Häuptlinge zuweisen",
+    "messages": "Vorlagen-Nachrichten"
   },
   "login": {
     "title": "Anmelden",
@@ -843,5 +847,33 @@
     "description": "Einladungen werden über SMTP von deinem eigenen Postfach gesendet.",
     "formTitle": "E-Mail (dein Postfach)",
     "saved": "E-Mail-Einstellungen gespeichert."
+  },
+  "messages": {
+    "title": "Vorlagen-Nachrichten",
+    "description": "Nachrichten, die du oft sendest, etwa Rekrutierungsaufrufe oder Event-Erinnerungen. Kopiere sie direkt von der Karte.",
+    "add": "+ Nachricht hinzufügen",
+    "emptyTitle": "Noch keine Vorlagen-Nachrichten.",
+    "emptyBody": "Füge die erste hinzu, zum Beispiel einen Rekrutierungsaufruf oder eine Event-Erinnerung.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Kopieren nicht möglich. Kopiere sie von Hand.",
+    "copyAria": "{title} kopieren",
+    "editAria": "{title} bearbeiten",
+    "dialog": {
+      "addTitle": "Vorlagen-Nachricht hinzufügen",
+      "editTitle": "Vorlagen-Nachricht bearbeiten",
+      "titleLabel": "Titel",
+      "titlePlaceholder": "z. B. Rekrutierungsaufruf",
+      "bodyLabel": "Nachricht",
+      "bodyHint": "Höchstens {max} Zeichen."
+    },
+    "delete": {
+      "title": "{title} löschen?",
+      "body": "Das entfernt die Nachricht für alle Leiter. Das lässt sich nicht rückgängig machen."
+    },
+    "errors": {
+      "gone": "Diese Nachricht existiert nicht mehr."
+    },
+    "counter": "{count} / {max}"
   }
 }

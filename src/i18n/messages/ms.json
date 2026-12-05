@@ -19,7 +19,8 @@
       "responsibilities": "Tanggungjawab",
       "settings": "Alliance & tetapan",
       "leadership": "Akses pimpinan",
-      "email": "E-mel"
+      "email": "E-mel",
+      "messages": "Mesej"
     },
     "adminOnlyHeading": "UNTUK PENTADBIR SAHAJA",
     "mainNavigation": "Utama",
@@ -73,7 +74,9 @@
       "fromName": "Nama penghantar",
       "chiefName": "Nama chief",
       "eventName": "Nama acara",
-      "name": "Nama"
+      "name": "Nama",
+      "title": "Tajuk",
+      "message": "Mesej"
     },
     "atMost": "Maksimum {max} aksara",
     "atLeast": "Minimum {min} aksara",
@@ -792,7 +795,8 @@
     "account": "Tetapan akaun",
     "leadership": "Akses pimpinan",
     "events": "Acara",
-    "assign": "Tugaskan chief"
+    "assign": "Tugaskan chief",
+    "messages": "Mesej sedia ada"
   },
   "login": {
     "title": "Log masuk",
@@ -843,5 +847,33 @@
     "description": "Jemputan dihantar melalui SMTP daripada peti mel anda sendiri.",
     "formTitle": "E-mel (peti mel anda)",
     "saved": "Tetapan e-mel disimpan."
+  },
+  "messages": {
+    "title": "Mesej sedia ada",
+    "description": "Mesej yang anda hantar kerap, seperti hebahan pengambilan atau peringatan acara. Salin mana-mana terus daripada kadnya.",
+    "add": "+ Tambah mesej",
+    "emptyTitle": "Belum ada mesej sedia ada.",
+    "emptyBody": "Tambah yang pertama, contohnya hebahan pengambilan atau peringatan acara.",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "copyFailed": "Tidak dapat menyalin. Salin secara manual.",
+    "copyAria": "Salin {title}",
+    "editAria": "Edit {title}",
+    "dialog": {
+      "addTitle": "Tambah mesej sedia ada",
+      "editTitle": "Edit mesej sedia ada",
+      "titleLabel": "Tajuk",
+      "titlePlaceholder": "cth. Hebahan pengambilan",
+      "bodyLabel": "Mesej",
+      "bodyHint": "Maksimum {max} aksara."
+    },
+    "delete": {
+      "title": "Padam {title}?",
+      "body": "Ini mengalih keluar mesej daripada setiap pemimpin. Tindakan ini tidak boleh dibuat asal."
+    },
+    "errors": {
+      "gone": "Mesej ini sudah tidak wujud."
+    },
+    "counter": "{count} / {max}"
   }
 }

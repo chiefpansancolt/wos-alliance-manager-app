@@ -114,6 +114,13 @@ dialogs on one page, and the chief profile can also set a chief's assignments. O
 hold a responsibility: `validLeaderIds` drops any other id the form sends, and `updateChief` clears a
 demoted chief's assignments. Reuse `LEADER_LEVELS` instead of repeating the R levels.
 
+## Stock messages
+
+Code lives in `src/app/(app)/messages` and `src/lib/messages`. A stock message is a title and a body that
+leaders copy into the game. Any signed-in leader can add, edit, and delete them. The body is capped at
+`STOCK_MESSAGE_MAX_LENGTH` (250, a working figure because the game does not publish one) and the title at 60. Lengths count characters, not UTF-16 units, so an emoji is one character, and `normalizeLineBreaks`
+turns the `\r\n` a browser submits into `\n` before counting. Change the cap in `limits.ts` only.
+
 ## Leadership access
 
 Code lives in `src/app/(app)/admin`, `src/app/invite/[token]`, and `src/lib/invites`. Invite tokens are

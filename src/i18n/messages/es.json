@@ -19,7 +19,8 @@
       "responsibilities": "Responsabilidades",
       "settings": "Alianzas y ajustes",
       "leadership": "Acceso de la directiva",
-      "email": "Correo"
+      "email": "Correo",
+      "messages": "Mensajes"
     },
     "adminOnlyHeading": "SOLO ADMINISTRADOR",
     "mainNavigation": "Principal",
@@ -73,7 +74,9 @@
       "fromName": "Nombre del remitente",
       "chiefName": "Nombre del jefe",
       "eventName": "Nombre del evento",
-      "name": "Nombre"
+      "name": "Nombre",
+      "title": "Título",
+      "message": "Mensaje"
     },
     "atMost": "Máximo {max} caracteres",
     "atLeast": "Mínimo {min} caracteres",
@@ -792,7 +795,8 @@
     "account": "Ajustes de la cuenta",
     "leadership": "Acceso de la directiva",
     "events": "Eventos",
-    "assign": "Asignar jefes"
+    "assign": "Asignar jefes",
+    "messages": "Mensajes predefinidos"
   },
   "login": {
     "title": "Iniciar sesión",
@@ -843,5 +847,33 @@
     "description": "Las invitaciones salen desde tu propio buzón por SMTP.",
     "formTitle": "Correo (tu buzón)",
     "saved": "Ajustes de correo guardados."
+  },
+  "messages": {
+    "title": "Mensajes predefinidos",
+    "description": "Mensajes que envías a menudo, como anuncios de reclutamiento o recordatorios de eventos. Copia cualquiera directamente desde su tarjeta.",
+    "add": "+ Añadir mensaje",
+    "emptyTitle": "Aún no hay mensajes predefinidos.",
+    "emptyBody": "Añade el primero, por ejemplo un anuncio de reclutamiento o un recordatorio de evento.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. Cópialo a mano.",
+    "copyAria": "Copiar {title}",
+    "editAria": "Editar {title}",
+    "dialog": {
+      "addTitle": "Añadir mensaje predefinido",
+      "editTitle": "Editar mensaje predefinido",
+      "titleLabel": "Título",
+      "titlePlaceholder": "p. ej. Anuncio de reclutamiento",
+      "bodyLabel": "Mensaje",
+      "bodyHint": "Máximo {max} caracteres."
+    },
+    "delete": {
+      "title": "¿Eliminar {title}?",
+      "body": "Esto elimina el mensaje para todos los líderes. Esta acción no se puede deshacer."
+    },
+    "errors": {
+      "gone": "Este mensaje ya no existe."
+    },
+    "counter": "{count} / {max}"
   }
 }

@@ -19,7 +19,8 @@
       "responsibilities": "담당 업무",
       "settings": "연맹 및 설정",
       "leadership": "임원 접근 권한",
-      "email": "이메일"
+      "email": "이메일",
+      "messages": "메시지"
     },
     "adminOnlyHeading": "관리자 전용",
     "mainNavigation": "메인",
@@ -73,7 +74,9 @@
       "fromName": "보내는 사람 이름",
       "chiefName": "영주 이름",
       "eventName": "이벤트 이름",
-      "name": "이름"
+      "name": "이름",
+      "title": "제목",
+      "message": "메시지"
     },
     "atMost": "최대 {max}자",
     "atLeast": "최소 {min}자",
@@ -792,7 +795,8 @@
     "account": "계정 설정",
     "leadership": "임원 접근 권한",
     "events": "이벤트",
-    "assign": "영주 배정"
+    "assign": "영주 배정",
+    "messages": "상용구 메시지"
   },
   "login": {
     "title": "로그인",
@@ -843,5 +847,33 @@
     "description": "초대는 SMTP를 통해 본인의 메일함에서 발송됩니다.",
     "formTitle": "이메일 (내 메일함)",
     "saved": "이메일 설정을 저장했습니다."
+  },
+  "messages": {
+    "title": "상용구 메시지",
+    "description": "모집 공지나 이벤트 알림처럼 자주 보내는 메시지입니다. 카드에서 바로 복사할 수 있습니다.",
+    "add": "+ 메시지 추가",
+    "emptyTitle": "아직 상용구 메시지가 없습니다.",
+    "emptyBody": "모집 공지나 이벤트 알림 같은 첫 메시지를 추가해 보세요.",
+    "copy": "복사",
+    "copied": "복사됨",
+    "copyFailed": "복사할 수 없습니다. 직접 복사하세요.",
+    "copyAria": "{title} 복사",
+    "editAria": "{title} 수정",
+    "dialog": {
+      "addTitle": "상용구 메시지 추가",
+      "editTitle": "상용구 메시지 수정",
+      "titleLabel": "제목",
+      "titlePlaceholder": "예: 모집 공지",
+      "bodyLabel": "메시지",
+      "bodyHint": "최대 {max}자."
+    },
+    "delete": {
+      "title": "{title}을(를) 삭제할까요?",
+      "body": "모든 리더에게서 이 메시지가 제거됩니다. 이 작업은 되돌릴 수 없습니다."
+    },
+    "errors": {
+      "gone": "이 메시지는 더 이상 존재하지 않습니다."
+    },
+    "counter": "{count} / {max}"
   }
 }

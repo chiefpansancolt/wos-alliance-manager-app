@@ -19,7 +19,8 @@
       "responsibilities": "Tanggung jawab",
       "settings": "Aliansi & pengaturan",
       "leadership": "Akses pimpinan",
-      "email": "Email"
+      "email": "Email",
+      "messages": "Pesan"
     },
     "adminOnlyHeading": "KHUSUS ADMIN",
     "mainNavigation": "Utama",
@@ -73,7 +74,9 @@
       "fromName": "Nama pengirim",
       "chiefName": "Nama chief",
       "eventName": "Nama event",
-      "name": "Nama"
+      "name": "Nama",
+      "title": "Judul",
+      "message": "Pesan"
     },
     "atMost": "Maksimal {max} karakter",
     "atLeast": "Minimal {min} karakter",
@@ -792,7 +795,8 @@
     "account": "Pengaturan akun",
     "leadership": "Akses pimpinan",
     "events": "Event",
-    "assign": "Tugaskan chief"
+    "assign": "Tugaskan chief",
+    "messages": "Pesan siap pakai"
   },
   "login": {
     "title": "Masuk",
@@ -843,5 +847,33 @@
     "description": "Undangan dikirim lewat SMTP dari kotak surat Anda sendiri.",
     "formTitle": "Email (kotak surat Anda)",
     "saved": "Pengaturan email tersimpan."
+  },
+  "messages": {
+    "title": "Pesan siap pakai",
+    "description": "Pesan yang sering Anda kirim, seperti pengumuman perekrutan atau pengingat event. Salin langsung dari kartunya.",
+    "add": "+ Tambah pesan",
+    "emptyTitle": "Belum ada pesan siap pakai.",
+    "emptyBody": "Tambahkan yang pertama, misalnya pengumuman perekrutan atau pengingat event.",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "copyFailed": "Tidak dapat menyalin. Salin secara manual.",
+    "copyAria": "Salin {title}",
+    "editAria": "Ubah {title}",
+    "dialog": {
+      "addTitle": "Tambah pesan siap pakai",
+      "editTitle": "Ubah pesan siap pakai",
+      "titleLabel": "Judul",
+      "titlePlaceholder": "mis. Pengumuman perekrutan",
+      "bodyLabel": "Pesan",
+      "bodyHint": "Maksimal {max} karakter."
+    },
+    "delete": {
+      "title": "Hapus {title}?",
+      "body": "Ini menghapus pesan dari setiap pemimpin. Tindakan ini tidak dapat dibatalkan."
+    },
+    "errors": {
+      "gone": "Pesan ini sudah tidak ada."
+    },
+    "counter": "{count} / {max}"
   }
 }

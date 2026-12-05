@@ -10,6 +10,7 @@ type PageTitleKey =
   | "editChief"
   | "addChief"
   | "responsibilities"
+  | "messages"
   | "settings"
   | "email"
   | "account"

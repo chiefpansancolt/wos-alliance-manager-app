@@ -40,6 +40,8 @@ board if you want a different look.
 | 9     | Responsibilities              | `/responsibilities`           |
 | 9b    | Edit responsibility modal     | dialog on `/responsibilities` |
 | 9c    | Delete responsibility confirm | dialog on `/responsibilities` |
+| 11    | Stock messages                | `/messages`                   |
+| 11b   | Add or edit stock message     | dialog on `/messages`         |
 | 10    | Account settings              | `/account`                    |
 | 10b   | Set up two-factor             | dialog on `/account`          |
 
@@ -54,7 +56,7 @@ board if you want a different look.
 ## Shell
 
 The app shell is a left sidebar on desktop with the logo, a Viewing switch (Both, Main, Farm), the
-leadership nav (Chiefs, Events, Responsibilities, Alliances and settings), an admin-only group
+leadership nav (Chiefs, Events, Responsibilities, Messages, Alliances and settings), an admin-only group
 (Leadership access, Email), and an account block with sign out at the bottom. Every non-admin page
 must also work at phone width, so the shell needs a compact mobile variant.
 

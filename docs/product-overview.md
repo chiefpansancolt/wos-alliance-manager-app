@@ -69,6 +69,13 @@ The wireframes do not show how to fix or remove an event, so the breakdown page 
 dialog (name, scope, and times) and a Delete event button. Removing a time unassigns the chiefs linked
 to it. Narrowing the scope removes assignments for chiefs outside it.
 
+## Stock messages
+
+A stock message is a reusable text leadership sends in the game, such as a recruiting post or an event
+reminder. It has a title that says what it is for and a body capped at 250 characters, a working figure
+because the game does not publish its limit. The page shows each message as a card with the full text, a
+Copy button, and an Edit button. Any signed-in leader can add, edit, and delete them.
+
 ## Responsibilities
 
 A responsibility is a named leadership duty with a description and one or more assigned leaders, such

@@ -65,7 +65,9 @@ const isClassList = (text) =>
     .trim()
     .split(/\s+/)
     .every((token) => /[-:[\]/]/.test(token) && token === token.toLowerCase());
-const hasWords = (text) => /[A-Za-z]{2,}/.test(text) && !isClassList(text);
+const isSortDirection = (text) => text === "asc" || text === "desc";
+const hasWords = (text) =>
+  /[A-Za-z]{2,}/.test(text) && !isClassList(text) && !isSortDirection(text);
 
 const files = [];
 const walk = (path) => {

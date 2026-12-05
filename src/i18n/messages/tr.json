@@ -19,7 +19,8 @@
       "responsibilities": "Sorumluluklar",
       "settings": "İttifaklar ve ayarlar",
       "leadership": "Yönetim erişimi",
-      "email": "E-posta"
+      "email": "E-posta",
+      "messages": "Mesajlar"
     },
     "adminOnlyHeading": "YALNIZCA YÖNETİCİ",
     "mainNavigation": "Ana",
@@ -73,7 +74,9 @@
       "fromName": "Gönderen adı",
       "chiefName": "Şef adı",
       "eventName": "Etkinlik adı",
-      "name": "Ad"
+      "name": "Ad",
+      "title": "Başlık",
+      "message": "Mesaj"
     },
     "atMost": "En fazla {max} karakter",
     "atLeast": "En az {min} karakter",
@@ -792,7 +795,8 @@
     "account": "Hesap ayarları",
     "leadership": "Yönetim erişimi",
     "events": "Etkinlikler",
-    "assign": "Şef ata"
+    "assign": "Şef ata",
+    "messages": "Hazır mesajlar"
   },
   "login": {
     "title": "Giriş yap",
@@ -843,5 +847,33 @@
     "description": "Davetler SMTP ile kendi posta kutunuzdan gönderilir.",
     "formTitle": "E-posta (posta kutunuz)",
     "saved": "E-posta ayarları kaydedildi."
+  },
+  "messages": {
+    "title": "Hazır mesajlar",
+    "description": "Sık gönderdiğiniz mesajlar, örneğin işe alım duyuruları veya etkinlik hatırlatmaları. Herhangi birini doğrudan kartından kopyalayın.",
+    "add": "+ Mesaj ekle",
+    "emptyTitle": "Henüz hazır mesaj yok.",
+    "emptyBody": "İlkini ekleyin, örneğin bir işe alım duyurusu veya etkinlik hatırlatması.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı. Elle kopyalayın.",
+    "copyAria": "{title} kopyala",
+    "editAria": "{title} düzenle",
+    "dialog": {
+      "addTitle": "Hazır mesaj ekle",
+      "editTitle": "Hazır mesajı düzenle",
+      "titleLabel": "Başlık",
+      "titlePlaceholder": "ör. İşe alım duyurusu",
+      "bodyLabel": "Mesaj",
+      "bodyHint": "En fazla {max} karakter."
+    },
+    "delete": {
+      "title": "{title} silinsin mi?",
+      "body": "Bu işlem mesajı tüm liderlerden kaldırır. Bu işlem geri alınamaz."
+    },
+    "errors": {
+      "gone": "Bu mesaj artık yok."
+    },
+    "counter": "{count} / {max}"
   }
 }

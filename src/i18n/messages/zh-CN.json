@@ -19,7 +19,8 @@
       "responsibilities": "职责",
       "settings": "联盟与设置",
       "leadership": "管理层权限",
-      "email": "邮箱"
+      "email": "邮箱",
+      "messages": "消息"
     },
     "adminOnlyHeading": "仅限管理员",
     "mainNavigation": "主要",
@@ -73,7 +74,9 @@
       "fromName": "发件人名称",
       "chiefName": "领主名称",
       "eventName": "活动名称",
-      "name": "名称"
+      "name": "名称",
+      "title": "标题",
+      "message": "消息"
     },
     "atMost": "最多 {max} 个字符",
     "atLeast": "至少 {min} 个字符",
@@ -792,7 +795,8 @@
     "account": "账号设置",
     "leadership": "管理层权限",
     "events": "活动",
-    "assign": "分配领主"
+    "assign": "分配领主",
+    "messages": "常用消息"
   },
   "login": {
     "title": "登录",
@@ -843,5 +847,33 @@
     "description": "邀请会通过 SMTP 从你自己的邮箱发出。",
     "formTitle": "邮箱（你的邮箱账号）",
     "saved": "邮箱设置已保存。"
+  },
+  "messages": {
+    "title": "常用消息",
+    "description": "你经常发送的消息，例如招募公告或活动提醒。可直接从卡片上复制。",
+    "add": "+ 添加消息",
+    "emptyTitle": "还没有常用消息。",
+    "emptyBody": "添加第一条，例如招募公告或活动提醒。",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFailed": "无法复制。请手动复制。",
+    "copyAria": "复制 {title}",
+    "editAria": "编辑 {title}",
+    "dialog": {
+      "addTitle": "添加常用消息",
+      "editTitle": "编辑常用消息",
+      "titleLabel": "标题",
+      "titlePlaceholder": "例如 招募公告",
+      "bodyLabel": "消息",
+      "bodyHint": "最多 {max} 个字符。"
+    },
+    "delete": {
+      "title": "删除 {title}？",
+      "body": "这会为所有盟主移除该消息。此操作无法撤销。"
+    },
+    "errors": {
+      "gone": "此消息已不存在。"
+    },
+    "counter": "{count} / {max}"
   }
 }

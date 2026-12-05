@@ -19,7 +19,8 @@
       "responsibilities": "Responsabilidades",
       "settings": "Alianças e definições",
       "leadership": "Acesso da liderança",
-      "email": "E-mail"
+      "email": "E-mail",
+      "messages": "Mensagens"
     },
     "adminOnlyHeading": "APENAS ADMINISTRADORES",
     "mainNavigation": "Principal",
@@ -73,7 +74,9 @@
       "fromName": "Nome do remetente",
       "chiefName": "Nome do chefe",
       "eventName": "Nome do evento",
-      "name": "Nome"
+      "name": "Nome",
+      "title": "Título",
+      "message": "Mensagem"
     },
     "atMost": "No máximo {max} carateres",
     "atLeast": "No mínimo {min} carateres",
@@ -792,7 +795,8 @@
     "account": "Definições da conta",
     "leadership": "Acesso da liderança",
     "events": "Eventos",
-    "assign": "Atribuir chefes"
+    "assign": "Atribuir chefes",
+    "messages": "Mensagens predefinidas"
   },
   "login": {
     "title": "Iniciar sessão",
@@ -843,5 +847,33 @@
     "description": "Os convites saem da sua própria caixa de correio por SMTP.",
     "formTitle": "E-mail (a sua caixa de correio)",
     "saved": "Definições de e-mail guardadas."
+  },
+  "messages": {
+    "title": "Mensagens predefinidas",
+    "description": "Mensagens que envia com frequência, como anúncios de recrutamento ou lembretes de eventos. Copie qualquer uma diretamente do cartão.",
+    "add": "+ Adicionar mensagem",
+    "emptyTitle": "Ainda não há mensagens predefinidas.",
+    "emptyBody": "Adicione a primeira, como um anúncio de recrutamento ou um lembrete de evento.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "Não foi possível copiar. Copie à mão.",
+    "copyAria": "Copiar {title}",
+    "editAria": "Editar {title}",
+    "dialog": {
+      "addTitle": "Adicionar mensagem predefinida",
+      "editTitle": "Editar mensagem predefinida",
+      "titleLabel": "Título",
+      "titlePlaceholder": "p. ex. Anúncio de recrutamento",
+      "bodyLabel": "Mensagem",
+      "bodyHint": "No máximo {max} carateres."
+    },
+    "delete": {
+      "title": "Eliminar {title}?",
+      "body": "Isto remove a mensagem para todos os líderes. Isto não pode ser anulado."
+    },
+    "errors": {
+      "gone": "Esta mensagem já não existe."
+    },
+    "counter": "{count} / {max}"
   }
 }

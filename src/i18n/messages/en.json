@@ -19,7 +19,8 @@
       "responsibilities": "Responsibilities",
       "settings": "Alliances & settings",
       "leadership": "Leadership access",
-      "email": "Email"
+      "email": "Email",
+      "messages": "Messages"
     },
     "adminOnlyHeading": "ADMIN ONLY",
     "mainNavigation": "Main",
@@ -73,7 +74,9 @@
       "fromName": "From name",
       "chiefName": "Chief name",
       "eventName": "Event name",
-      "name": "Name"
+      "name": "Name",
+      "title": "Title",
+      "message": "Message"
     },
     "atMost": "At most {max} characters",
     "atLeast": "At least {min} characters",
@@ -792,7 +795,8 @@
     "account": "Account settings",
     "leadership": "Leadership access",
     "events": "Events",
-    "assign": "Assign chiefs"
+    "assign": "Assign chiefs",
+    "messages": "Stock messages"
   },
   "login": {
     "title": "Sign in",
@@ -843,5 +847,33 @@
     "description": "Invites go out from your own mailbox over SMTP.",
     "formTitle": "Email (your mailbox)",
     "saved": "Email settings saved."
+  },
+  "messages": {
+    "title": "Stock messages",
+    "description": "Messages you send often, like recruiting posts or event reminders. Copy any of them straight from its card.",
+    "add": "+ Add message",
+    "emptyTitle": "No stock messages yet.",
+    "emptyBody": "Add your first one, such as a recruiting post or an event reminder.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Copy it by hand.",
+    "copyAria": "Copy {title}",
+    "editAria": "Edit {title}",
+    "counter": "{count} / {max}",
+    "dialog": {
+      "addTitle": "Add stock message",
+      "editTitle": "Edit stock message",
+      "titleLabel": "Title",
+      "titlePlaceholder": "e.g. Recruiting post",
+      "bodyLabel": "Message",
+      "bodyHint": "Up to {max} characters."
+    },
+    "delete": {
+      "title": "Delete {title}?",
+      "body": "This removes the message for every leader. This cannot be undone."
+    },
+    "errors": {
+      "gone": "This message no longer exists."
+    }
   }
 }

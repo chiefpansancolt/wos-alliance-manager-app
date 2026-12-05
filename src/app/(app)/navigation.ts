@@ -1,4 +1,5 @@
-type NavItemId = "chiefs" | "events" | "responsibilities" | "settings" | "leadership" | "email";
+type NavItemId =
+  "chiefs" | "events" | "responsibilities" | "messages" | "settings" | "leadership" | "email";
 
 interface NavItem {
   id: NavItemId;
@@ -14,6 +15,7 @@ const LEADERSHIP_ITEMS: NavItem[] = [
   { id: "chiefs", href: "/chiefs" },
   { id: "events", href: "/events" },
   { id: "responsibilities", href: "/responsibilities" },
+  { id: "messages", href: "/messages" },
   { id: "settings", href: "/settings" },
 ];
 

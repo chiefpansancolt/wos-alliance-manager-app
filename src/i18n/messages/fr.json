@@ -19,7 +19,8 @@
       "responsibilities": "Responsabilités",
       "settings": "Alliances et paramètres",
       "leadership": "Accès de la direction",
-      "email": "E-mail"
+      "email": "E-mail",
+      "messages": "Messages"
     },
     "adminOnlyHeading": "ADMINISTRATEUR UNIQUEMENT",
     "mainNavigation": "Principale",
@@ -73,7 +74,9 @@
       "fromName": "Nom de l'expéditeur",
       "chiefName": "Nom du chef",
       "eventName": "Nom de l'événement",
-      "name": "Nom"
+      "name": "Nom",
+      "title": "Titre",
+      "message": "Message"
     },
     "atMost": "{max} caractères au maximum",
     "atLeast": "{min} caractères au minimum",
@@ -792,7 +795,8 @@
     "account": "Paramètres du compte",
     "leadership": "Accès de la direction",
     "events": "Événements",
-    "assign": "Assigner des chefs"
+    "assign": "Assigner des chefs",
+    "messages": "Messages prédéfinis"
   },
   "login": {
     "title": "Se connecter",
@@ -843,5 +847,33 @@
     "description": "Les invitations partent de votre propre boîte mail via SMTP.",
     "formTitle": "E-mail (votre boîte mail)",
     "saved": "Paramètres d'e-mail enregistrés."
+  },
+  "messages": {
+    "title": "Messages prédéfinis",
+    "description": "Les messages que vous envoyez souvent, comme les annonces de recrutement ou les rappels d'événements. Copiez-les directement depuis leur carte.",
+    "add": "+ Ajouter un message",
+    "emptyTitle": "Aucun message prédéfini pour l'instant.",
+    "emptyBody": "Ajoutez le premier, par exemple une annonce de recrutement ou un rappel d'événement.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Impossible de copier. Copiez-le à la main.",
+    "copyAria": "Copier {title}",
+    "editAria": "Modifier {title}",
+    "dialog": {
+      "addTitle": "Ajouter un message prédéfini",
+      "editTitle": "Modifier le message prédéfini",
+      "titleLabel": "Titre",
+      "titlePlaceholder": "p. ex. Annonce de recrutement",
+      "bodyLabel": "Message",
+      "bodyHint": "{max} caractères au maximum."
+    },
+    "delete": {
+      "title": "Supprimer {title} ?",
+      "body": "Ce message sera supprimé pour tous les responsables. Cette action est irréversible."
+    },
+    "errors": {
+      "gone": "Ce message n'existe plus."
+    },
+    "counter": "{count} / {max}"
   }
 }
