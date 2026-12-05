@@ -72,8 +72,8 @@ to it. Narrowing the scope removes assignments for chiefs outside it.
 ## Stock messages
 
 A stock message is a reusable text leadership sends in the game, such as a recruiting post or an event
-reminder. It has a title that says what it is for and a body capped at 250 characters, a working figure
-because the game does not publish its limit. The page shows each message as a card with the full text, a
+reminder. It has a title that says what it is for and a body capped at 500 characters. The game does not
+publish its own limit. The page shows each message as a card with the full text, a
 Copy button, and an Edit button. Any signed-in leader can add, edit, and delete them.
 
 ## Responsibilities

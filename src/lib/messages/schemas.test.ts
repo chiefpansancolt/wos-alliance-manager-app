@@ -29,9 +29,9 @@ describe("stock message schema", () => {
   });
 
   it("counts a submitted line break once", () => {
-    const body = `${"a".repeat(124)}\r\n${"b".repeat(125)}`;
+    const body = `${"a".repeat(249)}\r\n${"b".repeat(250)}`;
     const result = schema.parse({ title: "x", body });
-    expect(result.body).toBe(`${"a".repeat(124)}\n${"b".repeat(125)}`);
+    expect(result.body).toBe(`${"a".repeat(249)}\n${"b".repeat(250)}`);
     expect(characterCount(result.body)).toBe(STOCK_MESSAGE_MAX_LENGTH);
   });
 
@@ -45,6 +45,6 @@ describe("clipToCharacters", () => {
   it("leaves short text alone and cuts long text at a character boundary", () => {
     expect(clipToCharacters("hello", 10)).toBe("hello");
     expect(clipToCharacters("😀😀😀", 2)).toBe("😀😀");
-    expect(characterCount(clipToCharacters("a".repeat(300), 250))).toBe(250);
+    expect(characterCount(clipToCharacters("a".repeat(600), 500))).toBe(500);
   });
 });

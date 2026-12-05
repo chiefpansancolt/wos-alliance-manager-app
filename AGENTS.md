@@ -121,7 +121,7 @@ demoted chief's assignments. Reuse `LEADER_LEVELS` instead of repeating the R le
 
 Code lives in `src/app/(app)/messages` and `src/lib/messages`. A stock message is a title and a body that
 leaders copy into the game. Any signed-in leader can add, edit, and delete them. The body is capped at
-`STOCK_MESSAGE_MAX_LENGTH` (250, a working figure because the game does not publish one) and the title at 60. Lengths count characters, not UTF-16 units, so an emoji is one character, and `normalizeLineBreaks`
+`STOCK_MESSAGE_MAX_LENGTH` (500; the game does not publish its own limit) and the title at 60. Lengths count characters, not UTF-16 units, so an emoji is one character, and `normalizeLineBreaks`
 turns the `\r\n` a browser submits into `\n` before counting. Change the cap in `limits.ts` only.
 
 ## Leadership access

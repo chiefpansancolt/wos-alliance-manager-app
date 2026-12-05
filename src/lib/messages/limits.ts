@@ -1,5 +1,5 @@
-/** The longest message the game lets a player send. This is a working figure, not a published one. */
-export const STOCK_MESSAGE_MAX_LENGTH = 250;
+/** The longest stock message body a leader can save. The game does not publish its own limit. */
+export const STOCK_MESSAGE_MAX_LENGTH = 500;
 
 export const STOCK_MESSAGE_TITLE_MAX_LENGTH = 60;
 
