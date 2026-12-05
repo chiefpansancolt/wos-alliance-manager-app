@@ -14,10 +14,12 @@ const SEARCH_DEBOUNCE_MS = 350;
 export function RosterToolbar({
   filters,
   showAllianceFilter,
+  isSiteAdmin,
   canRefreshFromGame,
 }: {
   filters: RosterFilters;
   showAllianceFilter: boolean;
+  isSiteAdmin: boolean;
   canRefreshFromGame: boolean;
 }) {
   const t = useTranslations("chiefs.toolbar");
@@ -62,7 +64,7 @@ export function RosterToolbar({
           </span>
         )}
       </div>
-      <RefreshFromGame enabled={canRefreshFromGame} />
+      {isSiteAdmin && <RefreshFromGame enabled={canRefreshFromGame} />}
       <FiltersDrawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}

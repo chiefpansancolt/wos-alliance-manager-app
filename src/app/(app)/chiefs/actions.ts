@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import type { FormState } from "@/app/_shared/forms/formState";
-import { requireUser } from "@/lib/auth/guards";
+import { requireSiteAdmin, requireUser } from "@/lib/auth/guards";
 import { createChiefSchema, createNoteTextSchema } from "@/lib/chiefs/schemas";
 import { differsFromGame } from "@/lib/gameStats/changes";
 import { lookupPlayers, isGameLookupConfigured } from "@/lib/gameStats/client";
@@ -128,7 +128,7 @@ export interface RefreshState extends FormState {
 
 /** Updates name, power, furnace level and avatar from the game for every chief in the current view. */
 export async function refreshChiefsFromGame(): Promise<RefreshState> {
-  await requireUser();
+  await requireSiteAdmin();
   const t = await getTranslations("chiefs.refresh");
   if (!isGameLookupConfigured()) return { error: t("needsKey") };
 

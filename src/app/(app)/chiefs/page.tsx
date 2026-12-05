@@ -3,6 +3,7 @@ import { PageHeader } from "@/app/_shared/PageHeader";
 import { LinkButton } from "@/app/_shared/ui/Button";
 import { Panel } from "@/app/_shared/ui/Panel";
 import { pageTitle } from "@/i18n/metadata";
+import { requireUser } from "@/lib/auth/guards";
 import { listAllianceKinds, listRoster } from "@/lib/chiefs/queries";
 import {
   activeFilterCount,
@@ -28,6 +29,7 @@ export default async function ChiefsPage({
   searchParams: Promise<SearchParamsInput>;
 }) {
   const t = await getTranslations("chiefs");
+  const user = await requireUser();
   const filters = parseRosterQuery(await searchParams);
   const hasFarmAlliance = (await listAllianceKinds()).includes("farm");
   const viewing = await getViewing(hasFarmAlliance);
@@ -56,6 +58,7 @@ export default async function ChiefsPage({
       <RosterToolbar
         filters={filters}
         showAllianceFilter={viewing === "both" && hasFarmAlliance}
+        isSiteAdmin={user.isSiteAdmin}
         canRefreshFromGame={isGameLookupConfigured()}
       />
       {rows.length === 0 ? (
