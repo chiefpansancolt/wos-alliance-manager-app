@@ -737,8 +737,7 @@
     "copy": {
       "button": "Liste der Nicht-Zugewiesenen kopieren",
       "copied": "{count, plural, one {{amount} Name kopiert} other {{amount} Namen kopiert}}",
-      "failed": "Kopieren nicht möglich. Dein Browser hat den Zugriff auf die Zwischenablage blockiert.",
-      "everyoneAssigned": "Alle sind zugewiesen"
+      "failed": "Kopieren nicht möglich. Dein Browser hat den Zugriff auf die Zwischenablage blockiert."
     },
     "detail": {
       "fallbackTitle": "Event",

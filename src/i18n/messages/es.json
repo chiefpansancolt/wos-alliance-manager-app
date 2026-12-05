@@ -737,8 +737,7 @@
     "copy": {
       "button": "Copiar lista de sin asignar",
       "copied": "Copiado: {count, plural, one {{amount} nombre} other {{amount} nombres}}",
-      "failed": "No se pudo copiar. Tu navegador bloqueó el acceso al portapapeles.",
-      "everyoneAssigned": "Todos están asignados"
+      "failed": "No se pudo copiar. Tu navegador bloqueó el acceso al portapapeles."
     },
     "detail": {
       "fallbackTitle": "Evento",

@@ -737,8 +737,7 @@
     "copy": {
       "button": "Copy unassigned list",
       "copied": "Copied {count, plural, one {{amount} name} other {{amount} names}}",
-      "failed": "Could not copy. Your browser blocked clipboard access.",
-      "everyoneAssigned": "Everyone is assigned"
+      "failed": "Could not copy. Your browser blocked clipboard access."
     },
     "detail": {
       "fallbackTitle": "Event",

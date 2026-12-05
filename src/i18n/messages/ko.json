@@ -737,8 +737,7 @@
     "copy": {
       "button": "미배정 목록 복사",
       "copied": "{count, plural, other {이름 {amount}개를 복사했습니다}}",
-      "failed": "복사할 수 없습니다. 브라우저가 클립보드 접근을 차단했습니다.",
-      "everyoneAssigned": "모두 배정되었습니다"
+      "failed": "복사할 수 없습니다. 브라우저가 클립보드 접근을 차단했습니다."
     },
     "detail": {
       "fallbackTitle": "이벤트",

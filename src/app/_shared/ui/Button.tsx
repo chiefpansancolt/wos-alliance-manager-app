@@ -4,7 +4,7 @@ import clsx from "clsx";
 export type ButtonVariant = "primary" | "outline" | "danger" | "text" | "textDanger";
 
 const BASE =
-  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border px-[18px] text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-[18px] text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: "border-primary bg-primary text-on-primary hover:brightness-95",
@@ -14,10 +14,22 @@ const VARIANTS: Record<ButtonVariant, string> = {
   textDanger: "border-transparent px-3 text-danger hover:bg-subtle",
 };
 
-const DISABLED = "pointer-events-none cursor-not-allowed opacity-50";
+const DISABLED = "cursor-not-allowed opacity-50";
+
+/** A disabled button keeps its colors but must not react to the pointer. */
+const withoutHover = (classes: string) =>
+  classes
+    .split(" ")
+    .filter((name) => !name.startsWith("hover:"))
+    .join(" ");
 
 function buttonClass(variant: ButtonVariant, className?: string, disabled?: boolean) {
-  return clsx(BASE, VARIANTS[variant], disabled && DISABLED, className);
+  return clsx(
+    BASE,
+    disabled ? withoutHover(VARIANTS[variant]) : VARIANTS[variant],
+    disabled ? DISABLED : "cursor-pointer",
+    className,
+  );
 }
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant };

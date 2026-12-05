@@ -737,8 +737,7 @@
     "copy": {
       "button": "Copiar lista de sem atribuição",
       "copied": "{count, plural, one {{amount} nome copiado} other {{amount} nomes copiados}}",
-      "failed": "Não foi possível copiar. Seu navegador bloqueou o acesso à área de transferência.",
-      "everyoneAssigned": "Todos estão atribuídos"
+      "failed": "Não foi possível copiar. Seu navegador bloqueou o acesso à área de transferência."
     },
     "detail": {
       "fallbackTitle": "Evento",

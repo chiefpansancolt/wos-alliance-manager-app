@@ -737,8 +737,7 @@
     "copy": {
       "button": "未割り当てのリストをコピー",
       "copied": "{count, plural, other {{amount}件の名前をコピーしました}}",
-      "failed": "コピーできませんでした。ブラウザーがクリップボードへのアクセスをブロックしました。",
-      "everyoneAssigned": "全員が割り当て済みです"
+      "failed": "コピーできませんでした。ブラウザーがクリップボードへのアクセスをブロックしました。"
     },
     "detail": {
       "fallbackTitle": "イベント",

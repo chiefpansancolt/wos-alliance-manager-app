@@ -737,8 +737,7 @@
     "copy": {
       "button": "Copier la liste des non assignés",
       "copied": "{count, plural, one {{amount} nom copié} other {{amount} noms copiés}}",
-      "failed": "Impossible de copier. Votre navigateur a bloqué l'accès au presse-papiers.",
-      "everyoneAssigned": "Tout le monde est assigné"
+      "failed": "Impossible de copier. Votre navigateur a bloqué l'accès au presse-papiers."
     },
     "detail": {
       "fallbackTitle": "Événement",

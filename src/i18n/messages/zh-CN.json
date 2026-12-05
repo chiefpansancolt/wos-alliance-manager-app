@@ -737,8 +737,7 @@
     "copy": {
       "button": "复制未分配名单",
       "copied": "{count, plural, other {已复制 {amount} 个名字}}",
-      "failed": "无法复制。你的浏览器阻止了剪贴板访问。",
-      "everyoneAssigned": "所有人都已分配"
+      "failed": "无法复制。你的浏览器阻止了剪贴板访问。"
     },
     "detail": {
       "fallbackTitle": "活动",

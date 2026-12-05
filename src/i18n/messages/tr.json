@@ -737,8 +737,7 @@
     "copy": {
       "button": "Atanmamışlar listesini kopyala",
       "copied": "{count, plural, one {{amount} ad kopyalandı} other {{amount} ad kopyalandı}}",
-      "failed": "Kopyalanamadı. Tarayıcınız panoya erişimi engelledi.",
-      "everyoneAssigned": "Herkes atandı"
+      "failed": "Kopyalanamadı. Tarayıcınız panoya erişimi engelledi."
     },
     "detail": {
       "fallbackTitle": "Etkinlik",

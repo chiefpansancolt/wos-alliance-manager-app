@@ -737,8 +737,7 @@
     "copy": {
       "button": "نسخ قائمة غير المعيّنين",
       "copied": "{count, plural, one {تم نسخ اسم واحد} two {تم نسخ اسمين} few {تم نسخ {amount} أسماء} many {تم نسخ {amount} اسمًا} other {تم نسخ {amount} اسم}}",
-      "failed": "تعذر النسخ. حجب المتصفح الوصول إلى الحافظة.",
-      "everyoneAssigned": "الجميع معيّنون"
+      "failed": "تعذر النسخ. حجب المتصفح الوصول إلى الحافظة."
     },
     "detail": {
       "fallbackTitle": "الفعالية",

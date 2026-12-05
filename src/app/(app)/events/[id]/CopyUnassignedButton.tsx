@@ -23,7 +23,7 @@ export function CopyUnassignedButton({ names }: { names: string[] }) {
         {t("button")}
       </Button>
       <span role="status" className="self-center text-xs text-muted">
-        {message ?? (names.length === 0 ? t("everyoneAssigned") : "")}
+        {message}
       </span>
     </>
   );

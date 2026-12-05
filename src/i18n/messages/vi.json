@@ -737,8 +737,7 @@
     "copy": {
       "button": "Sao chép danh sách chưa phân công",
       "copied": "{count, plural, other {Đã sao chép {amount} tên}}",
-      "failed": "Không thể sao chép. Trình duyệt đã chặn quyền truy cập bảng nhớ tạm.",
-      "everyoneAssigned": "Mọi người đều đã được phân công"
+      "failed": "Không thể sao chép. Trình duyệt đã chặn quyền truy cập bảng nhớ tạm."
     },
     "detail": {
       "fallbackTitle": "Sự kiện",

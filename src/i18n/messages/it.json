@@ -737,8 +737,7 @@
     "copy": {
       "button": "Copia l'elenco dei non assegnati",
       "copied": "{count, plural, one {Copiato {amount} nome} other {Copiati {amount} nomi}}",
-      "failed": "Impossibile copiare. Il browser ha bloccato l'accesso agli appunti.",
-      "everyoneAssigned": "Tutti sono assegnati"
+      "failed": "Impossibile copiare. Il browser ha bloccato l'accesso agli appunti."
     },
     "detail": {
       "fallbackTitle": "Evento",

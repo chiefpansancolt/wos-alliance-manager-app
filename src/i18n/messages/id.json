@@ -737,8 +737,7 @@
     "copy": {
       "button": "Salin daftar yang belum ditugaskan",
       "copied": "{count, plural, other {{amount} nama disalin}}",
-      "failed": "Tidak dapat menyalin. Peramban Anda memblokir akses papan klip.",
-      "everyoneAssigned": "Semua sudah ditugaskan"
+      "failed": "Tidak dapat menyalin. Peramban Anda memblokir akses papan klip."
     },
     "detail": {
       "fallbackTitle": "Event",

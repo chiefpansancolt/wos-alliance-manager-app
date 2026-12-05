@@ -737,8 +737,7 @@
     "copy": {
       "button": "Salin senarai yang belum ditugaskan",
       "copied": "{count, plural, other {{amount} nama disalin}}",
-      "failed": "Tidak dapat menyalin. Pelayar anda menyekat akses papan keratan.",
-      "everyoneAssigned": "Semua sudah ditugaskan"
+      "failed": "Tidak dapat menyalin. Pelayar anda menyekat akses papan keratan."
     },
     "detail": {
       "fallbackTitle": "Acara",
