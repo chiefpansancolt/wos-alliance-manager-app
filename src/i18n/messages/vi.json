@@ -643,6 +643,27 @@
       "rateLimited": "Đã chạm giới hạn của dịch vụ dữ liệu game. Hãy thử lại sau 1 phút.",
       "rejected": "Dịch vụ dữ liệu game từ chối khóa. Hãy kiểm tra FROSTY_KEY.",
       "unreachable": "Không thể kết nối với dịch vụ dữ liệu game."
+    },
+    "import": {
+      "title": "Nhập thủ lĩnh",
+      "description": "Thêm nhiều thủ lĩnh cùng lúc. Thủ lĩnh mới bắt đầu ở R3 với giá trị tạm. Sau đó hãy chạy “Làm mới từ game” để điền tên, sức mạnh và cấp lò.",
+      "openButton": "Nhập thủ lĩnh",
+      "textLabel": "Thủ lĩnh",
+      "textHelp": "Mỗi dòng một thủ lĩnh theo dạng tên,ID. Có thể dán từ bảng tính. Dòng tiêu đề sẽ được bỏ qua. ID thủ lĩnh đã có trong danh sách sẽ không bao giờ được thêm hai lần.",
+      "check": "Kiểm tra",
+      "import": "Nhập",
+      "fixLines": "Sẽ không nhập gì cho đến khi mọi dòng hợp lệ:",
+      "problem": {
+        "format": "Dòng {line}: dùng dạng tên,ID",
+        "name": "Dòng {line}: tên phải dài từ 1 đến 40 ký tự",
+        "id": "Dòng {line}: ID phải gồm 1 đến 12 chữ số"
+      },
+      "nothingToImport": "Hãy dán ít nhất một thủ lĩnh.",
+      "ready": "Sẵn sàng nhập: {count}.",
+      "imported": "Đã nhập: {count}.",
+      "onRoster": "Đã có trong danh sách, bỏ qua: {count}.",
+      "repeated": "Lặp lại trong nội dung đã dán, bỏ qua: {count}.",
+      "nextStep": "Quản trị viên trang có thể chạy “Làm mới từ game” để điền tên, sức mạnh và cấp lò."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Quyền truy cập của ban lãnh đạo",
     "events": "Sự kiện",
     "assign": "Phân công thủ lĩnh",
-    "messages": "Tin nhắn soạn sẵn"
+    "messages": "Tin nhắn soạn sẵn",
+    "importChiefs": "Nhập thủ lĩnh"
   },
   "login": {
     "title": "Đăng nhập",

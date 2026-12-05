@@ -643,6 +643,27 @@
       "rateLimited": "Had perkhidmatan data permainan dicapai. Cuba lagi dalam seminit.",
       "rejected": "Perkhidmatan data permainan menolak kunci. Semak FROSTY_KEY.",
       "unreachable": "Tidak dapat mencapai perkhidmatan data permainan."
+    },
+    "import": {
+      "title": "Import chief",
+      "description": "Tambah ramai chief sekaligus. Chief baharu bermula sebagai R3 dengan nilai sementara. Selepas itu jalankan “Muat semula dari permainan” untuk mengisi nama, kuasa dan tahap relau.",
+      "openButton": "Import chief",
+      "textLabel": "Chief",
+      "textHelp": "Satu chief setiap baris dalam format nama,ID. Menampal daripada hamparan boleh dilakukan. Baris pengepala dilangkau. ID chief yang sudah ada dalam senarai tidak akan ditambah dua kali.",
+      "check": "Semak",
+      "import": "Import",
+      "fixLines": "Tiada apa yang diimport sehingga setiap baris sah:",
+      "problem": {
+        "format": "Baris {line}: gunakan format nama,ID",
+        "name": "Baris {line}: nama mesti 1 hingga 40 aksara",
+        "id": "Baris {line}: ID mesti 1 hingga 12 digit"
+      },
+      "nothingToImport": "Tampal sekurang-kurangnya seorang chief.",
+      "ready": "Sedia untuk diimport: {count}.",
+      "imported": "Diimport: {count}.",
+      "onRoster": "Sudah ada dalam senarai, dilangkau: {count}.",
+      "repeated": "Berulang dalam teks yang ditampal, diabaikan: {count}.",
+      "nextStep": "Pentadbir tapak boleh menjalankan “Muat semula dari permainan” untuk mengisi nama, kuasa dan tahap relau."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Akses pimpinan",
     "events": "Acara",
     "assign": "Tugaskan chief",
-    "messages": "Mesej sedia ada"
+    "messages": "Mesej sedia ada",
+    "importChiefs": "Import chief"
   },
   "login": {
     "title": "Log masuk",

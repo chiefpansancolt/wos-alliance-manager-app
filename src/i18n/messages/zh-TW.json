@@ -643,6 +643,27 @@
       "rateLimited": "已達到遊戲資料服務的限制。請 1 分鐘後再試。",
       "rejected": "遊戲資料服務拒絕了該金鑰。請檢查 FROSTY_KEY。",
       "unreachable": "無法連線到遊戲資料服務。"
+    },
+    "import": {
+      "title": "匯入領主",
+      "description": "一次新增多位領主。新領主預設為 R3，並帶有預留數值。之後執行「從遊戲重新整理」來補齊名稱、戰力和熔爐等級。",
+      "openButton": "匯入領主",
+      "textLabel": "領主",
+      "textHelp": "每行一位領主，格式為 名稱,ID。可以從試算表貼上。標題列會被略過。名單中已有的領主 ID 不會重複新增。",
+      "check": "檢查",
+      "import": "匯入",
+      "fixLines": "所有行都有效之前不會匯入任何內容：",
+      "problem": {
+        "format": "第 {line} 行：請使用 名稱,ID 格式",
+        "name": "第 {line} 行：名稱長度必須為 1 到 40 個字元",
+        "id": "第 {line} 行：ID 必須是 1 到 12 位數字"
+      },
+      "nothingToImport": "請至少貼上一位領主。",
+      "ready": "可匯入：{count}。",
+      "imported": "已匯入：{count}。",
+      "onRoster": "名單中已存在，已略過：{count}。",
+      "repeated": "貼上內容中重複，已忽略：{count}。",
+      "nextStep": "網站管理員可以執行「從遊戲重新整理」來補齊名稱、戰力和熔爐等級。"
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "管理層權限",
     "events": "活動",
     "assign": "指派領主",
-    "messages": "常用訊息"
+    "messages": "常用訊息",
+    "importChiefs": "匯入領主"
   },
   "login": {
     "title": "登入",

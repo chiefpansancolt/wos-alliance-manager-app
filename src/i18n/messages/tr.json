@@ -643,6 +643,27 @@
       "rateLimited": "Oyun veri hizmetinin sınırına ulaşıldı. Bir dakika sonra tekrar deneyin.",
       "rejected": "Oyun veri hizmeti anahtarı reddetti. FROSTY_KEY değerini kontrol edin.",
       "unreachable": "Oyun veri hizmetine ulaşılamadı."
+    },
+    "import": {
+      "title": "Şefleri içe aktar",
+      "description": "Birçok şefi tek seferde ekleyin. Yeni şefler geçici değerlerle R3 olarak başlar. Ardından isimleri, gücü ve fırın seviyelerini doldurmak için «Oyundan yenile» işlemini çalıştırın.",
+      "openButton": "Şefleri içe aktar",
+      "textLabel": "Şefler",
+      "textHelp": "Her satıra bir şef, ad,kimlik biçiminde. Elektronik tablodan yapıştırabilirsiniz. Başlık satırı atlanır. Listede zaten olan bir şef kimliği asla iki kez eklenmez.",
+      "check": "Denetle",
+      "import": "İçe aktar",
+      "fixLines": "Her satır geçerli olana kadar hiçbir şey içe aktarılmaz:",
+      "problem": {
+        "format": "Satır {line}: ad,kimlik biçimini kullanın",
+        "name": "Satır {line}: ad 1 ile 40 karakter arasında olmalı",
+        "id": "Satır {line}: kimlik 1 ile 12 basamaklı olmalı"
+      },
+      "nothingToImport": "En az bir şef yapıştırın.",
+      "ready": "İçe aktarmaya hazır: {count}.",
+      "imported": "İçe aktarıldı: {count}.",
+      "onRoster": "Listede zaten var, atlandı: {count}.",
+      "repeated": "Yapıştırılan metinde tekrarlandı, yok sayıldı: {count}.",
+      "nextStep": "Site yöneticisi, isimleri, gücü ve fırın seviyelerini doldurmak için «Oyundan yenile» işlemini çalıştırabilir."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Yönetim erişimi",
     "events": "Etkinlikler",
     "assign": "Şef ata",
-    "messages": "Hazır mesajlar"
+    "messages": "Hazır mesajlar",
+    "importChiefs": "Şefleri içe aktar"
   },
   "login": {
     "title": "Giriş yap",

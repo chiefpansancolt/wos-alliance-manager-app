@@ -643,6 +643,27 @@
       "rateLimited": "La limite du service de données du jeu est atteinte. Réessayez dans une minute.",
       "rejected": "Le service de données du jeu a refusé la clé. Vérifiez FROSTY_KEY.",
       "unreachable": "Impossible de joindre le service de données du jeu."
+    },
+    "import": {
+      "title": "Importer des chefs",
+      "description": "Ajoutez plusieurs chefs d'un coup. Les nouveaux chefs commencent en R3 avec des valeurs provisoires. Lancez ensuite « Actualiser depuis le jeu » pour remplir les noms, la puissance et les niveaux de fournaise.",
+      "openButton": "Importer des chefs",
+      "textLabel": "Chefs",
+      "textHelp": "Un chef par ligne au format nom,ID. Le collage depuis un tableur fonctionne. La ligne d'en-tête est ignorée. Un ID de chef déjà présent dans la liste n'est jamais ajouté deux fois.",
+      "check": "Vérifier",
+      "import": "Importer",
+      "fixLines": "Rien n'est importé tant que chaque ligne n'est pas valide :",
+      "problem": {
+        "format": "Ligne {line} : utilisez le format nom,ID",
+        "name": "Ligne {line} : le nom doit comporter de 1 à 40 caractères",
+        "id": "Ligne {line} : l'ID doit comporter de 1 à 12 chiffres"
+      },
+      "nothingToImport": "Collez au moins un chef.",
+      "ready": "Prêts à importer : {count}.",
+      "imported": "Importés : {count}.",
+      "onRoster": "Déjà dans la liste, ignorés : {count}.",
+      "repeated": "Répétés dans le texte collé, ignorés : {count}.",
+      "nextStep": "Un administrateur du site peut lancer « Actualiser depuis le jeu » pour remplir les noms, la puissance et les niveaux de fournaise."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Accès de la direction",
     "events": "Événements",
     "assign": "Assigner des chefs",
-    "messages": "Messages prédéfinis"
+    "messages": "Messages prédéfinis",
+    "importChiefs": "Importer des chefs"
   },
   "login": {
     "title": "Se connecter",

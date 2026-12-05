@@ -6,7 +6,10 @@ import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import type { FormState } from "@/app/_shared/forms/formState";
 import { requireSiteAdmin, requireUser } from "@/lib/auth/guards";
+import { parseChiefImport, type ImportProblem } from "@/lib/chiefs/bulkImport";
+import { MIN_FURNACE_LEVEL } from "@/lib/chiefs/labels";
 import { createChiefSchema, createNoteTextSchema } from "@/lib/chiefs/schemas";
+import { DEFAULT_TIME_ZONE } from "@/lib/timeZones";
 import { differsFromGame } from "@/lib/gameStats/changes";
 import { lookupPlayers, isGameLookupConfigured } from "@/lib/gameStats/client";
 import { getViewing } from "@/lib/viewing";
@@ -120,6 +123,72 @@ export async function removeChief(formData: FormData): Promise<void> {
     await prisma.chief.deleteMany({ where: { id: id.data } });
   }
   redirect("/chiefs");
+}
+
+export interface ImportState extends FormState {
+  problems?: ImportProblem[];
+  /** Set after a check or an import. Counts of chiefs by what happens to them. */
+  counts?: { fresh: number; onRoster: number; repeated: number };
+  imported?: boolean;
+}
+
+/**
+ * Adds chiefs from pasted `name,ID` lines. The game ID is the unique key, so an ID that is already
+ * on the roster or repeated in the paste never creates a second chief. Nothing is written while any
+ * line is invalid.
+ */
+export async function importChiefs(_prev: ImportState, formData: FormData): Promise<ImportState> {
+  await requireUser();
+  const [t, v] = await Promise.all([
+    getTranslations("chiefs.import"),
+    getTranslations("validation"),
+  ]);
+  const text = String(formData.get("text") ?? "");
+  const values = { text };
+
+  const alliance = z
+    .enum(["main", "farm"], { message: v("chooseAlliance") })
+    .safeParse(formData.get("alliance"));
+  if (!alliance.success) {
+    return { fieldErrors: { alliance: alliance.error.issues[0].message }, values };
+  }
+  if (!(await prisma.alliance.findUnique({ where: { kind: alliance.data } }))) {
+    return { error: (await getTranslations("chiefs.errors"))("allianceNotSetUp"), values };
+  }
+
+  const parsed = parseChiefImport(text);
+  if (parsed.problems.length > 0) return { problems: parsed.problems, values };
+  if (parsed.rows.length === 0) return { error: t("nothingToImport"), values };
+
+  const known = await prisma.chief.findMany({
+    where: { gameId: { in: parsed.rows.map((row) => row.gameId) } },
+    select: { gameId: true },
+  });
+  const knownIds = new Set(known.map((chief) => chief.gameId));
+  const fresh = parsed.rows.filter((row) => !knownIds.has(row.gameId));
+  const counts = {
+    fresh: fresh.length,
+    onRoster: parsed.rows.length - fresh.length,
+    repeated: parsed.repeatedInPaste,
+  };
+  if (formData.get("intent") !== "import") return { counts, values };
+
+  await prisma.chief.createMany({
+    data: fresh.map((row) => ({
+      name: row.name,
+      gameId: row.gameId,
+      rLevel: "R3" as const,
+      furnaceLevel: MIN_FURNACE_LEVEL,
+      power: BigInt(0),
+      region: DEFAULT_TIME_ZONE,
+      alliance: alliance.data,
+      accountType: "main" as const,
+      status: "active" as const,
+    })),
+    skipDuplicates: true,
+  });
+  revalidatePath("/chiefs", "layout");
+  return { counts, imported: true };
 }
 
 export interface RefreshState extends FormState {

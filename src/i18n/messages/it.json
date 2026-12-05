@@ -643,6 +643,27 @@
       "rateLimited": "Raggiunto il limite del servizio di dati del gioco. Riprova tra un minuto.",
       "rejected": "Il servizio di dati del gioco ha rifiutato la chiave. Controlla FROSTY_KEY.",
       "unreachable": "Impossibile raggiungere il servizio di dati del gioco."
+    },
+    "import": {
+      "title": "Importa capi",
+      "description": "Aggiungi molti capi in una volta. I nuovi capi partono come R3 con valori provvisori. Esegui poi «Aggiorna dal gioco» per compilare nomi, potenza e livelli della fornace.",
+      "openButton": "Importa capi",
+      "textLabel": "Capi",
+      "textHelp": "Un capo per riga nel formato nome,ID. Si può incollare da un foglio di calcolo. La riga di intestazione viene saltata. Un ID capo già presente nell'elenco non viene mai aggiunto due volte.",
+      "check": "Controlla",
+      "import": "Importa",
+      "fixLines": "Non viene importato nulla finché ogni riga non è valida:",
+      "problem": {
+        "format": "Riga {line}: usa il formato nome,ID",
+        "name": "Riga {line}: il nome deve avere da 1 a 40 caratteri",
+        "id": "Riga {line}: l'ID deve avere da 1 a 12 cifre"
+      },
+      "nothingToImport": "Incolla almeno un capo.",
+      "ready": "Pronti per l'importazione: {count}.",
+      "imported": "Importati: {count}.",
+      "onRoster": "Già nell'elenco, saltati: {count}.",
+      "repeated": "Ripetuti nel testo incollato, ignorati: {count}.",
+      "nextStep": "Un amministratore del sito può eseguire «Aggiorna dal gioco» per compilare nomi, potenza e livelli della fornace."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Accesso della dirigenza",
     "events": "Eventi",
     "assign": "Assegna capi",
-    "messages": "Messaggi predefiniti"
+    "messages": "Messaggi predefiniti",
+    "importChiefs": "Importa capi"
   },
   "login": {
     "title": "Accedi",

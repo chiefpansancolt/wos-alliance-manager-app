@@ -643,6 +643,27 @@
       "rateLimited": "Se alcanzó el límite del servicio de datos del juego. Inténtalo de nuevo en un minuto.",
       "rejected": "El servicio de datos del juego rechazó la clave. Revisa FROSTY_KEY.",
       "unreachable": "No se pudo conectar con el servicio de datos del juego."
+    },
+    "import": {
+      "title": "Importar jefes",
+      "description": "Añade muchos jefes a la vez. Los jefes nuevos empiezan como R3 con valores provisionales. Ejecuta «Actualizar desde el juego» después para rellenar nombres, poder y niveles de horno.",
+      "openButton": "Importar jefes",
+      "textLabel": "Jefes",
+      "textHelp": "Un jefe por línea con el formato nombre,ID. Puedes pegar desde una hoja de cálculo. Se omite la fila de encabezado. Un ID de jefe que ya está en la lista nunca se añade dos veces.",
+      "check": "Comprobar",
+      "import": "Importar",
+      "fixLines": "No se importa nada hasta que todas las líneas sean válidas:",
+      "problem": {
+        "format": "Línea {line}: usa el formato nombre,ID",
+        "name": "Línea {line}: el nombre debe tener de 1 a 40 caracteres",
+        "id": "Línea {line}: el ID debe tener de 1 a 12 dígitos"
+      },
+      "nothingToImport": "Pega al menos un jefe.",
+      "ready": "Listos para importar: {count}.",
+      "imported": "Importados: {count}.",
+      "onRoster": "Ya están en la lista, omitidos: {count}.",
+      "repeated": "Repetidos en el texto pegado, ignorados: {count}.",
+      "nextStep": "Un administrador del sitio puede ejecutar «Actualizar desde el juego» para rellenar nombres, poder y niveles de horno."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Acceso de la directiva",
     "events": "Eventos",
     "assign": "Asignar jefes",
-    "messages": "Mensajes predefinidos"
+    "messages": "Mensajes predefinidos",
+    "importChiefs": "Importar jefes"
   },
   "login": {
     "title": "Iniciar sesión",

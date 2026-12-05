@@ -9,6 +9,7 @@ type PageTitleKey =
   | "chiefs"
   | "editChief"
   | "addChief"
+  | "importChiefs"
   | "responsibilities"
   | "messages"
   | "settings"

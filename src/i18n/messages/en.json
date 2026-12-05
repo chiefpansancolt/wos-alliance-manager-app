@@ -643,6 +643,27 @@
       "rateLimited": "The game data service limit was reached. Try again in a minute.",
       "rejected": "The game data service rejected the key. Check FROSTY_KEY.",
       "unreachable": "Could not reach the game data service."
+    },
+    "import": {
+      "title": "Import chiefs",
+      "description": "Add many chiefs at once. New chiefs start as R3 with placeholder values. Run Refresh from game afterward to fill in names, power, and furnace levels.",
+      "openButton": "Import chiefs",
+      "textLabel": "Chiefs",
+      "textHelp": "One chief per line as name,ID. Pasting from a spreadsheet works. A header row is skipped. A chief ID that is already on the roster is never added twice.",
+      "check": "Check",
+      "import": "Import",
+      "fixLines": "Nothing is imported until every line is valid:",
+      "problem": {
+        "format": "Line {line}: use the format name,ID",
+        "name": "Line {line}: the name must be 1 to 40 characters",
+        "id": "Line {line}: the ID must be 1 to 12 digits"
+      },
+      "nothingToImport": "Paste at least one chief.",
+      "ready": "Ready to import: {count}.",
+      "imported": "Imported: {count}.",
+      "onRoster": "Already on the roster, skipped: {count}.",
+      "repeated": "Repeated in the paste, ignored: {count}.",
+      "nextStep": "A site admin can run Refresh from game to fill in names, power, and furnace levels."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Leadership access",
     "events": "Events",
     "assign": "Assign chiefs",
-    "messages": "Stock messages"
+    "messages": "Stock messages",
+    "importChiefs": "Import chiefs"
   },
   "login": {
     "title": "Sign in",

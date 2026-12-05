@@ -643,6 +643,27 @@
       "rateLimited": "Batas layanan data game tercapai. Coba lagi dalam satu menit.",
       "rejected": "Layanan data game menolak kunci. Periksa FROSTY_KEY.",
       "unreachable": "Tidak dapat menjangkau layanan data game."
+    },
+    "import": {
+      "title": "Impor chief",
+      "description": "Tambahkan banyak chief sekaligus. Chief baru dimulai sebagai R3 dengan nilai sementara. Setelah itu jalankan “Segarkan dari game” untuk mengisi nama, kekuatan, dan level tungku.",
+      "openButton": "Impor chief",
+      "textLabel": "Chief",
+      "textHelp": "Satu chief per baris dengan format nama,ID. Menempel dari spreadsheet bisa dilakukan. Baris header dilewati. ID chief yang sudah ada di daftar tidak akan ditambahkan dua kali.",
+      "check": "Periksa",
+      "import": "Impor",
+      "fixLines": "Tidak ada yang diimpor sampai semua baris valid:",
+      "problem": {
+        "format": "Baris {line}: gunakan format nama,ID",
+        "name": "Baris {line}: nama harus 1 sampai 40 karakter",
+        "id": "Baris {line}: ID harus 1 sampai 12 digit"
+      },
+      "nothingToImport": "Tempel setidaknya satu chief.",
+      "ready": "Siap diimpor: {count}.",
+      "imported": "Diimpor: {count}.",
+      "onRoster": "Sudah ada di daftar, dilewati: {count}.",
+      "repeated": "Berulang di teks yang ditempel, diabaikan: {count}.",
+      "nextStep": "Admin situs dapat menjalankan “Segarkan dari game” untuk mengisi nama, kekuatan, dan level tungku."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Akses pimpinan",
     "events": "Event",
     "assign": "Tugaskan chief",
-    "messages": "Pesan siap pakai"
+    "messages": "Pesan siap pakai",
+    "importChiefs": "Impor chief"
   },
   "login": {
     "title": "Masuk",

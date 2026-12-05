@@ -49,9 +49,12 @@ export default async function ChiefsPage({
         title={t("title")}
         description={t("description")}
         actions={
-          <LinkButton href="/chiefs/new" variant="primary">
-            {t("add")}
-          </LinkButton>
+          <div className="flex flex-wrap gap-2">
+            <LinkButton href="/chiefs/import">{t("import.openButton")}</LinkButton>
+            <LinkButton href="/chiefs/new" variant="primary">
+              {t("add")}
+            </LinkButton>
+          </div>
         }
       />
       <RosterStats stats={stats} />

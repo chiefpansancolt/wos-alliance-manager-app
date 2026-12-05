@@ -643,6 +643,27 @@
       "rateLimited": "Foi atingido o limite do serviço de dados do jogo. Tente novamente dentro de um minuto.",
       "rejected": "O serviço de dados do jogo recusou a chave. Verifique FROSTY_KEY.",
       "unreachable": "Não foi possível aceder ao serviço de dados do jogo."
+    },
+    "import": {
+      "title": "Importar chefes",
+      "description": "Adicione vários chefes de uma só vez. Os novos chefes começam como R3 com valores provisórios. Depois, execute «Atualizar a partir do jogo» para preencher nomes, poder e níveis da fornalha.",
+      "openButton": "Importar chefes",
+      "textLabel": "Chefes",
+      "textHelp": "Um chefe por linha no formato nome,ID. É possível colar a partir de uma folha de cálculo. A linha de cabeçalho é ignorada. Um ID de chefe que já está na lista nunca é adicionado duas vezes.",
+      "check": "Verificar",
+      "import": "Importar",
+      "fixLines": "Nada é importado enquanto todas as linhas não forem válidas:",
+      "problem": {
+        "format": "Linha {line}: use o formato nome,ID",
+        "name": "Linha {line}: o nome deve ter entre 1 e 40 caracteres",
+        "id": "Linha {line}: o ID deve ter entre 1 e 12 dígitos"
+      },
+      "nothingToImport": "Cole pelo menos um chefe.",
+      "ready": "Prontos para importar: {count}.",
+      "imported": "Importados: {count}.",
+      "onRoster": "Já estão na lista, ignorados: {count}.",
+      "repeated": "Repetidos no texto colado, ignorados: {count}.",
+      "nextStep": "Um administrador do site pode executar «Atualizar a partir do jogo» para preencher nomes, poder e níveis da fornalha."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Acesso da liderança",
     "events": "Eventos",
     "assign": "Atribuir chefes",
-    "messages": "Mensagens predefinidas"
+    "messages": "Mensagens predefinidas",
+    "importChiefs": "Importar chefes"
   },
   "login": {
     "title": "Iniciar sessão",

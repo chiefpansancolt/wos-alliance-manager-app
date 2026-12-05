@@ -643,6 +643,27 @@
       "rateLimited": "Das Limit des Spieldatendienstes wurde erreicht. Versuche es in einer Minute erneut.",
       "rejected": "Der Spieldatendienst hat den Schlüssel abgelehnt. Prüfe FROSTY_KEY.",
       "unreachable": "Der Spieldatendienst ist nicht erreichbar."
+    },
+    "import": {
+      "title": "Häuptlinge importieren",
+      "description": "Füge viele Häuptlinge auf einmal hinzu. Neue Häuptlinge starten als R3 mit Platzhalterwerten. Führe danach „Aus dem Spiel aktualisieren“ aus, um Namen, Stärke und Ofenstufen zu füllen.",
+      "openButton": "Häuptlinge importieren",
+      "textLabel": "Häuptlinge",
+      "textHelp": "Ein Häuptling pro Zeile im Format Name,ID. Einfügen aus einer Tabelle funktioniert. Eine Kopfzeile wird übersprungen. Eine Häuptlings-ID, die schon auf der Liste steht, wird nie doppelt angelegt.",
+      "check": "Prüfen",
+      "import": "Importieren",
+      "fixLines": "Es wird nichts importiert, bis jede Zeile gültig ist:",
+      "problem": {
+        "format": "Zeile {line}: Format Name,ID verwenden",
+        "name": "Zeile {line}: Der Name muss 1 bis 40 Zeichen lang sein",
+        "id": "Zeile {line}: Die ID muss aus 1 bis 12 Ziffern bestehen"
+      },
+      "nothingToImport": "Füge mindestens einen Häuptling ein.",
+      "ready": "Bereit zum Import: {count}.",
+      "imported": "Importiert: {count}.",
+      "onRoster": "Bereits auf der Liste, übersprungen: {count}.",
+      "repeated": "Im eingefügten Text wiederholt, ignoriert: {count}.",
+      "nextStep": "Ein Site-Admin kann „Aus dem Spiel aktualisieren“ ausführen, um Namen, Stärke und Ofenstufen zu füllen."
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "Zugang der Führung",
     "events": "Events",
     "assign": "Häuptlinge zuweisen",
-    "messages": "Vorlagen-Nachrichten"
+    "messages": "Vorlagen-Nachrichten",
+    "importChiefs": "Häuptlinge importieren"
   },
   "login": {
     "title": "Anmelden",

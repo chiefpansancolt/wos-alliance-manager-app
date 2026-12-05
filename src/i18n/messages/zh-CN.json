@@ -643,6 +643,27 @@
       "rateLimited": "已达到游戏数据服务的限制。请 1 分钟后重试。",
       "rejected": "游戏数据服务拒绝了该密钥。请检查 FROSTY_KEY。",
       "unreachable": "无法连接到游戏数据服务。"
+    },
+    "import": {
+      "title": "导入领主",
+      "description": "一次添加多个领主。新领主默认为 R3，并带有占位数值。之后运行“从游戏刷新”来补全名称、战力和熔炉等级。",
+      "openButton": "导入领主",
+      "textLabel": "领主",
+      "textHelp": "每行一位领主，格式为 名称,ID。可以从电子表格粘贴。表头行会被跳过。名单中已有的领主 ID 不会重复添加。",
+      "check": "检查",
+      "import": "导入",
+      "fixLines": "所有行都有效之前不会导入任何内容：",
+      "problem": {
+        "format": "第 {line} 行：请使用 名称,ID 格式",
+        "name": "第 {line} 行：名称长度必须为 1 到 40 个字符",
+        "id": "第 {line} 行：ID 必须是 1 到 12 位数字"
+      },
+      "nothingToImport": "请至少粘贴一位领主。",
+      "ready": "可导入：{count}。",
+      "imported": "已导入：{count}。",
+      "onRoster": "名单中已存在，已跳过：{count}。",
+      "repeated": "粘贴内容中重复，已忽略：{count}。",
+      "nextStep": "站点管理员可以运行“从游戏刷新”来补全名称、战力和熔炉等级。"
     }
   },
   "responsibilities": {
@@ -797,7 +818,8 @@
     "leadership": "管理层权限",
     "events": "活动",
     "assign": "分配领主",
-    "messages": "常用消息"
+    "messages": "常用消息",
+    "importChiefs": "导入领主"
   },
   "login": {
     "title": "登录",
